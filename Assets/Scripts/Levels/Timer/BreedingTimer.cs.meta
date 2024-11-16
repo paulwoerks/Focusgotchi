@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: e000a2aef5d684c23a3d8cfaa409a856
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - OnSetTimer: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
+  - OnTimerEnd: {fileID: 11400000, guid: f9a287cc4721241bbae822702470bc2b, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

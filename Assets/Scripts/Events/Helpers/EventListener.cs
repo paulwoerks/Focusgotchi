@@ -1,0 +1,123 @@
+using UnityEngine;
+using Sirenix.OdinInspector;
+using UnityEngine.Events;
+
+namespace Game.Events.Helpers
+{
+    public class EventListener : MonoBehaviour
+    {
+        [SerializeField] bool updateOnEnable;
+
+        [SerializeField] EventType inputType;
+
+        [Header("Listening to ...")]
+        [ShowIf("inputType", EventType.Void)]
+        [SerializeField] VoidEventSO voidEvent;
+
+        [ShowIf("inputType", EventType.Boolean)]
+        [SerializeField] BoolEventSO boolEvent;
+
+        [ShowIf("inputType", EventType.Integer)]
+        [SerializeField] IntEventSO intEvent;
+
+        [ShowIf("inputType", EventType.Float)]
+        [SerializeField] FloatEventSO floatEvent;
+
+        [ShowIf("inputType", EventType.String)]
+        [SerializeField] StringEventSO stringEvent;
+
+        [Header("Output")]
+        [SerializeField] EventType outputType;
+
+        [ShowIf("outputType", EventType.Void)]
+        [SerializeField] UnityEvent OnVoid;
+
+        [ShowIf("outputType", EventType.Boolean)]
+        [SerializeField] UnityEvent<bool> OnBool;
+
+        [ShowIf("outputType", EventType.Integer)]
+        [SerializeField] UnityEvent<int> OnInt;
+
+        [ShowIf("outputType", EventType.Float)]
+        [SerializeField] UnityEvent<float> OnFloat;
+
+
+        [ShowIf("outputType", EventType.String)]
+        [SerializeField] string text = "{value}";
+        [ShowIf("outputType", EventType.String)]
+        [SerializeField] UnityEvent<string> OnString;
+
+        void OnEnable()
+        {
+            Subscribe();
+        }
+
+        void OnDisable()
+        {
+            Unsubscribe();
+        }
+
+        public void Subscribe()
+        {
+            switch (inputType)
+            {
+                case EventType.Void:
+                    voidEvent.Subscribe(OnVoid.Invoke, this);
+                    break;
+                case EventType.Boolean:
+                    if (outputType.Equals(inputType)) boolEvent.Subscribe(OnBool.Invoke, this);
+                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, this);
+                    break;
+                case EventType.Integer:
+                    if (outputType.Equals(inputType)) intEvent.Subscribe(OnInt.Invoke, this);
+                    else if (outputType.Equals(EventType.String)) intEvent.Subscribe(OnConvertString, this);
+                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, this);
+                    break;
+                case EventType.Float:
+                    if (outputType.Equals(inputType)) floatEvent.Subscribe(OnFloat.Invoke, this);
+                    else if (outputType.Equals(EventType.String)) floatEvent.Subscribe(OnConvertString, this);
+                    else if (outputType.Equals(EventType.Void)) floatEvent.Subscribe(OnConvertVoid, this);
+                    break;
+                case EventType.String:
+                    if (outputType.Equals(inputType)) stringEvent.Subscribe(OnString.Invoke, this);
+                    else if (outputType.Equals(EventType.Void)) stringEvent.Subscribe(OnConvertVoid, this);
+                    break;
+            }
+        }
+
+        public void Unsubscribe()
+        {
+            switch (inputType)
+            {
+                case EventType.Void:
+                    voidEvent.Unsubscribe(OnVoid.Invoke, this);
+                    break;
+                case EventType.Boolean:
+                    boolEvent.Unsubscribe(OnBool.Invoke, this);
+                    break;
+                case EventType.Integer:
+                    if (outputType.Equals(inputType)) intEvent.Unsubscribe(OnInt.Invoke, this);
+                    else if (outputType.Equals(EventType.String)) intEvent.Unsubscribe(OnConvertString, this);
+                    break;
+                case EventType.Float:
+                    if (outputType.Equals(inputType)) floatEvent.Unsubscribe(OnFloat.Invoke, this);
+                    else if (outputType.Equals(EventType.String)) floatEvent.Unsubscribe(OnConvertString, this);
+                    break;
+                case EventType.String:
+                    stringEvent.Unsubscribe(OnString.Invoke, this);
+                    break;
+            }
+        }
+
+        void OnConvertVoid<T>(T _) => OnVoid.Invoke();
+        void OnConvertString<T>(T value) => OnConvertString(value.ToString());
+
+        void OnConvertString(string inputText)
+        {
+            string[] txt = text.Split("{value}");
+            string outputText = $"{txt[0]}{inputText}";
+            if (txt.Length >= 2) outputText += txt[1];
+            OnString.Invoke(outputText);
+        }
+    }
+}

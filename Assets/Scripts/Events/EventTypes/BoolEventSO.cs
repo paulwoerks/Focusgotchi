@@ -1,0 +1,36 @@
+using System;
+using UnityEngine;
+
+namespace Game
+{
+    /// <summary>Event with a bool value</summary>
+    [CreateAssetMenu(fileName = "BoolEvent", menuName = "Events/Bool Event")]
+    public class BoolEventSO : BaseEventSO
+    {
+        [SerializeField] bool value;
+
+        public bool Value => value;
+
+        public event Action<bool> OnInvoke; // calls listeners when triggered.
+
+        ///<summary>Trigger the event</summary>
+        public void Invoke(bool value)
+        {
+            if (OnInvoke == null) return;
+            this.value = value;
+            OnInvoke(value);
+        }
+
+        public void Subscribe(Action<bool> call, object subscriber)
+        {
+            OnInvoke += call;
+            base.Subscribe(subscriber);
+        }
+
+        public void Unsubscribe(Action<bool> call, object subscriber)
+        {
+            OnInvoke -= call;
+            base.Unsubscribe(subscriber);
+        }
+    }
+}
