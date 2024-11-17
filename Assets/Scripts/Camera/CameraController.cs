@@ -1,18 +1,26 @@
 using UnityEngine;
-using Game.Input;
+using Game.Management;
+using Cinemachine;
 
 namespace Game.Camera
 {
     public class CameraController : MonoBehaviour
     {
         [SerializeField] bool debug;
+        [SerializeField] float zoomStrength = .2f;
+        [SerializeField] private float zoomSpeed = 0.1f;
+        [SerializeField] private float minZoom = 5f;
+        [SerializeField] private float maxZoom = 20f;
+
         [SerializeField] Vector2 mapBounds = new Vector2(10, 10);
-        [SerializeField] InputReader inputReader;
+        [SerializeField] CinemachineVirtualCamera virtualCamera;
+        CinemachineComponentBase virtualCameraComponent;
+
         private Plane plane;
         private UnityEngine.Camera mainCamera;
 
-        bool isPrimaryPressed;
-        Vector2 lastPrimaryPosition;
+        private float targetZoom; // Ziel-OrthographicSize
+        private float zoomVelocity; // Referenz für SmoothDamp
 
         private Ray rayBefore, rayNow;
 
@@ -20,34 +28,60 @@ namespace Game.Camera
         void Awake()
         {
             mainCamera = UnityEngine.Camera.main;
+            virtualCameraComponent = virtualCamera.GetCinemachineComponent<CinemachineFramingTransposer>();
             plane = new Plane(Vector3.up, transform.position); // Ebene initialisieren
+
+            // Starte Zoom auf die aktuelle Orthographic Size der Kamera
+            targetZoom = virtualCamera.m_Lens.OrthographicSize;
         }
 
         void OnEnable()
         {
-            inputReader.OnPrimaryPressed += PrimaryPressed;
+            Singleton.InputReader.OnDrag += HandleDrag;
+            Singleton.InputReader.OnZoom += HandleZoom;
         }
 
         void OnDisable()
         {
-            inputReader.OnPrimaryPressed -= PrimaryPressed;
+            Singleton.InputReader.OnDrag -= HandleDrag;
+            Singleton.InputReader.OnZoom -= HandleZoom;
         }
 
         void Update()
         {
-            if (isPrimaryPressed) HandleDrag();
+            SmoothZoom();
         }
         #endregion
 
-        void PrimaryPressed(bool isPressed)
+        private void HandleZoom(float zoomDelta)
         {
-            isPrimaryPressed = isPressed;
-            lastPrimaryPosition = inputReader.PrimaryPosition;
+            float delta = zoomDelta * zoomStrength;
+
+            // Berechne das neue Ziel für den Zoom
+            targetZoom = Mathf.Clamp(targetZoom - delta, minZoom, maxZoom);
         }
 
-        void HandleDrag()
+        private void SmoothZoom()
         {
-            Vector3 delta = PlanePositionDelta();
+            if (virtualCamera == null) return;
+
+            float currentSize = virtualCamera.m_Lens.OrthographicSize;
+
+            // Interpoliere nur, wenn der aktuelle Wert nicht bereits dem Zielwert entspricht
+            if (Mathf.Abs(currentSize - targetZoom) > 0.01f)
+            {
+                virtualCamera.m_Lens.OrthographicSize = Mathf.SmoothDamp(
+                    currentSize,
+                    targetZoom,
+                    ref zoomVelocity,
+                    zoomSpeed // Dauer der Glättung
+                );
+            }
+        }
+
+        void HandleDrag(Vector2 primaryPosition)
+        {
+            Vector3 delta = PlanePositionDelta(primaryPosition);
             if (debug) Debug.Log(delta);
             transform.Translate(delta, Space.World); // Bewege das GameObject
 
@@ -63,14 +97,10 @@ namespace Game.Camera
             transform.localPosition = new Vector3(xClamped, transform.localPosition.y, zClamped);
         }
 
-        private Vector3 PlanePositionDelta()
+        private Vector3 PlanePositionDelta(Vector2 primaryPosition)
         {
-            Vector2 primaryPosition = inputReader.PrimaryPosition;
-
-            rayBefore = mainCamera.ScreenPointToRay(lastPrimaryPosition);
+            rayBefore = mainCamera.ScreenPointToRay(Singleton.InputReader.PrimaryDelta);
             rayNow = mainCamera.ScreenPointToRay(primaryPosition);
-
-            lastPrimaryPosition = primaryPosition;
 
             if (plane.Raycast(rayBefore, out float enterBefore) && plane.Raycast(rayNow, out float enterNow))
                 return rayBefore.GetPoint(enterBefore) - rayNow.GetPoint(enterNow);

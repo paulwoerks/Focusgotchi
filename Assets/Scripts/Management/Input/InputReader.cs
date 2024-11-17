@@ -2,19 +2,23 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Game.Input
+namespace Game.Management.Input
 {
-    [CreateAssetMenu(fileName = "InputReader", menuName = "Data/Input Reader")]
-    public class InputReader : ScriptableObject
+    public class InputReader : MonoBehaviour
     {
         [SerializeField] bool debug;
         [SerializeField] int touchCount;
 
         // Events
-        public Action<bool> OnPrimaryPressed;
         public Action<float> OnZoom;
-        // Data
-        public Vector2 PrimaryPosition => gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>();
+        public Action<Vector2> OnDrag;
+
+        public Vector2 PrimaryPosition { get; private set; }
+        public Vector2 PrimaryDelta { get; private set; }
+
+        public Vector2 SecondaryPosition { get; private set; }
+        public Vector2 SecondaryDelta { get; private set; }
+
         // References
         GameInput gameInput;
         void OnEnable()
@@ -24,7 +28,6 @@ namespace Game.Input
 
             gameInput.Gameplay.PrimaryPress.started += ctx => StartPrimary(ctx);
             gameInput.Gameplay.PrimaryPress.canceled += ctx => EndPrimary(ctx);
-            gameInput.Gameplay.PrimaryPress.performed += ctx => OnPrimary(ctx);
 
             gameInput.Gameplay.SecondaryPress.started += ctx => StartSecondary(ctx);
             gameInput.Gameplay.SecondaryPress.canceled += ctx => EndSecondary(ctx);
@@ -37,7 +40,6 @@ namespace Game.Input
 
             gameInput.Gameplay.PrimaryPress.started -= ctx => StartPrimary(ctx);
             gameInput.Gameplay.PrimaryPress.canceled -= ctx => EndPrimary(ctx);
-            gameInput.Gameplay.PrimaryPress.performed -= ctx => OnPrimary(ctx);
 
             gameInput.Gameplay.SecondaryPress.started -= ctx => StartSecondary(ctx);
             gameInput.Gameplay.SecondaryPress.canceled -= ctx => EndSecondary(ctx);
@@ -48,32 +50,29 @@ namespace Game.Input
         void StartPrimary(InputAction.CallbackContext context)
         {
             touchCount += 1;
-            OnPrimaryPressed?.Invoke(true);
+            PrimaryPosition = gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>();
             if (debug) Debug.Log("[+] Primary " + gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
         }
 
         void EndPrimary(InputAction.CallbackContext context)
         {
             touchCount -= 1;
-            OnPrimaryPressed?.Invoke(false);
+            PrimaryPosition = gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>();
             if (debug) Debug.Log("[-] Primary " + gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
-        }
-
-        void OnPrimary(InputAction.CallbackContext context)
-        {
-            Debug.Log("Touuuuuch");
         }
 
         void StartSecondary(InputAction.CallbackContext context)
         {
             touchCount += 1;
-            if (debug) Debug.Log("[+] Secondary " + gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
+            SecondaryPosition = gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>();
+            if (debug) Debug.Log("[+] Secondary " + gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>());
         }
 
         void EndSecondary(InputAction.CallbackContext context)
         {
             touchCount -= 1;
-            if (debug) Debug.Log("[-] Secondary " + gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
+            SecondaryPosition = gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>();
+            if (debug) Debug.Log("[-] Secondary " + gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>());
         }
 
         private void HandleScroll(InputAction.CallbackContext context)
@@ -81,6 +80,22 @@ namespace Game.Input
             float scrollDelta = context.ReadValue<Vector2>().y;
             OnZoom?.Invoke(scrollDelta);
             if (debug) Debug.Log($"Scroll Delta: {scrollDelta}");
+        }
+
+        void Update()
+        {
+            if (touchCount > 0)
+            {
+                PrimaryDelta = PrimaryPosition;
+                PrimaryPosition = gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>();
+                OnDrag?.Invoke(PrimaryPosition);
+            }
+
+            if (touchCount > 1)
+            {
+                SecondaryDelta = SecondaryPosition;
+                SecondaryPosition = gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>();
+            }
         }
     }
 }

@@ -1,6 +1,6 @@
 {
-    "name": "Game.Input",
-    "rootNamespace": "",
+    "name": "Game.Management.Input",
+    "rootNamespace": "Game.Management.Input",
     "references": [
         "GUID:75469ad4d38634e559750d17036d5f7c"
     ],

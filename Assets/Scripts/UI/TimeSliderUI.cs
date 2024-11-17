@@ -78,7 +78,7 @@ namespace Game.UI
         void UpdateCenterItem()
         {
             float currentPosition = 0 - contentPanel.localPosition.x;
-            int nextIndex = (int)(currentPosition / ItemLength);
+            int nextIndex = Mathf.RoundToInt(currentPosition / ItemLength);
             nextIndex = Mathf.Clamp(nextIndex, 0, sections.Length - 1);
 
             int nextMinute = (int)Mathf.Floor(currentPosition / ItemLength);

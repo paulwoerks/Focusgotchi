@@ -1,6 +1,7 @@
 using UnityEngine;
 using Game.Management.Pooling;
 using Game.Management.Audio;
+using Game.Management.Input;
 
 namespace Game.Management
 {
@@ -11,10 +12,11 @@ namespace Game.Management
         Pooler pooler;
         AudioPooler audioPooler;
         SceneHandler sceneHandler;
+        InputReader inputReader;
         public static AudioPooler Audio => Instance.audioPooler;
         public static Pooler Pooler => Instance.pooler;
         public static SceneHandler SceneHandler => Instance.sceneHandler;
-
+        public static InputReader InputReader => Instance.inputReader;
         void Awake()
         {
             if (Instance != null && Instance != this)
@@ -33,6 +35,7 @@ namespace Game.Management
             pooler = GetComponentInChildren<Pooler>();
             audioPooler = GetComponentInChildren<AudioPooler>();
             sceneHandler = GetComponentInChildren<SceneHandler>();
+            inputReader = GetComponentInChildren<InputReader>();
         }
     }
 }

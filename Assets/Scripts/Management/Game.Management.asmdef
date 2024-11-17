@@ -2,7 +2,7 @@
     "name": "Game.Management",
     "rootNamespace": "Game.Management",
     "references": [
-        "GUID:b6039e4509cbe45a99860bac616fe6df"
+        "GUID:1627dddce87fb4225abf4f5587dd6cd8"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

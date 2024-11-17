@@ -37,9 +37,9 @@ MonoBehaviour:
     - Game.Camera
     - Game.Data
     - Game.Events.Helpers
-    - Game.Input
     - Game.Levels
     - Game.Management
+    - Game.Management.Input
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1
