@@ -1,11 +1,13 @@
 using UnityEngine;
 using Sirenix.OdinInspector;
 using UnityEngine.Events;
+using Codice.Client.BaseCommands;
 
 namespace Game.Events.Helpers
 {
     public class EventListener : MonoBehaviour
     {
+        [SerializeField] bool debug;
         [SerializeField] bool updateOnEnable;
 
         [SerializeField] EventType inputType;
@@ -34,6 +36,10 @@ namespace Game.Events.Helpers
 
         [ShowIf("outputType", EventType.Boolean)]
         [SerializeField] UnityEvent<bool> OnBool;
+        [ShowIf("outputType", EventType.Boolean)]
+        [SerializeField] UnityEvent OnTrue;
+        [ShowIf("outputType", EventType.Boolean)]
+        [SerializeField] UnityEvent OnFalse;
 
         [ShowIf("outputType", EventType.Integer)]
         [SerializeField] UnityEvent<int> OnInt;
@@ -65,7 +71,7 @@ namespace Game.Events.Helpers
                     voidEvent.Subscribe(OnVoid.Invoke, this);
                     break;
                 case EventType.Boolean:
-                    if (outputType.Equals(inputType)) boolEvent.Subscribe(OnBool.Invoke, this);
+                    if (outputType.Equals(inputType)) boolEvent.Subscribe(OnDecideBool, this);
                     else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, this);
                     break;
                 case EventType.Integer:
@@ -93,7 +99,7 @@ namespace Game.Events.Helpers
                     voidEvent.Unsubscribe(OnVoid.Invoke, this);
                     break;
                 case EventType.Boolean:
-                    boolEvent.Unsubscribe(OnBool.Invoke, this);
+                    boolEvent.Unsubscribe(OnDecideBool, this);
                     break;
                 case EventType.Integer:
                     if (outputType.Equals(inputType)) intEvent.Unsubscribe(OnInt.Invoke, this);
@@ -109,6 +115,13 @@ namespace Game.Events.Helpers
             }
         }
 
+        void OnDecideBool(bool isTrue)
+        {
+            if (debug) Debug.Log(isTrue);
+            OnBool.Invoke(isTrue);
+            UnityEvent boolEvent = isTrue ? OnTrue : OnFalse;
+            boolEvent.Invoke();
+        }
         void OnConvertVoid<T>(T _) => OnVoid.Invoke();
         void OnConvertString<T>(T value) => OnConvertString(value.ToString());
 

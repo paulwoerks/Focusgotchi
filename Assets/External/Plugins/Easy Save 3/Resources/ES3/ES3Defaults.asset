@@ -30,7 +30,11 @@ MonoBehaviour:
     referenceMode: 2
     serializationDepthLimit: 64
     assemblyNames:
+    - AstarPathfindingProject
     - Cinemachine
+    - DOTween.Modules
+    - DOTweenPro.Scripts
+    - Drawing
     - EasySave3
     - External
     - Game
@@ -40,6 +44,9 @@ MonoBehaviour:
     - Game.Levels
     - Game.Management
     - Game.Management.Input
+    - PackageTools
+    - Sirenix.OdinInspector.Modules.Unity.Addressables
+    - Sirenix.OdinInspector.Modules.UnityLocalization
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

@@ -316,6 +316,12 @@ MonoBehaviour:
   OnBool:
     m_PersistentCalls:
       m_Calls: []
+  OnTrue:
+    m_PersistentCalls:
+      m_Calls: []
+  OnFalse:
+    m_PersistentCalls:
+      m_Calls: []
   OnInt:
     m_PersistentCalls:
       m_Calls: []
@@ -603,6 +609,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnBool:
+    m_PersistentCalls:
+      m_Calls: []
+  OnTrue:
+    m_PersistentCalls:
+      m_Calls: []
+  OnFalse:
     m_PersistentCalls:
       m_Calls: []
   OnInt:
@@ -1060,7 +1072,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3590634032516094928, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 500
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 3590634032516094928, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_SizeDelta.y
@@ -1196,7 +1208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5302814907140463080, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_text
-      value: ADOPT
+      value: Okay!
       objectReference: {fileID: 0}
     - target: {fileID: 5302814907140463080, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_fontSize
@@ -1244,7 +1256,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7437066414993737207, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 250
+      value: 175
       objectReference: {fileID: 0}
     - target: {fileID: 7437066414993737207, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1577,30 +1589,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08a5a2eb586a3473380a1dad412937ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gradients:
-  - name: Uncommon
-    topColor: {r: 1, g: 0.9647059, b: 0.92941177, a: 1}
-    bottomColor: {r: 0.7764706, g: 0.60784316, b: 0.5372549, a: 1}
-  - name: Magic
-    topColor: {r: 0.8666667, g: 0.9098039, b: 0.5019608, a: 1}
-    bottomColor: {r: 0.18039216, g: 0.7254902, b: 0.5803922, a: 1}
-  - name: Rare
-    topColor: {r: 0.015686275, g: 0.8745098, b: 0.7254902, a: 1}
-    bottomColor: {r: 0.08627451, g: 0.38039216, b: 0.84705883, a: 1}
-  - name: Epic
-    topColor: {r: 0.8117647, g: 0.03137255, b: 0.73333335, a: 1}
-    bottomColor: {r: 0.08627451, g: 0.38039216, b: 0.84705883, a: 1}
-  - name: Legendary
-    topColor: {r: 0.99215686, g: 0.8745098, b: 0.003921569, a: 1}
-    bottomColor: {r: 0.972549, g: 0.023529412, b: 0.34901962, a: 1}
-  - name: Mythic
-    topColor: {r: 1, g: 0.3019608, b: 0, a: 1}
-    bottomColor: {r: 1, g: 0, b: 0.69803923, a: 1}
-  - name: DarkGrey
-    topColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
-    bottomColor: {r: 0.13207549, g: 0.13207549, b: 0.13207549, a: 1}
+  debug: 0
+  gradientDatabase: {fileID: 11400000, guid: 611f741ff29674b728503da59d96a4f2, type: 2}
   transitionTime: 7
-  startGradient: 
   material: {fileID: 2100000, guid: 84a7d98a7a46e4f9bab64a094479f2d1, type: 2}
   topProperty: _TopColor
   bottomProperty: _BottomColor
@@ -2011,7 +2002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c07665db5e9e245fb8161d3fb766057c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  debug: 1
+  debug: 0
   monsterDatabase: {fileID: 11400000, guid: 15d04374692d34a8ebb3f145fca610ac, type: 2}
   egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   monsterVisualizer: {fileID: 108180563}
@@ -2518,6 +2509,12 @@ MonoBehaviour:
   OnBool:
     m_PersistentCalls:
       m_Calls: []
+  OnTrue:
+    m_PersistentCalls:
+      m_Calls: []
+  OnFalse:
+    m_PersistentCalls:
+      m_Calls: []
   OnInt:
     m_PersistentCalls:
       m_Calls: []
@@ -2799,6 +2796,12 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
   OnBool:
+    m_PersistentCalls:
+      m_Calls: []
+  OnTrue:
+    m_PersistentCalls:
+      m_Calls: []
+  OnFalse:
     m_PersistentCalls:
       m_Calls: []
   OnInt:

@@ -8,12 +8,12 @@ namespace Game
         [SerializeField] bool debug;
 
         [Header("Settings")]
-        [SerializeField] Color blinkColor = Color.white;
+        Color blinkColor = Color.white;
         [SerializeField] string propertyName = "_Color";
         [SerializeField] float blinkTime = 0.1f;
 
         [Header("Components")]
-        [SerializeField] new Renderer renderer;
+        public new Renderer renderer;
 
         Color originalColor;
         Coroutine blinkRoutine;

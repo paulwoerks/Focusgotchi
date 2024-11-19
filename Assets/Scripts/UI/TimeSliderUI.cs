@@ -1,6 +1,7 @@
 using Game.Management;
 using Game.Management.Audio;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -20,13 +21,16 @@ namespace Game.UI
 
         [Header("Broadcasting on ...")]
         [SerializeField] IntEventSO OnTimerSet;
+
+        [SerializeField] UnityEvent OnDragStart;
+        [SerializeField] UnityEvent OnDragEnd;
         RectTransform sampleListItem;
         ScrollRect scrollRect;
         RectTransform contentPanel;
         HorizontalLayoutGroup horizontalLayoutGroup;
 
         int currentMinute;
-        int currentIndex;
+        int currentIndex = -1;
         float currentSnapSpeed;
 
         float snapThreshold;
@@ -59,12 +63,14 @@ namespace Game.UI
         {
             if (debug) Debug.Log("[+]Drag");
             snapThreshold = 0f;
+            OnDragStart?.Invoke();
         }
 
         public void OnEndDrag(PointerEventData data)
         {
             if (debug) Debug.Log("[-]Drag");
             snapThreshold = threshold_untouched;
+            OnDragEnd?.Invoke();
         }
 
         void SnapToPosition()
@@ -81,21 +87,20 @@ namespace Game.UI
             int nextIndex = Mathf.RoundToInt(currentPosition / ItemLength);
             nextIndex = Mathf.Clamp(nextIndex, 0, sections.Length - 1);
 
+            if (nextIndex.Equals(currentIndex)) return;
+
             int nextMinute = (int)Mathf.Floor(currentPosition / ItemLength);
 
             bool playSound = nextMinute != currentMinute;
 
             if (playSound)
             {
-
                 PoolableAudio sound = nextMinute > currentMinute ? sfx_timer_up : sfx_timer_down;
                 Singleton.Audio.Play(sound);
                 currentMinute = nextMinute;
 
                 if (debug) Debug.Log("Minute: " + nextMinute);
             }
-
-            if (nextIndex.Equals(currentIndex)) return;
 
             currentIndex = nextIndex;
             OnTimerSet?.Invoke((currentIndex + 1) * 5);

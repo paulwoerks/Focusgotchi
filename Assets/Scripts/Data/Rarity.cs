@@ -1,4 +1,4 @@
 namespace Game
 {
-    public enum Rarity { Uncommon, Magic, Rare, Epic, Legendary, Mythic };
+    public enum Rarity { Common, Uncommon, Magic, Rare, Epic, Legendary, Mythic };
 }

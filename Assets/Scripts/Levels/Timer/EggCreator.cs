@@ -38,7 +38,7 @@ namespace Game
             }
 
             int interval = 5;
-            int upgradeSlots = 1 + (startTime - egg.Type.minTime) / interval;
+            int upgradeSlots = 3 + (startTime - egg.Type.minTime) / interval;
             egg.SetUpgradeSlots(upgradeSlots);
 
             OnEggSlotsSet?.Invoke(upgradeSlots);

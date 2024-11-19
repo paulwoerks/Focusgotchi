@@ -1,15 +1,13 @@
-using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game
+namespace Game.Lighting
 {
     public class SkyboxGradientController : MonoBehaviour
     {
+        [SerializeField] bool debug;
         [Header("Settings")]
-        [SerializeField] TwoColorGradient[] gradients;
+        [SerializeField] GradientDataseSO gradientDatabase;
         [SerializeField] float transitionTime = 7f;
-        [Tooltip("Optional")]
-        [SerializeField] string startGradient;
 
         [Header("References")]
         [SerializeField] Material material;
@@ -17,21 +15,10 @@ namespace Game
 
         [Header("Listening to ...")]
         [SerializeField] StringEventSO[] OnEvents;
-
-        Dictionary<string, TwoColorGradient> gradientsDictionary = new();
         TwoColorGradient activeGradient;
         float timePassed;
 
         #region Life Cycle
-        private void Awake()
-        {
-            foreach (TwoColorGradient gradient in gradients)
-            {
-                gradientsDictionary.Add(gradient.name, gradient);
-            }
-
-            if (!startGradient.Equals("")) SetGradient(startGradient);
-        }
 
         void OnEnable()
         {
@@ -55,9 +42,10 @@ namespace Game
         }
         #endregion
 
-        public void StartTransition(string name)
+        public void StartTransition(string gradientName)
         {
-            activeGradient = gradientsDictionary[name];
+            if (debug) Debug.Log(gradientName);
+            activeGradient = gradientDatabase.GetGradient(gradientName);
             timePassed = 0;
         }
 
@@ -77,21 +65,12 @@ namespace Game
             if (isTransitioned) activeGradient = null;
         }
 
-        void SetGradient(string gradientName)
+        public void SetGradient(string gradientName)
         {
-            activeGradient = gradientsDictionary[gradientName];
+            if (debug) Debug.Log(gradientName);
+            activeGradient = gradientDatabase.GetGradient(gradientName);
             material.SetColor(topProperty, activeGradient.topColor);
             material.SetColor(bottomProperty, activeGradient.bottomColor);
-        }
-        #endregion
-
-        #region Classes
-        [System.Serializable]
-        public class TwoColorGradient
-        {
-            public string name;
-            public Color topColor;
-            public Color bottomColor;
         }
         #endregion
     }

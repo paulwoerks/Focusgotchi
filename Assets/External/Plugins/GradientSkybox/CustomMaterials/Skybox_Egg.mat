@@ -114,12 +114,12 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BottomColor: {r: 0.08627444, g: 0.38039204, b: 0.8470588, a: 1}
+    - _BottomColor: {r: 0.9725487, g: 0.023529416, b: 0.34901947, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _MiddleColor: {r: 1, g: 1, b: 0.8, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _TopColor: {r: 0.015686277, g: 0.8745099, b: 0.7254903, a: 1}
+    - _TopColor: {r: 0.9921566, g: 0.8745097, b: 0.00392157, a: 1}
     - _Up: {r: 0, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &2720127981710160819

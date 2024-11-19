@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SC_02_Breed.unity
     guid: 993bb7bb85d134153b069e340a374d55
   - enabled: 1
+    path: Assets/Scenes/SC_02_Focus.unity
+    guid: 21bc1778bf5584de1b7ec76a8150b460
+  - enabled: 1
     path: Assets/Scenes/SC_03_Hatch.unity
     guid: 7ded8979edca5452bb24165c0e12f92b
   - enabled: 1

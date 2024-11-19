@@ -63,7 +63,7 @@ namespace Game
 
             GameObject newMonster = Singleton.Pooler.Spawn(info.Prefab, position, rotation);
             activeInstances.Add(newMonster);
-            newMonster.GetComponent<MonsterController>().SetMode(MonsterMode.Walking);
+            newMonster.GetComponent<MonsterController>().SetMode(MonsterMode.Patrolling);
         }
     }
 }

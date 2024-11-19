@@ -27,7 +27,7 @@ namespace Game
             if (debug) Debug.Log("Spawn Type: " + monsterInfo.ToString());
 
             GameObject monster = Singleton.Pooler.Spawn(monsterInfo.Prefab, monsterVisualizer.position, monsterVisualizer.rotation, monsterVisualizer);
-            monster.GetComponent<MonsterController>().SetMode(MonsterMode.Preview);
+            monster.GetComponent<MonsterController>().SetMode(MonsterMode.Posing);
             OnMonsterNameSet?.Invoke(monsterInfo.name);
             OnMonsterDescriptionSet?.Invoke(monsterInfo.description);
             OnMonsterRaritySet?.Invoke(monsterInfo.rarity.ToString());

@@ -1,5 +1,6 @@
 using UnityEngine;
 using Game.Management;
+using DG.Tweening;
 
 namespace Game
 {
@@ -8,15 +9,20 @@ namespace Game
         [SerializeField] bool debug;
         [Header("Settings")]
         [SerializeField] bool setOnAwake;
+        [SerializeField] bool setBreedColor;
+        [SerializeField] Color breedMaterialColor;
+        Color originalColor;
 
         [Header("References")]
         [SerializeField] EggSO egg;
         [SerializeField] GameObject fallbackVisual;
         [SerializeField] Transform animator;
+
         [Header("Listening to ...")]
         [SerializeField] StringEventSO OnEggTypeSet;
 
         GameObject visual;
+        new Renderer renderer;
 
         private void Awake()
         {
@@ -33,6 +39,15 @@ namespace Game
             OnEggTypeSet.Unsubscribe(SetVisual, this);
         }
 
+        void Start()
+        {
+            if (setBreedColor)
+            {
+                originalColor = renderer.material.GetColor("_BaseColor");
+                renderer.material.SetColor("_BaseColor", breedMaterialColor);
+            }
+        }
+
         void SetVisual(string _ = default)
         {
             DespawnVisual();
@@ -40,6 +55,12 @@ namespace Game
             GameObject prefab = egg.Type.visual != null ? egg.Type.visual : fallbackVisual;
 
             visual = Singleton.Pooler.Spawn(prefab, animator.position, transform.rotation, animator);
+            renderer = visual.GetComponent<MaterialBlinker>().renderer;
+        }
+
+        public void ResetEggColor()
+        {
+            renderer.material.DOColor(originalColor, 1.5f);
         }
 
         void DespawnVisual()

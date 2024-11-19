@@ -12,9 +12,8 @@ namespace Game.Camera
         [SerializeField] private float minZoom = 5f;
         [SerializeField] private float maxZoom = 20f;
 
-        [SerializeField] Vector2 mapBounds = new Vector2(10, 10);
+        [SerializeField] Vector2 mapBounds = new Vector2(5, 5);
         [SerializeField] CinemachineVirtualCamera virtualCamera;
-        CinemachineComponentBase virtualCameraComponent;
 
         private Plane plane;
         private UnityEngine.Camera mainCamera;
@@ -28,11 +27,10 @@ namespace Game.Camera
         void Awake()
         {
             mainCamera = UnityEngine.Camera.main;
-            virtualCameraComponent = virtualCamera.GetCinemachineComponent<CinemachineFramingTransposer>();
             plane = new Plane(Vector3.up, transform.position); // Ebene initialisieren
 
             // Starte Zoom auf die aktuelle Orthographic Size der Kamera
-            targetZoom = virtualCamera.m_Lens.OrthographicSize;
+            targetZoom = virtualCamera.m_Lens.Orthographic ? virtualCamera.m_Lens.OrthographicSize : virtualCamera.m_Lens.FieldOfView;
         }
 
         void OnEnable()
@@ -53,6 +51,7 @@ namespace Game.Camera
         }
         #endregion
 
+        #region Zoom
         private void HandleZoom(float zoomDelta)
         {
             float delta = zoomDelta * zoomStrength;
@@ -65,20 +64,37 @@ namespace Game.Camera
         {
             if (virtualCamera == null) return;
 
-            float currentSize = virtualCamera.m_Lens.OrthographicSize;
+            bool isOrthographic = virtualCamera.m_Lens.Orthographic;
+            float currentSize = isOrthographic ? virtualCamera.m_Lens.OrthographicSize : virtualCamera.m_Lens.FieldOfView;
 
-            // Interpoliere nur, wenn der aktuelle Wert nicht bereits dem Zielwert entspricht
-            if (Mathf.Abs(currentSize - targetZoom) > 0.01f)
-            {
-                virtualCamera.m_Lens.OrthographicSize = Mathf.SmoothDamp(
-                    currentSize,
-                    targetZoom,
-                    ref zoomVelocity,
-                    zoomSpeed // Dauer der Glättung
-                );
-            }
+            if (Mathf.Abs(currentSize - targetZoom) <= 0.01f) return;
+
+            if (isOrthographic) HandleOrthographicZoom(currentSize);
+            else HandlePerspectiveZoom(currentSize);
         }
 
+        void HandleOrthographicZoom(float currentSize)
+        {
+            virtualCamera.m_Lens.OrthographicSize = Mathf.SmoothDamp(
+                currentSize,
+                targetZoom,
+                ref zoomVelocity,
+                zoomSpeed
+            );
+        }
+
+        void HandlePerspectiveZoom(float currentSize)
+        {
+            virtualCamera.m_Lens.FieldOfView = Mathf.SmoothDamp(
+                currentSize,
+                targetZoom,
+                ref zoomVelocity,
+                zoomSpeed
+            );
+        }
+        #endregion
+
+        #region Drag
         void HandleDrag(Vector2 primaryPosition)
         {
             Vector3 delta = PlanePositionDelta(primaryPosition);
@@ -96,6 +112,7 @@ namespace Game.Camera
             float zClamped = Mathf.Clamp(transform.localPosition.z, -mapBounds.y, mapBounds.y);
             transform.localPosition = new Vector3(xClamped, transform.localPosition.y, zClamped);
         }
+        #endregion
 
         private Vector3 PlanePositionDelta(Vector2 primaryPosition)
         {
