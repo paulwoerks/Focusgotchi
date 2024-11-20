@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using System.Collections.Generic;
 
 namespace Game
 {
@@ -40,8 +41,10 @@ namespace Game
                 desiredSize -= addSize * times;
             }
             lastValue = value;
-            transform.DORotate(desiredRotation, duration, RotateMode.Fast);
-            transform.DOScale(desiredSize, duration / 2);
+
+            Sequence sequence = DOTween.Sequence();
+            sequence.Append(transform.DORotate(desiredRotation, duration, RotateMode.Fast))
+            .Join(transform.DOScale(desiredSize, duration / 2));
         }
     }
 }

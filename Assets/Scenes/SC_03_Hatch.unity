@@ -302,6 +302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d9d0ac8b3cc4b66937bbe7d32d4261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  debug: 0
   updateOnEnable: 0
   inputType: 4
   voidEvent: {fileID: 0}
@@ -427,7 +428,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 108180563}
-  m_Layer: 0
+  - component: {fileID: 108180565}
+  - component: {fileID: 108180564}
+  m_Layer: 6
   m_Name: MonsterVisualizer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -450,6 +453,50 @@ Transform:
   - {fileID: 1668476253}
   m_Father: {fileID: 510398164}
   m_LocalEulerAnglesHint: {x: 0, y: -30, z: 0}
+--- !u!136 &108180564
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108180562}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 2
+  m_Height: 5
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &108180565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108180562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11cd8186af49c413d9ea63630b05a27a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  rotationRate: 0.8
+  xRotation: 1
+  yRotation: 0
+  invertX: 0
+  invertY: 0
+  touchAnywhere: 0
 --- !u!1 &235783950
 GameObject:
   m_ObjectHideFlags: 0
@@ -597,6 +644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d9d0ac8b3cc4b66937bbe7d32d4261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  debug: 0
   updateOnEnable: 0
   inputType: 4
   voidEvent: {fileID: 0}
@@ -2495,6 +2543,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d9d0ac8b3cc4b66937bbe7d32d4261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  debug: 0
   updateOnEnable: 0
   inputType: 4
   voidEvent: {fileID: 0}
@@ -2760,6 +2809,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d9d0ac8b3cc4b66937bbe7d32d4261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  debug: 0
   updateOnEnable: 0
   inputType: 0
   voidEvent: {fileID: 11400000, guid: f9a287cc4721241bbae822702470bc2b, type: 2}
