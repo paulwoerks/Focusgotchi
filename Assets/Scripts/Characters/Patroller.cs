@@ -87,7 +87,7 @@ namespace Game
 
         Vector3 PickDestination()
         {
-            return new Vector3(Random.Range(-walkingRange.x, walkingRange.x), 0, Random.Range(-walkingRange.y, walkingRange.y));
+            return new Vector3(Random.Range(-walkingRange.x, walkingRange.x), transform.position.y, Random.Range(-walkingRange.y, walkingRange.y));
         }
 
         IEnumerator IdleTimer()

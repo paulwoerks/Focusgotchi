@@ -7,7 +7,7 @@ namespace Game
     {
         [SerializeField] bool debug;
         [SerializeField] MonsterDatabaseSO monsterDatabase;
-        [SerializeField] EggSO egg;
+        [SerializeField] FocusSO egg;
         [SerializeField] Transform monsterVisualizer;
 
         [Header("Broadcasting on ...")]

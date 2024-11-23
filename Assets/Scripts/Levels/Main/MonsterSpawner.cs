@@ -7,6 +7,7 @@ namespace Game
     public class MonsterSpawner : MonoBehaviour
     {
         [SerializeField] Vector2 mapSize = new Vector2(20, 10);
+        [SerializeField] float spawnHeight = 4.5f;
         [SerializeField] MonsterDatabaseSO monsterDatabase;
         [SerializeField] List<GameObject> activeInstances;
 
@@ -44,7 +45,9 @@ namespace Game
 
         Vector3 GetRandomPosition()
         {
-            return new Vector3(Random.Range(-mapSize.x, mapSize.x), 0, Random.Range(-mapSize.y, mapSize.y));
+            Vector3 position = new Vector3(Random.Range(-mapSize.x, mapSize.x), 0, Random.Range(-mapSize.y, mapSize.y));
+            position.y = spawnHeight;
+            return position;
         }
 
         Quaternion GetRandomRotation()

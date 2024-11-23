@@ -7668,7 +7668,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  updateOnEnable: 0
+  updateOnStart: 0
   inputType: 4
   voidEvent: {fileID: 0}
   boolEvent: {fileID: 0}
@@ -21055,10 +21055,10 @@ MonoBehaviour:
   setOnAwake: 0
   setBreedColor: 0
   breedMaterialColor: {r: 0, g: 0, b: 0, a: 0}
-  egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  focusObject: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   fallbackVisual: {fileID: 0}
   animator: {fileID: 811719699}
-  OnEggTypeSet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
+  OnEggRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
 --- !u!114 &1229159964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21923,7 +21923,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  updateOnEnable: 0
+  updateOnStart: 0
   inputType: 2
   voidEvent: {fileID: 0}
   boolEvent: {fileID: 0}
@@ -28137,7 +28137,7 @@ MonoBehaviour:
   - {fileID: 2079315411}
   OnRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
   OnEggSlotsSet: {fileID: 11400000, guid: 880c4ecc3c6e64b24ad044690200c4a9, type: 2}
-  OnEggSlotClaimed: {fileID: 11400000, guid: 8e335ea3c19df444d9f8b70620610631, type: 2}
+  OnUpgradeSlot: {fileID: 11400000, guid: 78b70684d2ab24caeaebcbb66d0f950a, type: 2}
   startClaimable: 0
 --- !u!114 &1755423318
 MonoBehaviour:
@@ -28340,128 +28340,6 @@ MonoBehaviour:
         m_Calls: []
   m_LegacyBlendHint: 0
   m_ComponentOwner: {fileID: 1784347953}
---- !u!1001 &1801585176
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8079699175781902509, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8893214238190826007, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_Name
-      value: Egg 05C
-      objectReference: {fileID: 0}
-    - target: {fileID: 8893214238190826007, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0d5531377bbd2e8448cf598680d5ab8a, type: 3}
---- !u!1001 &1821162237
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4639242185023896083, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5416201548125135017, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_Name
-      value: Egg_1_Magic
-      objectReference: {fileID: 0}
-    - target: {fileID: 5416201548125135017, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
 --- !u!1001 &1823050875
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29413,7 +29291,7 @@ MonoBehaviour:
   - {fileID: 977592663}
   - {fileID: 1823050877}
   - {fileID: 1023022270}
-  OnTimerSet: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
+  OnSetStartTime: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
   OnDragStart:
     m_PersistentCalls:
       m_Calls:
@@ -29896,7 +29774,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  updateOnEnable: 0
+  updateOnStart: 0
   inputType: 2
   voidEvent: {fileID: 0}
   boolEvent: {fileID: 0}
@@ -30814,55 +30692,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a22785e1127564c988f1c3ffafe5aff3, type: 3}
---- !u!1 &2127955244
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2127955246}
-  - component: {fileID: 2127955247}
-  m_Layer: 0
-  m_Name: EggCreator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2127955246
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2127955244}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2127955247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2127955244}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a99f37c27538446768a5a59997f71fa6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eggIndex: {fileID: 11400000, guid: e1520fcdfe0b640bb94c23220b6a3c32, type: 2}
-  egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
-  OnTimerSet: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
-  OnEggTypeSet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
-  OnEggSlotsSet: {fileID: 11400000, guid: 880c4ecc3c6e64b24ad044690200c4a9, type: 2}
 --- !u!1 &2136102268
 GameObject:
   m_ObjectHideFlags: 0
@@ -31716,6 +31545,3 @@ SceneRoots:
   - {fileID: 1555524904}
   - {fileID: 1642871374}
   - {fileID: 510398164}
-  - {fileID: 2127955246}
-  - {fileID: 1821162237}
-  - {fileID: 1801585176}

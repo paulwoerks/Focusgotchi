@@ -8,11 +8,15 @@ namespace Game.Management.Input
     {
         [SerializeField] bool debug;
         [SerializeField] int touchCount;
+        bool isZoom;
 
         // Events
         public Action<float> OnZoom;
         public Action<Vector2> OnDrag;
 
+        public bool IsPrimary => touchCount > 0;
+        public bool IsZoom => isZoom;
+        public int TouchCount => touchCount;
         public Vector2 PrimaryPosition { get; private set; }
         public Vector2 PrimaryDelta { get; private set; }
 
@@ -80,6 +84,7 @@ namespace Game.Management.Input
             float scrollDelta = context.ReadValue<Vector2>().y;
             OnZoom?.Invoke(scrollDelta);
             if (debug) Debug.Log($"Scroll Delta: {scrollDelta}");
+            isZoom = !context.canceled;
         }
 
         void Update()

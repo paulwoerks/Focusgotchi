@@ -19,7 +19,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 403c97cea764a414eafb3dfedb3f4f24, type: 2}
   - {fileID: 11400000, guid: 10f1e2dc1ff064ed0a664134d9661a36, type: 2}
   - {fileID: 11400000, guid: ea018faa3e8d042469de7ef3ecc44ba4, type: 2}
-  collection:
-  - name: Blossom
-    quantity: 1
+  collection: []
   debug: 1

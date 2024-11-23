@@ -14,12 +14,12 @@ namespace Game
         Color originalColor;
 
         [Header("References")]
-        [SerializeField] EggSO egg;
+        [SerializeField] FocusSO focusObject;
         [SerializeField] GameObject fallbackVisual;
         [SerializeField] Transform animator;
 
         [Header("Listening to ...")]
-        [SerializeField] StringEventSO OnEggTypeSet;
+        [SerializeField] StringEventSO OnEggRaritySet;
 
         GameObject visual;
         new Renderer renderer;
@@ -31,12 +31,12 @@ namespace Game
 
         private void OnEnable()
         {
-            OnEggTypeSet.Subscribe(SetVisual, this);
+            OnEggRaritySet.Subscribe(SetVisual, this);
         }
 
         private void OnDisable()
         {
-            OnEggTypeSet.Unsubscribe(SetVisual, this);
+            OnEggRaritySet.Unsubscribe(SetVisual, this);
         }
 
         void Start()
@@ -52,7 +52,7 @@ namespace Game
         {
             DespawnVisual();
 
-            GameObject prefab = egg.Type.visual != null ? egg.Type.visual : fallbackVisual;
+            GameObject prefab = focusObject.Egg.visual != null ? focusObject.Egg.visual : fallbackVisual;
 
             visual = Singleton.Pooler.Spawn(prefab, animator.position, transform.rotation, animator);
             renderer = visual.GetComponent<MaterialBlinker>().renderer;

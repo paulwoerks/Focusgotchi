@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Lighting
 {
-    [CreateAssetMenu(menuName = "Data/Gradients")]
+    [CreateAssetMenu(menuName = "Data/Database/Gradients")]
     public class GradientDataseSO : ScriptableObject
     {
         [SerializeField] TwoColorGradient[] gradients;

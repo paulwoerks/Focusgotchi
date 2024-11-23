@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 77c0d007c676a4ce899c849d99a44a34, type: 3}
-  m_Name: OnTimerSet
+  m_Name: OnSlotsSet
   m_EditorClassIdentifier: 
   subscribers:
     GameObjects: []
     ScriptableObjects: []
-  value: 60
+  value: 3

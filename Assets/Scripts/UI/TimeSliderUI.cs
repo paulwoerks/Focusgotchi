@@ -20,8 +20,7 @@ namespace Game.UI
         [SerializeField] TimeSliderSectionUI[] sections;
 
         [Header("Broadcasting on ...")]
-        [SerializeField] IntEventSO OnTimerSet;
-
+        [SerializeField] IntEventSO OnSetStartTime;
         [SerializeField] UnityEvent OnDragStart;
         [SerializeField] UnityEvent OnDragEnd;
         RectTransform sampleListItem;
@@ -83,11 +82,12 @@ namespace Game.UI
 
         void UpdateCenterItem()
         {
+            int lastIndex = currentIndex;
             float currentPosition = 0 - contentPanel.localPosition.x;
-            int nextIndex = Mathf.RoundToInt(currentPosition / ItemLength);
-            nextIndex = Mathf.Clamp(nextIndex, 0, sections.Length - 1);
+            currentIndex = Mathf.RoundToInt(currentPosition / ItemLength);
+            currentIndex = Mathf.Clamp(currentIndex, 0, sections.Length - 1);
 
-            if (nextIndex.Equals(currentIndex)) return;
+            if (currentIndex.Equals(lastIndex)) return;
 
             int nextMinute = (int)Mathf.Floor(currentPosition / ItemLength);
 
@@ -102,8 +102,8 @@ namespace Game.UI
                 if (debug) Debug.Log("Minute: " + nextMinute);
             }
 
-            currentIndex = nextIndex;
-            OnTimerSet?.Invoke((currentIndex + 1) * 5);
+            int minutes = (currentIndex + 1) * 5;
+            OnSetStartTime.Invoke(minutes);
         }
     }
 }

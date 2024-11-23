@@ -15,6 +15,7 @@ namespace Game
         {
             animator = GetComponent<Animator>();
         }
+
         public void Spawn()
         {
             SetClaimed();
@@ -26,7 +27,7 @@ namespace Game
             currentState = nextState;
 
             SetIconActive((int)currentState);
-            animator.SetTrigger("Appear");
+            animator?.SetTrigger("Appear");
             if (debug) Debug.Log(currentState);
         }
 
@@ -38,7 +39,7 @@ namespace Game
             currentState = nextState;
 
             SetIconActive((int)currentState);
-            animator.SetTrigger("Appear");
+            animator?.SetTrigger("Appear");
             if (debug) Debug.Log(currentState);
         }
 
@@ -57,7 +58,7 @@ namespace Game
             if (currentState.Equals(nextState)) return;
             currentState = nextState;
             SetIconActive((int)currentState);
-            animator.SetTrigger("NextToClaim");
+            animator?.SetTrigger("NextToClaim");
             if (debug) Debug.Log(currentState);
         }
 

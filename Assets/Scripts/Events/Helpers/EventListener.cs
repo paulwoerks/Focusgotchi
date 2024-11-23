@@ -1,14 +1,13 @@
 using UnityEngine;
 using Sirenix.OdinInspector;
 using UnityEngine.Events;
-using Codice.Client.BaseCommands;
 
 namespace Game.Events.Helpers
 {
     public class EventListener : MonoBehaviour
     {
         [SerializeField] bool debug;
-        [SerializeField] bool updateOnEnable;
+        [SerializeField] bool updateOnStart;
 
         [SerializeField] EventType inputType;
 
@@ -47,7 +46,6 @@ namespace Game.Events.Helpers
         [ShowIf("outputType", EventType.Float)]
         [SerializeField] UnityEvent<float> OnFloat;
 
-
         [ShowIf("outputType", EventType.String)]
         [SerializeField] string text = "{value}";
         [ShowIf("outputType", EventType.String)]
@@ -61,6 +59,39 @@ namespace Game.Events.Helpers
         void OnDisable()
         {
             Unsubscribe();
+        }
+
+        void Start()
+        {
+            if (updateOnStart)
+            {
+                switch (inputType)
+                {
+                    case EventType.Void:
+                        OnVoid.Invoke();
+                        break;
+                    case EventType.Boolean:
+                        if (outputType.Equals(inputType)) OnDecideBool(boolEvent.Value);
+                        else if (outputType.Equals(EventType.Void)) OnVoid.Invoke();
+                        break;
+                    case EventType.Integer:
+                        int intValue = intEvent.Value;
+                        if (outputType.Equals(inputType)) OnInt.Invoke(intValue);
+                        else if (outputType.Equals(EventType.String)) OnConvertString(intValue);
+                        else if (outputType.Equals(EventType.Void)) OnVoid.Invoke();
+                        break;
+                    case EventType.Float:
+                        float floatValue = floatEvent.Value;
+                        if (outputType.Equals(inputType)) OnFloat.Invoke(floatValue);
+                        else if (outputType.Equals(EventType.String)) OnConvertString(floatValue);
+                        else if (outputType.Equals(EventType.Void)) OnVoid.Invoke();
+                        break;
+                    case EventType.String:
+                        if (outputType.Equals(inputType)) OnString.Invoke(stringEvent.Value);
+                        else if (outputType.Equals(EventType.Void)) OnVoid.Invoke();
+                        break;
+                }
+            }
         }
 
         public void Subscribe()

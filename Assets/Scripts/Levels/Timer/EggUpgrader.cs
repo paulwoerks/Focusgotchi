@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
+using Sirenix.OdinInspector;
 
 namespace Game
 {
@@ -11,50 +12,29 @@ namespace Game
         [SerializeField] int chance = 5;
         int currentChance;
 
-        [Header("Listening to ...")]
-        [SerializeField] IntEventSO OnSlotsSet;
+        [Title("References")]
+        [SerializeField] FocusSO focus;
 
         [Header("Broadcasting on ...")]
-        [SerializeField] StringEventSO OnEggRaritySet;
-        [SerializeField] IntEventSO OnUpgrade;
-        [SerializeField] UnityEvent OnLastUpgrade;
         [SerializeField] VoidEventSO OnHatch;
         [SerializeField] UnityEvent OnHatched;
-        int slots;
         int upgraded;
-
-        void Awake()
-        {
-            slots = OnSlotsSet.Value;
-        }
-
-        public void TapEgg()
-        {
-            if (upgraded > slots) return;
-            upgraded += 1;
-            if (upgraded > slots) StartCoroutine(Hatch());
-            else OnUpgrade?.Invoke(upgraded);
-            if (upgraded == slots) OnLastUpgrade.Invoke();
-        }
 
         void Upgrade()
         {
-            if (upgraded > slots) return;
-            if (upgraded == slots) StartCoroutine(Hatch());
+            if (upgraded > focus.Slots) return;
+            if (upgraded == focus.Slots) StartCoroutine(Hatch());
 
             bool isRarityUpgrade = currentChance >= Random.Range(0, 100);
 
             if (isRarityUpgrade)
             {
-                // Upgrade Rarity
-                OnUpgrade?.Invoke(1);
+                focus.OnUpgradeRarity();
             }
             else
             {
                 currentChance += chance;
-                OnUpgrade?.Invoke(1);
             }
-            upgraded += 1;
             if (debug) Debug.Log("Upgrade: " + isRarityUpgrade);
         }
 

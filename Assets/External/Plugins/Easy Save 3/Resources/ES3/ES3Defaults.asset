@@ -39,7 +39,6 @@ MonoBehaviour:
     - External
     - Game
     - Game.Camera
-    - Game.Data
     - Game.Events.Helpers
     - Game.Levels
     - Game.Management

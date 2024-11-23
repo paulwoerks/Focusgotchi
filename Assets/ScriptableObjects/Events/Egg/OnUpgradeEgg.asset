@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd13689d015a64f08b28971c82098036, type: 3}
-  m_Name: OnEnchantmentTap
+  m_Name: OnUpgradeEgg
   m_EditorClassIdentifier: 
+  debug: 0
   subscribers:
     GameObjects: []
     ScriptableObjects: []

@@ -4,8 +4,8 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
-  - OnSetTimer: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
-  - OnTimerEnd: {fileID: 11400000, guid: f9a287cc4721241bbae822702470bc2b, type: 2}
+  - currentFocus: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  - OnTimerPause: {fileID: 11400000, guid: 4b6741c92e5ac47ea8fba47a4758456d, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4622993139664796330, guid: 1887b4a80b30811478c3679b83e7aff8, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5581208694390669489, guid: 1887b4a80b30811478c3679b83e7aff8, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6210231834518433474, guid: 1887b4a80b30811478c3679b83e7aff8, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7259183317418065222, guid: 1887b4a80b30811478c3679b83e7aff8, type: 3}
       propertyPath: m_Name
@@ -92,6 +92,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4175380453561140337}
   m_SourcePrefab: {fileID: 100100000, guid: 1887b4a80b30811478c3679b83e7aff8, type: 3}
+--- !u!137 &4894068974197509314 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7817338101961052461, guid: 1887b4a80b30811478c3679b83e7aff8, type: 3}
+  m_PrefabInstance: {fileID: 3429484899978862063}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5416201548125135017 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7259183317418065222, guid: 1887b4a80b30811478c3679b83e7aff8, type: 3}
@@ -112,7 +117,7 @@ MonoBehaviour:
   debug: 0
   propertyName: _EmissionColor
   blinkTime: 0.1
-  renderer: {fileID: 0}
+  renderer: {fileID: 4894068974197509314}
 --- !u!114 &4175380453561140337
 MonoBehaviour:
   m_ObjectHideFlags: 0

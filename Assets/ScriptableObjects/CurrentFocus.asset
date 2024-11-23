@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9f1131859a4741339a858676c6be334, type: 3}
+  m_Name: CurrentFocus
+  m_EditorClassIdentifier: 
+  debug: 1
+  egg:
+    rarity: 6
+    visual: {fileID: 8765163003181691307, guid: c9c692d6345274c468f886cb4554db37, type: 3}
+    minTime: 130
+  eggDatabase: {fileID: 11400000, guid: e1520fcdfe0b640bb94c23220b6a3c32, type: 2}
+  OnSetStartTime: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
+  OnRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
+  OnSlotsSet: {fileID: 11400000, guid: 880c4ecc3c6e64b24ad044690200c4a9, type: 2}
+  OnTimeUpdated: {fileID: 11400000, guid: 8f17abe0062e3440486140f3f013904b, type: 2}
+  OnProgressUpdated: {fileID: 11400000, guid: a07d6e429090f4e5ba52bc5ecec3568a, type: 2}
+  OnTimerEnd: {fileID: 11400000, guid: f9a287cc4721241bbae822702470bc2b, type: 2}

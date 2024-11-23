@@ -1,6 +1,7 @@
 using UnityEngine;
 using Game.Management;
 using Cinemachine;
+using System;
 
 namespace Game.Camera
 {
@@ -12,7 +13,14 @@ namespace Game.Camera
         [SerializeField] private float minZoom = 5f;
         [SerializeField] private float maxZoom = 20f;
 
-        [SerializeField] Vector2 mapBounds = new Vector2(5, 5);
+        [SerializeField] Vector2 maxBounds = Vector2.one * 5f;
+        [SerializeField] Vector2 minBounds = Vector2.zero;
+
+        [SerializeField] float boundsTolerance = 2f;
+
+        float zoomProgress => (maxZoom - targetZoom) / minZoom;
+        Vector2 zoomBounds => maxBounds * zoomProgress;
+
         [SerializeField] CinemachineVirtualCamera virtualCamera;
 
         private Plane plane;
@@ -48,6 +56,7 @@ namespace Game.Camera
         void Update()
         {
             SmoothZoom();
+            ClampPosition();
         }
         #endregion
 
@@ -101,16 +110,29 @@ namespace Game.Camera
             if (debug) Debug.Log(delta);
             transform.Translate(delta, Space.World); // Bewege das GameObject
 
-            ClampPosition();
-
             plane.SetNormalAndPosition(Vector3.up, transform.position);
         }
 
         void ClampPosition()
         {
-            float xClamped = Mathf.Clamp(transform.localPosition.x, -mapBounds.x, mapBounds.x);
-            float zClamped = Mathf.Clamp(transform.localPosition.z, -mapBounds.y, mapBounds.y);
-            transform.localPosition = new Vector3(xClamped, transform.localPosition.y, zClamped);
+            float boundDuration = 3f;
+
+            bool smoothClamp = Singleton.InputReader.TouchCount != 1 || Singleton.InputReader.IsZoom;
+
+            Vector2 bounds = zoomBounds;
+
+            if (smoothClamp)
+            {
+                float xClamped = Mathf.Clamp(transform.localPosition.x, -bounds.x, bounds.x);
+                float zClamped = Mathf.Clamp(transform.localPosition.z, -bounds.y, bounds.y);
+                transform.localPosition = Vector3.Lerp(transform.localPosition, new Vector3(xClamped, transform.localPosition.y, zClamped), boundDuration * Time.deltaTime);
+            }
+
+            if (zoomProgress > 0f) { bounds += Vector2.one * boundsTolerance; }
+
+            float _xClamped = Mathf.Clamp(transform.localPosition.x, -bounds.x, bounds.x);
+            float _zClamped = Mathf.Clamp(transform.localPosition.z, -bounds.y, bounds.y);
+            transform.localPosition = new Vector3(_xClamped, transform.localPosition.y, _zClamped);
         }
         #endregion
 

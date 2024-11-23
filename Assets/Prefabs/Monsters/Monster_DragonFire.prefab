@@ -113,7 +113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 2
   rotationSpeed: 5
-  walkingRange: {x: 5, y: 15}
+  walkingRange: {x: 5, y: 5}
   minMaxIdleTime: {x: 2, y: 5}
 --- !u!114 &1587758880042531344
 MonoBehaviour:

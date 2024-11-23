@@ -30,7 +30,6 @@ namespace Game.Management
             }
             else
             {
-                StartCoroutine(PreloadScene(transition.scene));
                 transitionRoutine = StartCoroutine(Transition(transition));
             }
         }
@@ -52,14 +51,15 @@ namespace Game.Management
             float animationTime = 1f / transition.time;
             transitionAnimator.speed = animationTime;
 
-            while (!isSceneReady) yield return null;
-
             image.color = transition.color;
-            transitionAnimator.SetTrigger(transition.mode.ToString());
+            transitionAnimator.Play("Fade In");
 
             yield return new WaitForSeconds(transition.time / 2f);
+            StartCoroutine(PreloadScene(transition.scene));
+            while (!isSceneReady) yield return null;
             scenePreload.allowSceneActivation = true;
             transitionRoutine = null;
+            transitionAnimator.Play("Fade Out");
         }
     }
 }

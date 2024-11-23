@@ -12,30 +12,33 @@ namespace Game
         [Header("Listening to ...")]
         [SerializeField] StringEventSO OnRaritySet;
         [SerializeField] IntEventSO OnEggSlotsSet;
-        [SerializeField] IntEventSO OnEggSlotClaimed;
+        [SerializeField] VoidEventSO OnUpgradeSlot;
 
         [SerializeField] bool startClaimable = false;
 
+        int claimed = -1;
+
         void Awake()
         {
-            UpdateCount(OnEggSlotsSet.Value);
+            UpdateSlots(OnEggSlotsSet.Value);
         }
         private void OnEnable()
         {
-            OnEggSlotsSet.Subscribe(UpdateCount, gameObject);
-            OnEggSlotClaimed.Subscribe(UpdateSlotClaimed, gameObject);
+            OnEggSlotsSet.Subscribe(UpdateSlots, gameObject);
+            OnUpgradeSlot.Subscribe(UpdateClaimed, gameObject);
             OnRaritySet.Subscribe(SetCount, gameObject);
         }
 
         private void OnDisable()
         {
-            OnEggSlotsSet.Unsubscribe(UpdateCount, gameObject);
-            OnEggSlotClaimed.Unsubscribe(UpdateSlotClaimed, gameObject);
+            OnEggSlotsSet.Unsubscribe(UpdateSlots, gameObject);
+            OnUpgradeSlot.Unsubscribe(UpdateClaimed, gameObject);
+            OnRaritySet.Unsubscribe(SetCount, gameObject);
         }
 
         void Start()
         {
-            if (startClaimable) UpdateSlotClaimed(0);
+            if (startClaimable) UpdateClaimed();
         }
 
         void SetCount(string _)
@@ -50,11 +53,11 @@ namespace Game
             }
         }
 
-        public void UpdateCount(int enchantments)
+        public void UpdateSlots(int slots)
         {
             for (int i = 0; i < slotsUI.Length; i++)
             {
-                bool active = i < enchantments;
+                bool active = i < slots;
                 GameObject slot = slotsUI[i];
 
                 bool wasActive = slot.activeSelf;
@@ -66,21 +69,22 @@ namespace Game
             }
         }
 
-        public void UpdateSlotClaimed(int nextToClaimIndex)
+        public void UpdateClaimed()
         {
+            claimed += 1;
             for (int i = 0; i < OnEggSlotsSet.Value; i++)
             {
                 UpgradeSlotUI slotUI = slotsUI[i].GetComponent<UpgradeSlotUI>();
 
-                if (i < nextToClaimIndex)
+                if (i < claimed)
                 {
                     slotUI.SetClaimed();
                 }
-                else if (i == nextToClaimIndex)
+                else if (i == claimed)
                 {
                     slotUI.SetNextToClaim();
                 }
-                else if (i > nextToClaimIndex)
+                else if (i > claimed)
                 {
                     slotUI.SetStateClaimable();
                 }
