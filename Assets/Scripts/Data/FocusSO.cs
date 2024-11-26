@@ -1,4 +1,5 @@
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Game
@@ -8,12 +9,12 @@ namespace Game
     {
         [SerializeField] bool debug;
         [Header("Stats")]
-        [SerializeField] EggPreset egg = new();
+        [SerializeField] EggPreset egg;
         public int Slots { get; private set; }
         public int StartTime { get; private set; }
         public int TimeLeft { get; private set; }
-        public float TimerProgress { get; private set; }
-        public bool IsUpgradable => Enum.IsDefined(typeof(Rarity), (int)egg.rarity + 1);
+        public float TimerProgress => 1f - (float)TimeLeft / (float)StartTime;
+        public bool IsUpgradable => Enum.IsDefined(typeof(Rarity), (int)egg.Rarity + 1);
 
         [Header("References")]
         [SerializeField] EggDatabaseSO eggDatabase;
@@ -30,6 +31,7 @@ namespace Game
 
         public EggPreset Egg => egg;
 
+
         void OnEnable()
         {
             OnSetStartTime.Subscribe(SetStartTime, this);
@@ -39,7 +41,17 @@ namespace Game
         {
             OnSetStartTime.Unsubscribe(SetStartTime, this);
         }
-
+#if UNITY_EDITOR
+        [Button("Add StartTime")]
+        void AddStartTime()
+        {
+            SetStartTime(StartTime + 5);
+        }
+#endif
+        public void Reset()
+        {
+            egg = null;
+        }
         public void SetStartTime(int minutes)
         {
             int seconds = minutes * 60;
@@ -48,38 +60,35 @@ namespace Game
 
             if (debug) Debug.Log($"Set StartTime: {StartTime}");
 
-            SetRarity();
-            SetSlots();
-        }
-
-        public void SetRarity()
-        {
-            Rarity rarity = eggDatabase.GetRarity(StartTime, debug);
-            if (rarity.Equals(egg.rarity)) return;
-            egg = eggDatabase.GetPreset(rarity, debug);
-            OnRaritySet?.Invoke(egg.rarity.ToString());
-            if (debug) Debug.Log($"Set Rarity: {rarity}");
+            SetRarity(eggDatabase.GetRarity(StartTime, debug));
+            SetSlots(StartTime);
         }
 
         public void OnUpgradeRarity()
         {
-            int nextIndex = (int)egg.rarity + 1;
+            int nextIndex = (int)egg.Rarity + 1;
             if (!Enum.IsDefined(typeof(Rarity), nextIndex))
             {
                 Debug.LogWarning("Next rarity doesnt exist");
                 return;
             }
-            Rarity nextRarity = (Rarity)((int)egg.rarity + 1);
-            egg.rarity = nextRarity;
-            if (debug) Debug.Log($"Upgrade Rarity: {egg.rarity}");
+            Rarity nextRarity = (Rarity)((int)egg.Rarity + 1);
+            SetRarity(nextRarity);
         }
 
-        public void SetSlots()
+        void SetRarity(Rarity to)
         {
-            int minutes = StartTime / 60;
+            if (egg != null && to.Equals(egg.Rarity)) return;
+            egg = eggDatabase.GetPreset(to, debug);
+            OnRaritySet?.Invoke(egg.Rarity.ToString());
+        }
+
+        public void SetSlots(int startTime)
+        {
+            int minutes = startTime / 60;
             int interval = 5;
 
-            int newSlots = 3 + (minutes - Egg.minTime) / interval;
+            int newSlots = 3 + (minutes - Egg.MinTime) / interval;
 
             if (Slots.Equals(newSlots)) return;
 
@@ -90,16 +99,17 @@ namespace Game
 
         public void ReduceTime(int seconds = 1)
         {
-            if (TimeLeft <= 0) return;
+            if (TimeLeft == 0) return;
             TimeLeft -= seconds;
 
-            if (TimeLeft <= 0)
-            {
-                TimeLeft = 0;
-                OnTimerEnd?.Invoke();
-            }
+            TimeLeft = Mathf.Clamp(TimeLeft, 0, StartTime);
+
+            if (debug) Debug.Log("TimeLeft: " + TimeLeft);
+
             OnTimeUpdated?.Invoke(GetTimeToString(TimeLeft));
             OnProgressUpdated?.Invoke(TimerProgress);
+
+            if (TimeLeft == 0) OnTimerEnd?.Invoke();
         }
 
         string GetTimeToString(int timeInSeconds)

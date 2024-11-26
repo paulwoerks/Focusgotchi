@@ -14,6 +14,8 @@ namespace Game.Management.Input
         public Action<float> OnZoom;
         public Action<Vector2> OnDrag;
 
+        public Action OnPrimaryUp;
+
         public bool IsPrimary => touchCount > 0;
         public bool IsZoom => isZoom;
         public int TouchCount => touchCount;
@@ -63,6 +65,7 @@ namespace Game.Management.Input
             touchCount -= 1;
             PrimaryPosition = gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>();
             if (debug) Debug.Log("[-] Primary " + gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
+            OnPrimaryUp?.Invoke();
         }
 
         void StartSecondary(InputAction.CallbackContext context)

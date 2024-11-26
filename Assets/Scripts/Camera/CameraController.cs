@@ -1,7 +1,6 @@
 using UnityEngine;
 using Game.Management;
 using Cinemachine;
-using System;
 
 namespace Game.Camera
 {
@@ -36,7 +35,6 @@ namespace Game.Camera
         {
             mainCamera = UnityEngine.Camera.main;
             plane = new Plane(Vector3.up, transform.position); // Ebene initialisieren
-
             // Starte Zoom auf die aktuelle Orthographic Size der Kamera
             targetZoom = virtualCamera.m_Lens.Orthographic ? virtualCamera.m_Lens.OrthographicSize : virtualCamera.m_Lens.FieldOfView;
         }

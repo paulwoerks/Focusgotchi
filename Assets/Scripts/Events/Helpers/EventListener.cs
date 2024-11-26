@@ -34,6 +34,8 @@ namespace Game.Events.Helpers
         [SerializeField] UnityEvent OnVoid;
 
         [ShowIf("outputType", EventType.Boolean)]
+        [SerializeField] bool inverse;
+        [ShowIf("outputType", EventType.Boolean)]
         [SerializeField] UnityEvent<bool> OnBool;
         [ShowIf("outputType", EventType.Boolean)]
         [SerializeField] UnityEvent OnTrue;
@@ -99,25 +101,25 @@ namespace Game.Events.Helpers
             switch (inputType)
             {
                 case EventType.Void:
-                    voidEvent.Subscribe(OnVoid.Invoke, this);
+                    voidEvent.Subscribe(OnVoid.Invoke, gameObject);
                     break;
                 case EventType.Boolean:
-                    if (outputType.Equals(inputType)) boolEvent.Subscribe(OnDecideBool, this);
-                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, this);
+                    if (outputType.Equals(inputType)) boolEvent.Subscribe(OnDecideBool, gameObject);
+                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, gameObject);
                     break;
                 case EventType.Integer:
-                    if (outputType.Equals(inputType)) intEvent.Subscribe(OnInt.Invoke, this);
-                    else if (outputType.Equals(EventType.String)) intEvent.Subscribe(OnConvertString, this);
-                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, this);
+                    if (outputType.Equals(inputType)) intEvent.Subscribe(OnInt.Invoke, gameObject);
+                    else if (outputType.Equals(EventType.String)) intEvent.Subscribe(OnConvertString, gameObject);
+                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, gameObject);
                     break;
                 case EventType.Float:
-                    if (outputType.Equals(inputType)) floatEvent.Subscribe(OnFloat.Invoke, this);
-                    else if (outputType.Equals(EventType.String)) floatEvent.Subscribe(OnConvertString, this);
-                    else if (outputType.Equals(EventType.Void)) floatEvent.Subscribe(OnConvertVoid, this);
+                    if (outputType.Equals(inputType)) floatEvent.Subscribe(OnFloat.Invoke, gameObject);
+                    else if (outputType.Equals(EventType.String)) floatEvent.Subscribe(OnConvertString, gameObject);
+                    else if (outputType.Equals(EventType.Void)) floatEvent.Subscribe(OnConvertVoid, gameObject);
                     break;
                 case EventType.String:
-                    if (outputType.Equals(inputType)) stringEvent.Subscribe(OnString.Invoke, this);
-                    else if (outputType.Equals(EventType.Void)) stringEvent.Subscribe(OnConvertVoid, this);
+                    if (outputType.Equals(inputType)) stringEvent.Subscribe(OnString.Invoke, gameObject);
+                    else if (outputType.Equals(EventType.Void)) stringEvent.Subscribe(OnConvertVoid, gameObject);
                     break;
             }
         }
@@ -148,6 +150,7 @@ namespace Game.Events.Helpers
 
         void OnDecideBool(bool isTrue)
         {
+            if (inverse) isTrue = !isTrue;
             if (debug) Debug.Log(isTrue);
             OnBool.Invoke(isTrue);
             UnityEvent boolEvent = isTrue ? OnTrue : OnFalse;

@@ -6,8 +6,11 @@ namespace Game
     public class MonsterCreator : MonoBehaviour
     {
         [SerializeField] bool debug;
+#if UNITY_EDITOR
+        [SerializeField] MonsterSO testMonster;
+#endif
         [SerializeField] MonsterDatabaseSO monsterDatabase;
-        [SerializeField] FocusSO egg;
+        [SerializeField] FocusSO focusObject;
         [SerializeField] Transform monsterVisualizer;
 
         [Header("Broadcasting on ...")]
@@ -16,21 +19,39 @@ namespace Game
         [SerializeField] StringEventSO OnMonsterRaritySet;
         private void Start()
         {
-            Create();
+#if UNITY_EDITOR
+            if (testMonster != null)
+            {
+                Debug.LogWarning("Spawning Test Monster " + testMonster.Name);
+                Spawn(testMonster);
+                return;
+            }
+#endif
+            CreateRandom();
         }
 
-        void Create()
+        void CreateRandom()
         {
-            MonsterInformationSO monsterInfo = monsterDatabase.PickRandom();
-            monsterDatabase.AddMonster(monsterInfo.name);
+            MonsterSO monster = monsterDatabase.PickMonster(focusObject.Egg.Rarity);
+            if (monster == null)
+            {
+                Debug.LogWarning($"No monster of {focusObject.Egg.Rarity} found. Picking random");
+                monster = monsterDatabase.PickRandom();
+            }
 
-            if (debug) Debug.Log("Spawn Type: " + monsterInfo.ToString());
+            Spawn(monster);
 
-            GameObject monster = Singleton.Pooler.Spawn(monsterInfo.Prefab, monsterVisualizer.position, monsterVisualizer.rotation, monsterVisualizer);
-            monster.GetComponent<MonsterController>().SetMode(MonsterMode.Posing);
-            OnMonsterNameSet?.Invoke(monsterInfo.name);
-            OnMonsterDescriptionSet?.Invoke(monsterInfo.description);
-            OnMonsterRaritySet?.Invoke(monsterInfo.rarity.ToString());
+            monsterDatabase.AddMonster(monster);
+            if (debug) Debug.Log("Spawn Type: " + monster.Name);
+        }
+
+        void Spawn(MonsterSO monster)
+        {
+            GameObject m = Singleton.Pooler.Spawn(monster.Visual, monsterVisualizer.position, monsterVisualizer.rotation, monsterVisualizer);
+            m.GetComponent<Poser>().SetPosing(true);
+            OnMonsterNameSet?.Invoke(monster.Name);
+            OnMonsterDescriptionSet?.Invoke(monster.description);
+            OnMonsterRaritySet?.Invoke(monster.Rarity.ToString());
         }
     }
 }

@@ -15,7 +15,6 @@ namespace Game
 
         [Header("References")]
         [SerializeField] FocusSO focusObject;
-        [SerializeField] GameObject fallbackVisual;
         [SerializeField] Transform animator;
 
         [Header("Listening to ...")]
@@ -52,7 +51,7 @@ namespace Game
         {
             DespawnVisual();
 
-            GameObject prefab = focusObject.Egg.visual != null ? focusObject.Egg.visual : fallbackVisual;
+            GameObject prefab = focusObject.Egg.Visual;
 
             visual = Singleton.Pooler.Spawn(prefab, animator.position, transform.rotation, animator);
             renderer = visual.GetComponent<MaterialBlinker>().renderer;

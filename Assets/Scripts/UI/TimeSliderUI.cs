@@ -23,6 +23,7 @@ namespace Game.UI
         [SerializeField] IntEventSO OnSetStartTime;
         [SerializeField] UnityEvent OnDragStart;
         [SerializeField] UnityEvent OnDragEnd;
+
         RectTransform sampleListItem;
         ScrollRect scrollRect;
         RectTransform contentPanel;
@@ -101,9 +102,10 @@ namespace Game.UI
 
                 if (debug) Debug.Log("Minute: " + nextMinute);
             }
-
             int minutes = (currentIndex + 1) * 5;
-            OnSetStartTime.Invoke(minutes);
+
+            if (debug) Debug.Log("Set " + minutes);
+            OnSetStartTime?.Invoke(minutes);
         }
     }
 }

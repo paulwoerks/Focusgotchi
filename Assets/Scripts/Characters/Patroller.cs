@@ -10,10 +10,10 @@ namespace Game
         bool isIdle;
         Coroutine idleRoutine;
         Animator animator;
-        [SerializeField] float moveSpeed = 5f;
-        [SerializeField] float rotationSpeed = 30f;
-        [SerializeField] Vector2 walkingRange = new Vector2(30f, 10f);
-        [SerializeField] Vector2 minMaxIdleTime = new Vector2(2f, 5f);
+        float moveSpeed = 2f;
+        float rotationSpeed = 5f;
+        Vector2 walkingRange = new Vector2(5f, 5f);
+        Vector2 minMaxIdleTime = new Vector2(2f, 10f);
         Vector3 destination;
 
         #region Life Cyle
@@ -24,7 +24,7 @@ namespace Game
 
         void OnDisable()
         {
-            StopPatrolling();
+            SetPatrolling(false);
         }
 
         void Update()
@@ -38,20 +38,20 @@ namespace Game
         }
         #endregion
 
-        public void StopPatrolling()
+        public void SetPatrolling(bool isPatrolling)
         {
-            isPatrolling = false;
-            if (idleRoutine != null)
+            this.isPatrolling = isPatrolling;
+
+            if (isPatrolling) SetIdle();
+            else
             {
+                isPatrolling = false;
+
+                if (idleRoutine == null) return;
+
                 StopCoroutine(idleRoutine);
                 idleRoutine = null;
             }
-        }
-
-        public void SetPatrolling()
-        {
-            isPatrolling = true;
-            SetIdle();
         }
 
         void WalkToDestination()

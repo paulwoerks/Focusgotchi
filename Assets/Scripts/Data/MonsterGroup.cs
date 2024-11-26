@@ -1,15 +1,24 @@
+using UnityEngine;
+
 namespace Game
 {
     [System.Serializable]
     public class MonsterGroup
     {
-        public string name;
-        public int quantity;
+        [SerializeField] string monsterName;
+        [SerializeField] int quantity;
+        public string Name => monsterName;
+        public int Quantity => quantity;
 
-        public MonsterGroup(string name, int quantity)
+        public MonsterGroup(MonsterSO monster, int quantity)
         {
-            this.name = name;
+            monsterName = monster.Name;
             this.quantity = quantity;
+        }
+
+        public void Add(int amount)
+        {
+            quantity += amount;
         }
     }
 }

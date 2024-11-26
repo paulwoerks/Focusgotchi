@@ -24,7 +24,7 @@ namespace Game
 
         void SetBackground()
         {
-            OnBackgroundSetTransition?.Invoke(egg.Egg.rarity.ToString());
+            OnBackgroundSetTransition?.Invoke(egg.Egg.Rarity.ToString());
         }
     }
 }

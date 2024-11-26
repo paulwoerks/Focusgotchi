@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f1131859a4741339a858676c6be334, type: 3}
   m_Name: CurrentFocus
   m_EditorClassIdentifier: 
-  debug: 1
+  debug: 0
   egg:
-    rarity: 6
-    visual: {fileID: 8765163003181691307, guid: c9c692d6345274c468f886cb4554db37, type: 3}
-    minTime: 130
+    name: Mythic Egg
+    rarity: 0
+    visual: {fileID: 8690178053139520681, guid: b79f823957f6b4d21a3d7b4a409deb88, type: 3}
+    minTime: 5
   eggDatabase: {fileID: 11400000, guid: e1520fcdfe0b640bb94c23220b6a3c32, type: 2}
   OnSetStartTime: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
   OnRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}

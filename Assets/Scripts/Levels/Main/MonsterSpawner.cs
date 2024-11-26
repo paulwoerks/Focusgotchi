@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Game.Management;
 using System.Collections;
+
 namespace Game
 {
     public class MonsterSpawner : MonoBehaviour
@@ -22,8 +23,7 @@ namespace Game
         {
             foreach (GameObject monster in activeInstances)
             {
-                if (monster == null) continue;
-                Singleton.Pooler?.Despawn(monster);
+                if (monster != null) Singleton.Pooler?.Despawn(monster);
             }
             activeInstances.Clear();
         }
@@ -38,8 +38,8 @@ namespace Game
         {
             foreach (MonsterGroup group in monsterDatabase.Collection)
             {
-                MonsterInformationSO info = monsterDatabase.GetInfo(group.name);
-                StartCoroutine(Spawn(info));
+                MonsterSO monster = monsterDatabase.GetMonster(group.Name);
+                StartCoroutine(Spawn(monster));
             }
         }
 
@@ -55,7 +55,7 @@ namespace Game
             return Quaternion.Euler(0, Random.Range(0, 360), 0);
         }
 
-        IEnumerator Spawn(MonsterInformationSO info)
+        IEnumerator Spawn(MonsterSO monster)
         {
             float spawnDelay = 0.7f;
             Vector3 position = GetRandomPosition();
@@ -64,9 +64,9 @@ namespace Game
 
             yield return new WaitForSeconds(spawnDelay);
 
-            GameObject newMonster = Singleton.Pooler.Spawn(info.Prefab, position, rotation);
+            GameObject newMonster = Singleton.Pooler.Spawn(monster.Visual, position, rotation);
             activeInstances.Add(newMonster);
-            newMonster.GetComponent<MonsterController>().SetMode(MonsterMode.Patrolling);
+            newMonster.GetComponent<Patroller>().SetPatrolling(true);
         }
     }
 }

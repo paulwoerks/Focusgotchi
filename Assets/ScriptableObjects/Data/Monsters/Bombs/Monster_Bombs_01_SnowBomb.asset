@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4c164a96121c4d5ab37a932a57067fb, type: 3}
+  m_Name: Monster_Bombs_01_SnowBomb
+  m_EditorClassIdentifier: 
+  monsterName: Snow Bomb
+  description: 
+  visual: {fileID: 5976883152438576885, guid: f2882d8830f1f4d47a050542e74ddbb7, type: 3}
+  tree: {fileID: 11400000, guid: 93e9585e6757c49dc879d97677728456, type: 2}

@@ -12,25 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70534ed07153f45c0bd994db9ff7cfc6, type: 3}
   m_Name: EggDatabase
   m_EditorClassIdentifier: 
+  debug: 0
   types:
-  - rarity: 0
+  - name: Common Egg
+    rarity: 0
     visual: {fileID: 8690178053139520681, guid: b79f823957f6b4d21a3d7b4a409deb88, type: 3}
     minTime: 5
-  - rarity: 1
+  - name: Uncommon Egg
+    rarity: 1
     visual: {fileID: 5416201548125135017, guid: d7f1223d86f4342248a6b11c80aa0d75, type: 3}
     minTime: 20
-  - rarity: 2
+  - name: Magic Egg
+    rarity: 2
     visual: {fileID: 4141608602208400258, guid: 5b81f1345637a4cb798b928d669c1a49, type: 3}
     minTime: 40
-  - rarity: 3
+  - name: Rare Egg
+    rarity: 3
     visual: {fileID: 5176533049394563696, guid: 4ac0e5563cc4a4ce8a9ef06a31dc0fa5, type: 3}
     minTime: 60
-  - rarity: 4
+  - name: Epic Egg
+    rarity: 4
     visual: {fileID: 795229391985516240, guid: 56dd8bc2b7a4c472ba8b426d309bf42a, type: 3}
     minTime: 80
-  - rarity: 5
+  - name: Legendary Egg
+    rarity: 5
     visual: {fileID: 9188572561765857164, guid: 9b9dffa415abe4781b179a7746eb27c1, type: 3}
     minTime: 100
-  - rarity: 6
+  - name: Mythic Egg
+    rarity: 6
     visual: {fileID: 8765163003181691307, guid: c9c692d6345274c468f886cb4554db37, type: 3}
     minTime: 130

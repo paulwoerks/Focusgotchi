@@ -8,20 +8,33 @@ namespace Game
     public class Poser : MonoBehaviour
     {
         [SerializeField] string flexAnimation = "Flex";
-        [SerializeField] GameObject flexFX;
+        [SerializeField] GameObject fxPrefab;
+        GameObject fx;
         Animator animator;
         void Awake()
         {
             animator = GetComponent<Animator>();
         }
 
-        public void SetPosing()
+        void OnDisable()
         {
-            animator.SetTrigger(flexAnimation);
+            SetPosing(false);
+        }
 
-            if (flexFX != null)
+        public void SetPosing(bool isPosing)
+        {
+            if (isPosing)
             {
-                Singleton.Pooler.Spawn(flexFX, transform.position, Quaternion.identity);
+                animator.SetTrigger(flexAnimation);
+
+                if (fxPrefab != null) fx = Singleton.Pooler.Spawn(fxPrefab, transform.position, Quaternion.identity);
+            }
+            else
+            {
+                if (fx != null)
+                {
+                    Singleton.Pooler.Despawn(fx);
+                }
             }
         }
     }

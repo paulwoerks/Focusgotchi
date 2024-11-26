@@ -30,6 +30,7 @@ namespace Game.Levels.Breeding
         void Start()
         {
             Pause(false);
+            currentFocus.SetStartTime(currentFocus.StartTime / 60);
             if (currentFocus.TimeLeft > 0) currentFocus.ReduceTime();
             timer ??= StartCoroutine(UpdateTimer());
         }

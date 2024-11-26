@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
 using Sirenix.OdinInspector;
+using Game.Management;
 
 namespace Game
 {
@@ -16,15 +17,38 @@ namespace Game
         [SerializeField] FocusSO focus;
 
         [Header("Broadcasting on ...")]
+        [SerializeField] VoidEventSO OnUpgrade;
+        [SerializeField] VoidEventSO OnHatchable;
         [SerializeField] VoidEventSO OnHatch;
         [SerializeField] UnityEvent OnHatched;
-        int upgraded;
+        int taps;
+
+        void OnEnable()
+        {
+            Singleton.InputReader.OnPrimaryUp += Tap;
+        }
+
+        void OnDisable()
+        {
+            Singleton.InputReader.OnPrimaryUp -= Tap;
+        }
+
+        void Tap()
+        {
+            int slots = focus.Slots;
+
+            if (taps < slots)
+            {
+                Upgrade();
+                if (taps == slots - 1) OnHatchable?.Invoke();
+            }
+            else if (taps == slots) StartCoroutine(Hatch());
+            else return;
+            taps += 1;
+        }
 
         void Upgrade()
         {
-            if (upgraded > focus.Slots) return;
-            if (upgraded == focus.Slots) StartCoroutine(Hatch());
-
             bool isRarityUpgrade = currentChance >= Random.Range(0, 100);
 
             if (isRarityUpgrade)
@@ -35,6 +59,7 @@ namespace Game
             {
                 currentChance += chance;
             }
+            OnUpgrade?.Invoke();
             if (debug) Debug.Log("Upgrade: " + isRarityUpgrade);
         }
 

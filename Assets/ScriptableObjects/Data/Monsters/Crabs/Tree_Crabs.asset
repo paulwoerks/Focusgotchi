@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e609b8bfbdea24c4e86f0d79fb0ce13e, type: 3}
+  m_Name: Tree_Crabs
+  m_EditorClassIdentifier: 
+  rarity: 0
+  monsters:
+  - {fileID: 11400000, guid: 0037d29d766024e699838ee19d52db4a, type: 2}
+  - {fileID: 11400000, guid: 398b57becf338400ba0222dbc749623e, type: 2}
+  - {fileID: 11400000, guid: 10f1e2dc1ff064ed0a664134d9661a36, type: 2}

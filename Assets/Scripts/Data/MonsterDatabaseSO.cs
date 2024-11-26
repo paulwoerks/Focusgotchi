@@ -7,19 +7,22 @@ namespace Game
     [CreateAssetMenu(fileName = "MonsterDatabase", menuName = "Data/Monsters/Database")]
     public class MonsterDatabaseSO : ScriptableObject
     {
-        [SerializeField] List<MonsterInformationSO> informations; // Monster ist das ScriptableObject für ein Monster
+        [SerializeField] List<EvolutionTreeSO> evolutionTrees; // Monster ist das ScriptableObject für ein Monster
+
         [SerializeField] List<MonsterGroup> collection = new();
         public List<MonsterGroup> Collection => collection;
 
-        Dictionary<string, MonsterInformationSO> nameDictionary = new();
-        Dictionary<Rarity, List<MonsterInformationSO>> rarityDictionary = new();
+        Dictionary<string, MonsterSO> nameDictionary = new();
+        Dictionary<Rarity, List<MonsterSO>> rarityDictionary = new();
 
         [Header("Controls")]
         [SerializeField] bool debug;
+
         [Button("Load")]
         void Load()
         {
             collection = ES3.Load("monsterCollection", collection);
+            collection ??= new();
         }
 
         [Button("Save")]
@@ -48,38 +51,45 @@ namespace Game
 
         void UpdateDictionaries()
         {
-            foreach (MonsterInformationSO monster in informations)
+            foreach (EvolutionTreeSO tree in evolutionTrees)
             {
-                if (nameDictionary.ContainsKey(monster.name)) continue;
+                foreach (MonsterSO monster in tree.Monsters)
+                {
+                    if (nameDictionary.ContainsKey(monster.Name)) continue;
+                    nameDictionary[monster.Name] = monster;
 
-                nameDictionary[monster.name] = monster;
-                if (!rarityDictionary.ContainsKey(monster.Rarity)) rarityDictionary[monster.Rarity] = new();
-                rarityDictionary[monster.rarity].Add(monster);
+                    if (!rarityDictionary.ContainsKey(monster.Rarity)) rarityDictionary[monster.Rarity] = new();
+                    rarityDictionary[monster.Rarity].Add(monster);
+                }
             }
         }
 
-        public MonsterInformationSO GetInfo(string name)
+        public MonsterSO GetMonster(string name)
         {
-            nameDictionary.TryGetValue(name, out MonsterInformationSO monster);
+            nameDictionary.TryGetValue(name, out MonsterSO monster);
             return monster;
         }
 
-        public MonsterInformationSO PickRandom() => informations[Random.Range(0, informations.Count)];
-        public List<MonsterInformationSO> GetRarityGroup(Rarity rarity) => rarityDictionary[rarity];
+        public MonsterSO PickRandom() => evolutionTrees[Random.Range(0, evolutionTrees.Count)].Monsters[0];
+        public MonsterSO PickMonster(Rarity rarity)
+        {
+            List<MonsterSO> monsters = rarityDictionary[rarity];
+            return monsters[Random.Range(0, monsters.Count)];
+        }
 
-        public void AddMonster(string name, int amount = 1)
+        public void AddMonster(MonsterSO monster, int amount = 1)
         {
             MonsterGroup group = null;
             foreach (MonsterGroup collected in collection)
             {
-                if (collected.name.Equals(name))
+                if (collected.Name.Equals(monster.Name))
                 {
                     group = collected;
-                    group.quantity += amount;
+                    group.Add(amount);
                     return;
                 }
             }
-            if (group == null) collection.Add(new MonsterGroup(name, amount));
+            if (group == null) collection.Add(new MonsterGroup(monster, amount));
         }
     }
 }
