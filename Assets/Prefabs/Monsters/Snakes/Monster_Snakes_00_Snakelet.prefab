@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4707392404464825594, guid: db3eb18d719b05b44bc17972989753e1, type: 3}
       propertyPath: m_Name
-      value: Monster_Snakes_00_Snakelet Variant
+      value: Monster_Snakes_00_Snakelet
       objectReference: {fileID: 0}
     - target: {fileID: 4707392404464825594, guid: db3eb18d719b05b44bc17972989753e1, type: 3}
       propertyPath: m_IsActive

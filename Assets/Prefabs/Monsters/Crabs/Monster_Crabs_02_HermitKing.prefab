@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7817129395019653380, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
       propertyPath: m_Name
-      value: Monster_HermitKing
+      value: Monster_Crabs_02_HermitKing
       objectReference: {fileID: 0}
     - target: {fileID: 7817129395020021028, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
       propertyPath: m_LocalScale.x
@@ -95,10 +95,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7116b435fd02e46808bfc3872ae022c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 2
-  rotationSpeed: 5
-  walkingRange: {x: 5, y: 5}
-  minMaxIdleTime: {x: 2, y: 5}
 --- !u!114 &7200250515781285762
 MonoBehaviour:
   m_ObjectHideFlags: 0

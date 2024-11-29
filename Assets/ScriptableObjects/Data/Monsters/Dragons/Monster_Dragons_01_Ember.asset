@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dragons_01_Ember
   m_EditorClassIdentifier: 
   monsterName: Ember
+  rarity: 5
   description: 
   visual: {fileID: 3164975931680646784, guid: 7c4dcb19e3c3e4c1291d63b493f932c9, type: 3}
+  icon: {fileID: 21300000, guid: dc2380f70170e4e67b1db5f660fa2c31, type: 3}
   tree: {fileID: 11400000, guid: 0b471f7cee513459884c8adcd0c81d67, type: 2}

@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1540857387673783191, guid: 19733e9f226cb484da2a78534abf28f5, type: 3}
       propertyPath: m_Name
-      value: Monster_Crabs_01_Spike Variant
+      value: Monster_Crabs_01_Spike
       objectReference: {fileID: 0}
     - target: {fileID: 1540857387673783191, guid: 19733e9f226cb484da2a78534abf28f5, type: 3}
       propertyPath: m_IsActive

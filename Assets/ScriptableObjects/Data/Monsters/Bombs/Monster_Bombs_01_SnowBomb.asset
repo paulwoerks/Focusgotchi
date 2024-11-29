@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Bombs_01_SnowBomb
   m_EditorClassIdentifier: 
   monsterName: Snow Bomb
+  rarity: 3
   description: 
   visual: {fileID: 5976883152438576885, guid: f2882d8830f1f4d47a050542e74ddbb7, type: 3}
+  icon: {fileID: 21300000, guid: da3376165ff514e1f91d5932ead0f180, type: 3}
   tree: {fileID: 11400000, guid: 93e9585e6757c49dc879d97677728456, type: 2}

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Plants_00_Bud
   m_EditorClassIdentifier: 
   monsterName: Bud
+  rarity: 1
   description: 
   visual: {fileID: 732922947261915938, guid: d47a8fc7b1f074f759c785566b04cba2, type: 3}
+  icon: {fileID: 21300000, guid: af499dbfb76ab409c8fbf9e42c439b4f, type: 3}
   tree: {fileID: 11400000, guid: d69c00abdb32f499e98d5e0af9546a37, type: 2}

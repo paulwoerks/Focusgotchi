@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7160668322234071085, guid: a87f651b28f3d234db143fa6b87bea0c, type: 3}
       propertyPath: m_Name
-      value: Monster_Bloom
+      value: Monster_Plants_01_Bloom
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -95,10 +95,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7116b435fd02e46808bfc3872ae022c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 2
-  rotationSpeed: 5
-  walkingRange: {x: 5, y: 5}
-  minMaxIdleTime: {x: 2, y: 5}
 --- !u!114 &-5826811428221607861
 MonoBehaviour:
   m_ObjectHideFlags: 0

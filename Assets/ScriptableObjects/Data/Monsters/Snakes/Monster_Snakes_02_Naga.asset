@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Snakes_02_Naga
   m_EditorClassIdentifier: 
   monsterName: Naga
+  rarity: 5
   description: 
   visual: {fileID: 8357062005112767896, guid: e8b303ec11ed040db8d4c5162b4c9cd3, type: 3}
+  icon: {fileID: 21300000, guid: 0b4ebc0694f6448ce8c52bdf82e0df96, type: 3}
   tree: {fileID: 11400000, guid: 361ce7560274d429992f0302cf7c6324, type: 2}

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dummies_02_Training
   m_EditorClassIdentifier: 
   monsterName: Training
+  rarity: 0
   description: 
   visual: {fileID: 1476705011239672633, guid: b7c163dc79e5b45d5aa6c552f775884a, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: bb59a12436cbe455da5cff575168f3d9, type: 3}
+  tree: {fileID: 11400000, guid: ab07d6eedf5bf427589c9948a78eaea8, type: 2}

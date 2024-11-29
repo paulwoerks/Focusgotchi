@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dummies_01_Target
   m_EditorClassIdentifier: 
   monsterName: Target
+  rarity: 0
   description: 
   visual: {fileID: 1634578870068016465, guid: edba533012f2d47779e62205beacbc25, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: 266cecf18d40e4b24bbb5e55512a33bc, type: 3}
+  tree: {fileID: 11400000, guid: ab07d6eedf5bf427589c9948a78eaea8, type: 2}

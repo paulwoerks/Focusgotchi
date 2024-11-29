@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 545682315351394890, guid: 59a51997eb082e449b7eff675857e1ff, type: 3}
       propertyPath: m_Name
-      value: Monster_Crabs_00_Shell Variant
+      value: Monster_Crabs_00_Shell
       objectReference: {fileID: 0}
     - target: {fileID: 545682315351430762, guid: 59a51997eb082e449b7eff675857e1ff, type: 3}
       propertyPath: m_LocalScale.x

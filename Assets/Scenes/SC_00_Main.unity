@@ -13806,8 +13806,8 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 490, y: 300}
-  m_Spacing: {x: 50, y: 25}
+  m_CellSize: {x: 502.5, y: 300}
+  m_Spacing: {x: 25, y: 25}
   m_Constraint: 1
   m_ConstraintCount: 2
 --- !u!222 &1292849327
@@ -13830,6 +13830,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3af1d04df088f4056857721151b8e61f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemsInRow: 1
   database: {fileID: 11400000, guid: 15d04374692d34a8ebb3f145fca610ac, type: 2}
   preview: {fileID: 5817410805181864552, guid: 6f255b2cb4b564a3493b5e50d98fa401, type: 3}
 --- !u!1001 &1299968354
@@ -19669,7 +19670,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1937970350
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21848,7 +21849,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3586495058308921088, guid: 6f255b2cb4b564a3493b5e50d98fa401, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 490
+      value: 502.5
       objectReference: {fileID: 0}
     - target: {fileID: 3586495058308921088, guid: 6f255b2cb4b564a3493b5e50d98fa401, type: 3}
       propertyPath: m_SizeDelta.y
@@ -21884,7 +21885,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3586495058308921088, guid: 6f255b2cb4b564a3493b5e50d98fa401, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 245
+      value: 251.25
       objectReference: {fileID: 0}
     - target: {fileID: 3586495058308921088, guid: 6f255b2cb4b564a3493b5e50d98fa401, type: 3}
       propertyPath: m_AnchoredPosition.y

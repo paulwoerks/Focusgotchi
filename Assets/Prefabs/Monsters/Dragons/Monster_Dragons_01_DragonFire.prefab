@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1464745901521549467, guid: 3b2bc9ea12bebd34db0ea2d87f964288, type: 3}
       propertyPath: m_Name
-      value: Monster_DragonFire
+      value: Monster_Dragons_01_DragonFire
       objectReference: {fileID: 0}
     - target: {fileID: 1464745901521549467, guid: 3b2bc9ea12bebd34db0ea2d87f964288, type: 3}
       propertyPath: m_IsActive
@@ -95,10 +95,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7116b435fd02e46808bfc3872ae022c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 2
-  rotationSpeed: 5
-  walkingRange: {x: 5, y: 5}
-  minMaxIdleTime: {x: 2, y: 5}
 --- !u!114 &1587758880042531344
 MonoBehaviour:
   m_ObjectHideFlags: 0

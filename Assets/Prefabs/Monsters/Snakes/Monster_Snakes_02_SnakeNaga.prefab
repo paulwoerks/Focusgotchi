@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5366632779147598302, guid: fdacaae60b920e24fa18970e6f402660, type: 3}
       propertyPath: m_Name
-      value: Monster_Snakes_02_SnakeNaga Variant
+      value: Monster_Snakes_02_SnakeNaga
       objectReference: {fileID: 0}
     - target: {fileID: 5366632779147598302, guid: fdacaae60b920e24fa18970e6f402660, type: 3}
       propertyPath: m_IsActive

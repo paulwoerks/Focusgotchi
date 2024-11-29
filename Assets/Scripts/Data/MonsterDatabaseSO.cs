@@ -7,6 +7,7 @@ namespace Game
     [CreateAssetMenu(fileName = "MonsterDatabase", menuName = "Data/Monsters/Database")]
     public class MonsterDatabaseSO : ScriptableObject
     {
+        [SerializeField] RarityGroup[] monsters;
         [SerializeField] List<EvolutionTreeSO> evolutionTrees; // Monster ist das ScriptableObject für ein Monster
 
         [SerializeField] List<MonsterGroup> collection = new();
@@ -91,5 +92,16 @@ namespace Game
             }
             if (group == null) collection.Add(new MonsterGroup(monster, amount));
         }
+    }
+
+    [System.Serializable]
+    public class RarityGroup
+    {
+        [SerializeField] Rarity rarity;
+        [SerializeField] MonsterSO[] monsters;
+
+        public MonsterSO[] Monsters => monsters;
+
+        public MonsterSO GetRandom() => monsters[Random.Range(0, monsters.Length)];
     }
 }

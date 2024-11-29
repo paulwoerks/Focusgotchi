@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Monster_Wolfs_00_Pup
   m_EditorClassIdentifier: 
   monsterName: Wolf Pup
+  rarity: 2
   description: Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
     nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
     voluptua.
   visual: {fileID: 2637951755266753862, guid: c442965942c354c878e4e36371901a39, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: 597ad5363794b42cabe8397c63a290bc, type: 3}
+  tree: {fileID: 11400000, guid: 89bb2a9efb0f640718727e5c607f5472, type: 2}

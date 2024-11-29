@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Bombs_02_PoisonBomb
   m_EditorClassIdentifier: 
   monsterName: Poison Bomb
+  rarity: 4
   description: 
   visual: {fileID: 2272279558244509672, guid: d34f85a90c15d437a93f56058347229f, type: 3}
+  icon: {fileID: 21300000, guid: 24326fc17bb1344c3a9e01f5175b0096, type: 3}
   tree: {fileID: 11400000, guid: 93e9585e6757c49dc879d97677728456, type: 2}

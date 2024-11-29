@@ -88,7 +88,6 @@ GameObject:
   - component: {fileID: 4881251102566694873}
   - component: {fileID: 4291558692351866128}
   - component: {fileID: 3516408953494093048}
-  - component: {fileID: 3471095886056639409}
   - component: {fileID: 250483020316900113}
   m_Layer: 0
   m_Name: SceneHandler
@@ -129,7 +128,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fafc9046df1dd411d9091c8579555377, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  transitionAnimator: {fileID: 3471095886056639409}
   image: {fileID: 2946738187301911786}
 --- !u!223 &4881251102566694873
 Canvas:
@@ -152,7 +150,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 99
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &4291558692351866128
 MonoBehaviour:
@@ -194,27 +192,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 63
---- !u!95 &3471095886056639409
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5775716797567228269}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 679369f18b548474c8e5d311bcfe8f04, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!225 &250483020316900113
 CanvasGroup:
   m_ObjectHideFlags: 0

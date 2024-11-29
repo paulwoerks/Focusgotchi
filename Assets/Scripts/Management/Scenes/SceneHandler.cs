@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,59 +8,104 @@ namespace Game.Management
 {
     public class SceneHandler : MonoBehaviour
     {
-        [Header("References")]
-        [SerializeField] Animator transitionAnimator;
-        [SerializeField] Image image;
+        enum TransitionState { FadeIn, Load, FadeOut }
+        [SerializeField] private Image image;
+        private CanvasGroup cg;
+        private AsyncOperation scenePreload;
+        private Coroutine preloadCoroutine;
+        private bool isSceneReady;
+        private SceneTransition transition;
+        private float targetAlpha;
+        public event Action OnTransitionStart;
+        public event Action OnTransitionEnd;
 
-        Coroutine transitionRoutine;
-        AsyncOperation scenePreload;
-        bool isSceneReady = false;
+        private bool hasTransition => transition != null;
+        private TransitionState state = TransitionState.FadeIn;
+
+        void Awake()
+        {
+            cg = GetComponent<CanvasGroup>();
+            if (cg == null || image == null)
+            {
+                Debug.LogError("SceneHandler: Missing required components!");
+            }
+        }
 
         public void StartTransition(SceneTransition transition)
         {
-            if (transitionRoutine != null)
-            {
-                Debug.LogWarning("Transition ignored: Other transition still active.");
-                return;
-            }
+            if (hasTransition) return;
+
+            this.transition = transition;
+            image.color = transition.color;
 
             if (transition.time <= 0f)
             {
                 SceneManager.LoadSceneAsync(transition.scene);
                 return;
             }
-            else
+
+            targetAlpha = 1f; // Begin FadeIn
+            enabled = true;
+            OnTransitionStart?.Invoke();
+        }
+
+        void Update()
+        {
+            if (!hasTransition) return;
+
+            switch (state)
             {
-                transitionRoutine = StartCoroutine(Transition(transition));
+                case TransitionState.FadeIn:
+                    FadeTo(targetAlpha);
+                    if (cg.alpha >= 1f)
+                    {
+                        StartCoroutine(PreloadScene(transition.scene));
+                        state = TransitionState.Load;
+                    }
+                    break;
+
+                case TransitionState.Load:
+                    if (isSceneReady)
+                    {
+                        scenePreload.allowSceneActivation = true;
+                        targetAlpha = 0f; // Begin FadeOut
+                        state = TransitionState.FadeOut;
+                    }
+                    break;
+
+                case TransitionState.FadeOut:
+                    FadeTo(targetAlpha);
+                    if (cg.alpha <= 0f)
+                    {
+                        OnTransitionEnd?.Invoke();
+                        ResetTransition();
+                    }
+                    break;
             }
         }
 
-        IEnumerator PreloadScene(SceneReference scene)
+        private void FadeTo(float target)
+        {
+            cg.alpha = Mathf.MoveTowards(cg.alpha, target, 1 / transition.time * Time.deltaTime);
+        }
+
+        private IEnumerator PreloadScene(SceneReference scene)
         {
             scenePreload = SceneManager.LoadSceneAsync(scene);
             scenePreload.allowSceneActivation = false;
+
             while (!scenePreload.isDone)
             {
                 isSceneReady = scenePreload.progress >= 0.9f;
                 yield return null;
             }
-            yield return null;
         }
 
-        IEnumerator Transition(SceneTransition transition)
+        private void ResetTransition()
         {
-            float animationTime = 1f / transition.time;
-            transitionAnimator.speed = animationTime;
-
-            image.color = transition.color;
-            transitionAnimator.Play("Fade In");
-
-            yield return new WaitForSeconds(transition.time / 2f);
-            StartCoroutine(PreloadScene(transition.scene));
-            while (!isSceneReady) yield return null;
-            scenePreload.allowSceneActivation = true;
-            transitionRoutine = null;
-            transitionAnimator.Play("Fade Out");
+            transition = null;
+            state = TransitionState.FadeIn;
+            enabled = false;
         }
     }
 }

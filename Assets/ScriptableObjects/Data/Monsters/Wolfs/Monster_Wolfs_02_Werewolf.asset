@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Wolfs_02_Werewolf
   m_EditorClassIdentifier: 
   monsterName: Werewolf
+  rarity: 4
   description: 
   visual: {fileID: 7384606776618883175, guid: 49c87ab2cbd434d11938553302443580, type: 3}
+  icon: {fileID: 21300000, guid: c98c1faf95e234f9da586b4838d12ba6, type: 3}
   tree: {fileID: 11400000, guid: 89bb2a9efb0f640718727e5c607f5472, type: 2}

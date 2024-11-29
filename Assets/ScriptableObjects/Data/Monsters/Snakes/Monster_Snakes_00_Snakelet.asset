@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Snakes_00_Snakelet
   m_EditorClassIdentifier: 
   monsterName: Snakelet
+  rarity: 3
   description: 
   visual: {fileID: 8760651654182607254, guid: 102915514830d4ffc9929b0b6b827f59, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: cc372d2799ab843bda4f0a73a6ec4c1a, type: 3}
+  tree: {fileID: 11400000, guid: 361ce7560274d429992f0302cf7c6324, type: 2}

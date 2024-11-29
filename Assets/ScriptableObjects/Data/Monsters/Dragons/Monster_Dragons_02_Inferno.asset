@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dragons_02_Inferno
   m_EditorClassIdentifier: 
   monsterName: Inferno
+  rarity: 6
   description: 
   visual: {fileID: 5256822711450246251, guid: cd1b1c9d253bc45b78e3a8627f1e40e8, type: 3}
+  icon: {fileID: 21300000, guid: d5e152bbb59de4ea4a24484956e4e976, type: 3}
   tree: {fileID: 11400000, guid: 0b471f7cee513459884c8adcd0c81d67, type: 2}

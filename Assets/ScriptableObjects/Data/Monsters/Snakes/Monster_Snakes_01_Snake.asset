@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Snakes_01_Snake
   m_EditorClassIdentifier: 
   monsterName: Snake
+  rarity: 4
   description: 
   visual: {fileID: 6752394062876742700, guid: 6b0f9122c1bd64bda8699cef4bb9b650, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: 640eedd47a44843b9a906e5ab5b71f5a, type: 3}
+  tree: {fileID: 11400000, guid: 361ce7560274d429992f0302cf7c6324, type: 2}

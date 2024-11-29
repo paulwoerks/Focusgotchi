@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Wolfs_01_Wolf
   m_EditorClassIdentifier: 
   monsterName: Wolf
+  rarity: 3
   description: 
   visual: {fileID: 5856433111492740095, guid: eb9f41918deaa4a2faa5ef5d2e69c199, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: 3db84d303b9e947d6836044b88053abc, type: 3}
+  tree: {fileID: 11400000, guid: 89bb2a9efb0f640718727e5c607f5472, type: 2}

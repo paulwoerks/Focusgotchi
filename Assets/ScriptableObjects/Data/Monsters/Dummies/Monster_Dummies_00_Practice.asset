@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dummies_00_Practice
   m_EditorClassIdentifier: 
   monsterName: Practice
+  rarity: 0
   description: 
   visual: {fileID: 2982957271750001665, guid: 95570d197de92439892cd09051b5e59c, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: b1a7b213443f443259e14cbea80475e2, type: 3}
+  tree: {fileID: 11400000, guid: ab07d6eedf5bf427589c9948a78eaea8, type: 2}

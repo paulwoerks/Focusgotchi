@@ -54,6 +54,7 @@ namespace Game
             if (isRarityUpgrade)
             {
                 focus.OnUpgradeRarity();
+                currentChance = 0;
             }
             else
             {

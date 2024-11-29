@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dragons_00_Spark
   m_EditorClassIdentifier: 
   monsterName: Spark
+  rarity: 4
   description: 
   visual: {fileID: 2930149526105423447, guid: 1903a2d14c1b1494faac0ac3f684a613, type: 3}
-  tree: {fileID: 0}
+  icon: {fileID: 21300000, guid: d808894c26388451ca54832e97c6b2cd, type: 3}
+  tree: {fileID: 11400000, guid: 0b471f7cee513459884c8adcd0c81d67, type: 2}

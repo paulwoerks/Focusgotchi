@@ -12726,6 +12726,7 @@ MonoBehaviour:
   bottomProperty: _BottomColor
   OnEvents:
   - {fileID: 11400000, guid: dea8d753924e6497a9d05d69be975e2e, type: 2}
+  - {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
 --- !u!114 &432357912
 MonoBehaviour:
   m_ObjectHideFlags: 0

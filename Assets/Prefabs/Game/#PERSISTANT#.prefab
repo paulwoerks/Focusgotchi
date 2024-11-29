@@ -417,10 +417,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6687432951226311921}
     m_Modifications:
-    - target: {fileID: 4881251102566694873, guid: 578c3a71d59c84dc1a3d4dbd1cdb5591, type: 3}
-      propertyPath: m_SortingOrder
-      value: 100
-      objectReference: {fileID: 0}
     - target: {fileID: 5775716797567228269, guid: 578c3a71d59c84dc1a3d4dbd1cdb5591, type: 3}
       propertyPath: m_Name
       value: SceneChanger
