@@ -1,0 +1,16 @@
+{
+    "name": "Debugging",
+    "rootNamespace": "Game",
+    "references": [
+        "GUID:ad719db1c4eef45fdbd993118d225004"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

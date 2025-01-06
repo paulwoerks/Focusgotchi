@@ -17,11 +17,12 @@ namespace Game.Management
         public static Pooler Pooler => Instance.pooler;
         public static SceneHandler SceneHandler => Instance.sceneHandler;
         public static InputReader InputReader => Instance.inputReader;
+
         void Awake()
         {
             if (Instance != null && Instance != this)
             {
-                Destroy(this);
+                Destroy(gameObject);
                 return;
             }
             Instance = this;

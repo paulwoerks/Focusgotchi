@@ -54,7 +54,7 @@ namespace Game
             GameObject prefab = focusObject.Egg.Visual;
 
             visual = Singleton.Pooler.Spawn(prefab, animator.position, transform.rotation, animator);
-            renderer = visual.GetComponent<MaterialBlinker>().renderer;
+            renderer = visual.GetComponent<MaterialBlinker>().Renderer;
         }
 
         public void ResetEggColor()

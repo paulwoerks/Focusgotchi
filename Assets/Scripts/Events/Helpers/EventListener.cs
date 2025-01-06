@@ -31,27 +31,27 @@ namespace Game.Events.Helpers
         [SerializeField] EventType outputType;
 
         [ShowIf("outputType", EventType.Void)]
-        [SerializeField] UnityEvent OnVoid;
+        public UnityEvent OnVoid;
 
         [ShowIf("outputType", EventType.Boolean)]
         [SerializeField] bool inverse;
         [ShowIf("outputType", EventType.Boolean)]
-        [SerializeField] UnityEvent<bool> OnBool;
+        public UnityEvent<bool> OnBool;
         [ShowIf("outputType", EventType.Boolean)]
-        [SerializeField] UnityEvent OnTrue;
+        public UnityEvent OnTrue;
         [ShowIf("outputType", EventType.Boolean)]
-        [SerializeField] UnityEvent OnFalse;
+        public UnityEvent OnFalse;
 
         [ShowIf("outputType", EventType.Integer)]
-        [SerializeField] UnityEvent<int> OnInt;
+        public UnityEvent<int> OnInt;
 
         [ShowIf("outputType", EventType.Float)]
-        [SerializeField] UnityEvent<float> OnFloat;
+        public UnityEvent<float> OnFloat;
 
         [ShowIf("outputType", EventType.String)]
         [SerializeField] string text = "{value}";
         [ShowIf("outputType", EventType.String)]
-        [SerializeField] UnityEvent<string> OnString;
+        public UnityEvent<string> OnString;
 
         void OnEnable()
         {

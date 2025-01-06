@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Settings UI Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Settings UI
+  m_TableCollectionNameGuidString: d050ba881941744b39fc6dee417e937a
+  m_Entries:
+  - m_Id: 24002945024
+    m_Key: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86821036032
+    m_Key: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 134363471872
+    m_Key: German
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183436828672
+    m_Key: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 218941612032
+    m_Key: Haptics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271445909504
+    m_Key: Music & FX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 342178652160
+    m_Key: Graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 409090383872
+    m_Key: Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 443135549440
+    m_Key: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 483459588096
+    m_Key: High
+    m_Metadata:
+      m_Items: []
+  - m_Id: 514434523136
+    m_Key: Framerate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587776122880
+    m_Key: Apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4470946652160
+    m_Key: Focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4507701338112
+    m_Key: Monsters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4947457335296
+    m_Key: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5273782575104
+    m_Key: Set Focus Timer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5510202908672
+    m_Key: Start!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5728445128704
+    m_Key: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5935723438080
+    m_Key: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6152829001728
+    m_Key: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6402583027712
+    m_Key: Finished!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6555712872448
+    m_Key: Claim!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6759124033536
+    m_Key: Tap to Hatch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6994986524672
+    m_Key: Tap To Upgrade!
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2447168870352158772
+  references:
+    version: 2
+    RefIds:
+    - rid: 2447168870352158772
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1736119907697

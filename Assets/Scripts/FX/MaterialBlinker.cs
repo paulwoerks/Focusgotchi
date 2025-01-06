@@ -13,7 +13,10 @@ namespace Game
         [SerializeField] float blinkTime = 0.1f;
 
         [Header("Components")]
-        public new Renderer renderer;
+#pragma warning disable CS0108 // Member hides inherited member; missing new keyword
+        [SerializeField] Renderer renderer;
+#pragma warning restore CS0108 // Member hides inherited member; missing new keyword
+        public Renderer Renderer => renderer;
 
         Color originalColor;
         Coroutine blinkRoutine;

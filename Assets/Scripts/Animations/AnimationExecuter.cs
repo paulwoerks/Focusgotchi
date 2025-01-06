@@ -1,6 +1,5 @@
 using UnityEngine;
 using DG.Tweening;
-using Unity.VisualScripting.YamlDotNet.Core.Events;
 
 namespace Game
 {

@@ -73,8 +73,6 @@ GameObject:
   - component: {fileID: 6921838998322232233}
   - component: {fileID: 5602113533585379166}
   - component: {fileID: 4767556931226375259}
-  - component: {fileID: 5481228613266088833}
-  - component: {fileID: 456401690726771638}
   m_Layer: 0
   m_Name: Egg_3_Rare
   m_TagString: Untagged
@@ -117,34 +115,6 @@ MonoBehaviour:
   blinkTime: 0.1
   renderer: {fileID: 2321088799049820685}
 --- !u!114 &4767556931226375259
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5176533049394563696}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 885e1c8d6d2ff49299ca56bc9e228c83, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &5481228613266088833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5176533049394563696}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1909e787f0384417c80484baf60203e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  debug: 0
-  propertyName: _EmissionColor
-  blinkTime: 0.1
-  renderer: {fileID: 0}
---- !u!114 &456401690726771638
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

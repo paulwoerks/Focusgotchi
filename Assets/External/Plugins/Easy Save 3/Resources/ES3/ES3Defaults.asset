@@ -30,8 +30,10 @@ MonoBehaviour:
     referenceMode: 2
     serializationDepthLimit: 64
     assemblyNames:
+    - Assembly-CSharp
     - AstarPathfindingProject
     - Cinemachine
+    - Debugging
     - DOTween.Modules
     - DOTweenPro.Scripts
     - Drawing
@@ -43,6 +45,7 @@ MonoBehaviour:
     - Game.Levels
     - Game.Management
     - Game.Management.Input
+    - Game.Settings
     - PackageTools
     - Sirenix.OdinInspector.Modules.Unity.Addressables
     - Sirenix.OdinInspector.Modules.UnityLocalization

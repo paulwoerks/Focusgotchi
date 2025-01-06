@@ -34,7 +34,7 @@ namespace Game.Levels.Breeding
             if (currentFocus.TimeLeft > 0) currentFocus.ReduceTime();
             timer ??= StartCoroutine(UpdateTimer());
         }
-#if UNITY_EDITOR
+
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Space)) DebugReduce();
@@ -42,11 +42,10 @@ namespace Game.Levels.Breeding
 
         [Title("Debug Actions")]
         [Button("Reduce 5 Minutes")]
-        void DebugReduce()
+        public void DebugReduce()
         {
             currentFocus.ReduceTime(60 * 5);
         }
-#endif
         #endregion
 
         [Button("Pause")]

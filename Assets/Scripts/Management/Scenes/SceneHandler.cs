@@ -8,14 +8,15 @@ namespace Game.Management
 {
     public class SceneHandler : MonoBehaviour
     {
-        enum TransitionState { FadeIn, Load, FadeOut }
+        private enum TransitionState { FadeIn, Load, FadeOut }
+
         [SerializeField] private Image image;
         private CanvasGroup cg;
         private AsyncOperation scenePreload;
-        private Coroutine preloadCoroutine;
         private bool isSceneReady;
         private SceneTransition transition;
         private float targetAlpha;
+
         public event Action OnTransitionStart;
         public event Action OnTransitionEnd;
 
@@ -44,7 +45,7 @@ namespace Game.Management
                 return;
             }
 
-            targetAlpha = 1f; // Begin FadeIn
+            targetAlpha = 1f; // Begin Fade-In
             enabled = true;
             OnTransitionStart?.Invoke();
         }
@@ -56,29 +57,29 @@ namespace Game.Management
             switch (state)
             {
                 case TransitionState.FadeIn:
-                    FadeTo(targetAlpha);
-                    if (cg.alpha >= 1f)
+                    FadeTo(targetAlpha); // Fade-In auf Schwarz
+                    if (Mathf.Approximately(cg.alpha, 1f)) // Prüfen, ob der Bildschirm vollständig schwarz ist
                     {
-                        StartCoroutine(PreloadScene(transition.scene));
+                        StartCoroutine(PreloadScene(transition.scene)); // Lade die Szene
                         state = TransitionState.Load;
                     }
                     break;
 
                 case TransitionState.Load:
-                    if (isSceneReady)
+                    if (isSceneReady) // Szene ist fertig geladen
                     {
-                        scenePreload.allowSceneActivation = true;
-                        targetAlpha = 0f; // Begin FadeOut
+                        scenePreload.allowSceneActivation = true; // Szene aktivieren
+                        targetAlpha = 0f; // Fade-Out vorbereiten
                         state = TransitionState.FadeOut;
                     }
                     break;
 
                 case TransitionState.FadeOut:
-                    FadeTo(targetAlpha);
-                    if (cg.alpha <= 0f)
+                    FadeTo(targetAlpha); // Fade-Out auf transparent
+                    if (Mathf.Approximately(cg.alpha, 0f)) // Prüfen, ob der Bildschirm vollständig transparent ist
                     {
-                        OnTransitionEnd?.Invoke();
-                        ResetTransition();
+                        OnTransitionEnd?.Invoke(); // Event am Ende der Transition
+                        ResetTransition(); // Übergang zurücksetzen
                     }
                     break;
             }
@@ -86,7 +87,11 @@ namespace Game.Management
 
         private void FadeTo(float target)
         {
-            cg.alpha = Mathf.MoveTowards(cg.alpha, target, 1 / transition.time * Time.deltaTime);
+            cg.alpha = Mathf.MoveTowards(cg.alpha, target, Time.deltaTime / transition.time);
+            if (Mathf.Approximately(cg.alpha, target))
+            {
+                cg.alpha = target; // Zielwert exakt setzen, um Fehler zu vermeiden
+            }
         }
 
         private IEnumerator PreloadScene(SceneReference scene)
@@ -94,11 +99,12 @@ namespace Game.Management
             scenePreload = SceneManager.LoadSceneAsync(scene);
             scenePreload.allowSceneActivation = false;
 
-            while (!scenePreload.isDone)
+            while (scenePreload.progress < 0.9f) // Szene ist fast geladen
             {
-                isSceneReady = scenePreload.progress >= 0.9f;
-                yield return null;
+                yield return null; // Warte, bis der Ladeprozess abgeschlossen ist
             }
+
+            isSceneReady = true; // Szene ist bereit zur Aktivierung
         }
 
         private void ResetTransition()
