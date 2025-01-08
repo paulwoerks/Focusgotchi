@@ -15,4 +15,6 @@ MonoBehaviour:
   musicVolume: 1
   fxVolume: 1
   audioMixer: {fileID: 24100000, guid: e364d23b1f6644d01aef4715630ba97f, type: 2}
-  frameRate: 60
+  currentLanguage: {fileID: 11400000, guid: 94d4b79c1504540b5a0069a9d439cbbe, type: 2}
+  graphicsQuality: 2
+  frameRate: 30

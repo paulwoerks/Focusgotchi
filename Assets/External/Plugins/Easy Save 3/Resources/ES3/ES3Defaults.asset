@@ -47,6 +47,7 @@ MonoBehaviour:
     - Game.Management.Input
     - Game.Settings
     - PackageTools
+    - Plugins.Vibration
     - Sirenix.OdinInspector.Modules.Unity.Addressables
     - Sirenix.OdinInspector.Modules.UnityLocalization
     showAdvancedSettings: 0

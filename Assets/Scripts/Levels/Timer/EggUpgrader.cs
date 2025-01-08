@@ -21,6 +21,10 @@ namespace Game
         [SerializeField] VoidEventSO OnHatchable;
         [SerializeField] VoidEventSO OnHatch;
         [SerializeField] UnityEvent OnHatched;
+
+        [Header("Vibrations")]
+        [SerializeField] VoidEventSO OnVibrate_Pop;
+        [SerializeField] VoidEventSO OnVibrate_Default;
         int taps;
 
         void OnEnable()
@@ -61,6 +65,7 @@ namespace Game
                 currentChance += chance;
             }
             OnUpgrade?.Invoke();
+            OnVibrate_Pop.Invoke();
             if (debug) Debug.Log("Upgrade: " + isRarityUpgrade);
         }
 
@@ -69,6 +74,7 @@ namespace Game
             OnHatch?.Invoke();
             yield return new WaitForSeconds(1.8f);
             OnHatched?.Invoke();
+            OnVibrate_Default.Invoke();
         }
     }
 }

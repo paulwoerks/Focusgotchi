@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Sirenix.OdinInspector;
+using UnityEngine.Events;
 
 namespace Game
 {
@@ -15,6 +16,9 @@ namespace Game
 
         Dictionary<string, MonsterSO> nameDictionary = new();
         Dictionary<Rarity, List<MonsterSO>> rarityDictionary = new();
+
+        // Events
+        public UnityEvent OnReset;
 
         [Header("Controls")]
         [SerializeField] bool debug;
@@ -33,10 +37,11 @@ namespace Game
         }
 
         [Button("Clear")]
-        void Clear()
+        public void Clear()
         {
             collection = new();
             ES3.Save("monsterCollection", collection);
+            OnReset.Invoke();
         }
 
         void OnEnable()

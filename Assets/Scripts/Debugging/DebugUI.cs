@@ -23,7 +23,7 @@ namespace Game
             while (true)
             {
                 int frameRate = (int)(1f / Time.deltaTime);
-                eventListener.OnString.Invoke($"{frameRate}");
+                eventListener.OnString.Invoke($"{frameRate}\nFPS");
                 yield return new WaitForSecondsRealtime(.25f);
             }
         }

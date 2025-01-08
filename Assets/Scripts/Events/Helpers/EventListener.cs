@@ -148,7 +148,7 @@ namespace Game.Events.Helpers
             }
         }
 
-        void OnDecideBool(bool isTrue)
+        public void OnDecideBool(bool isTrue)
         {
             if (inverse) isTrue = !isTrue;
             if (debug) Debug.Log(isTrue);

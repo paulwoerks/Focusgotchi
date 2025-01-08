@@ -17,14 +17,16 @@ namespace Game.Settings
 
         [SerializeField] Sprite icon_EN;
         [SerializeField] Sprite icon_DE;
+        [SerializeField] Toggle haptics;
 
         void OnEnable()
         {
-            musicSlider.value = settings.GetMusic();
-            fxSlider.value = settings.GetFX();
+            musicSlider.value = settings.MusicVolume;
+            fxSlider.value = settings.FXVolume;
             frameRate.SetText($"{settings.FrameRate} FPS");
             UpdateQualityText();
             UpdateLanguageUI();
+            haptics.isOn = settings.HasHaptics;
         }
 
         public void ToggleFramerate()
@@ -66,13 +68,13 @@ namespace Game.Settings
             switch (settings.Quality)
             {
                 case GameSettingsSO.GraphicsQuality.Low:
-                    text = "Performance";
+                    text = "Low";
                     break;
                 case GameSettingsSO.GraphicsQuality.Medium:
-                    text = "Balanced";
+                    text = "Medium";
                     break;
                 case GameSettingsSO.GraphicsQuality.High:
-                    text = "Beautiful";
+                    text = "High";
                     break;
             }
             graphicsQuality.SetText(text);

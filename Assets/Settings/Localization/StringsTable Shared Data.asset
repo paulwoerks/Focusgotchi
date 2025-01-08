@@ -9,111 +9,148 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
-  m_Name: Settings UI_de
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: StringsTable Shared Data
   m_EditorClassIdentifier: 
-  m_LocaleId:
-    m_Code: de
-  m_SharedData: {fileID: 11400000, guid: d050ba881941744b39fc6dee417e937a, type: 2}
-  m_Metadata:
-    m_Items: []
-  m_TableData:
+  m_TableCollectionName: StringsTable
+  m_TableCollectionNameGuidString: d050ba881941744b39fc6dee417e937a
+  m_Entries:
   - m_Id: 24002945024
-    m_Localized: Einstellungen
+    m_Key: Settings
     m_Metadata:
       m_Items: []
   - m_Id: 86821036032
-    m_Localized: Sprache
+    m_Key: Language
     m_Metadata:
       m_Items: []
   - m_Id: 134363471872
-    m_Localized: Deutsch
+    m_Key: German
     m_Metadata:
       m_Items: []
   - m_Id: 183436828672
-    m_Localized: Englisch
+    m_Key: English
     m_Metadata:
       m_Items: []
   - m_Id: 218941612032
-    m_Localized: Haptik
+    m_Key: Haptics
     m_Metadata:
       m_Items: []
   - m_Id: 271445909504
-    m_Localized: Musik & FX
+    m_Key: Music & FX
     m_Metadata:
       m_Items: []
   - m_Id: 342178652160
-    m_Localized: Grafik
+    m_Key: Graphics
     m_Metadata:
       m_Items: []
   - m_Id: 409090383872
-    m_Localized: niedrig
+    m_Key: Low
     m_Metadata:
       m_Items: []
   - m_Id: 443135549440
-    m_Localized: mittel
+    m_Key: Medium
     m_Metadata:
       m_Items: []
   - m_Id: 483459588096
-    m_Localized: hoch
+    m_Key: High
     m_Metadata:
       m_Items: []
   - m_Id: 514434523136
-    m_Localized: Bildrate
+    m_Key: Framerate
     m_Metadata:
       m_Items: []
   - m_Id: 587776122880
-    m_Localized: Anwenden
+    m_Key: Apply
     m_Metadata:
       m_Items: []
   - m_Id: 4470946652160
-    m_Localized: Fokus
+    m_Key: Focus
     m_Metadata:
       m_Items: []
   - m_Id: 4507701338112
-    m_Localized: Monster
+    m_Key: Monsters
     m_Metadata:
       m_Items: []
   - m_Id: 4947457335296
-    m_Localized: leer
+    m_Key: Empty
     m_Metadata:
       m_Items: []
   - m_Id: 5273782575104
-    m_Localized: Fokustimer stellen
+    m_Key: Set Focus Timer
     m_Metadata:
       m_Items: []
   - m_Id: 5510202908672
-    m_Localized: starten!
+    m_Key: Start!
     m_Metadata:
       m_Items: []
   - m_Id: 5728445128704
-    m_Localized: Pause
+    m_Key: Pause
     m_Metadata:
       m_Items: []
   - m_Id: 5935723438080
-    m_Localized: fortfahren
+    m_Key: Resume
     m_Metadata:
       m_Items: []
   - m_Id: 6152829001728
-    m_Localized: pausiert
+    m_Key: Paused
     m_Metadata:
       m_Items: []
   - m_Id: 6402583027712
-    m_Localized: Fertig!
+    m_Key: Finished!
     m_Metadata:
       m_Items: []
   - m_Id: 6555712872448
-    m_Localized: Einfordern!
+    m_Key: Claim!
     m_Metadata:
       m_Items: []
   - m_Id: 6759124033536
-    m_Localized: "Zum \xD6ffnen tippen!"
+    m_Key: Tap to Hatch!
     m_Metadata:
       m_Items: []
   - m_Id: 6994986524672
-    m_Localized: "F\xFCr Upgrade tippen!"
+    m_Key: Tap To Upgrade!
     m_Metadata:
       m_Items: []
+  - m_Id: 235683267469312
+    m_Key: Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 235735402668032
+    m_Key: Uncommon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 235836833521664
+    m_Key: Magic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 235802482171904
+    m_Key: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 235928911077376
+    m_Key: Epic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 235968949903360
+    m_Key: Legendary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 236002428837888
+    m_Key: Mythic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362949699952640
+    m_Key: Reset
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2447168870352158772
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 2447168870352158772
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1736119907697

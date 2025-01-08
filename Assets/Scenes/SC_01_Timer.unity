@@ -1659,11 +1659,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -1674,7 +1678,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 862699820}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 11400000, guid: e0eebebb4f7fd4288911bcd258ab4cc1, type: 2}
+    - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
@@ -1686,6 +1698,10 @@ PrefabInstance:
       value: SetTrigger
       objectReference: {fileID: 0}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: Invoke
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: Game.Events.Helpers.SceneEventTrigger, Game.Events.Helpers
       objectReference: {fileID: 0}
@@ -1694,11 +1710,19 @@ PrefabInstance:
       value: UnityEngine.Animator, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: Game.VoidEventSO, Game
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
       value: Hide
       objectReference: {fileID: 0}
     - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204536024877886290, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1681004972573597715, guid: ef4317edd08c444bca48a0025a7313a4, type: 3}
@@ -7636,6 +7660,7 @@ GameObject:
   - component: {fileID: 526343098}
   - component: {fileID: 526343096}
   - component: {fileID: 526343099}
+  - component: {fileID: 526343100}
   m_Layer: 5
   m_Name: Rarity
   m_TagString: Untagged
@@ -7815,6 +7840,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &526343100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526343094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &557235773
 GameObject:
   m_ObjectHideFlags: 0
@@ -12913,6 +12966,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 11400000, guid: f58a24660a949404f862e853ab869de7, type: 2}
+        m_TargetAssemblyTypeName: Game.VoidEventSO, Game
+        m_MethodName: Invoke
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &586913758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15306,7 +15371,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.21698111, g: 0.21698111, b: 0.21698111, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -29325,6 +29390,7 @@ MonoBehaviour:
           m_StringArgument: Show
           m_BoolArgument: 0
         m_CallState: 2
+  OnVibration_SelectionChanged: {fileID: 11400000, guid: 987a8b09c4fe04ec8b3f3e10e7e8d7ae, type: 2}
 --- !u!1 &2007583874
 GameObject:
   m_ObjectHideFlags: 0

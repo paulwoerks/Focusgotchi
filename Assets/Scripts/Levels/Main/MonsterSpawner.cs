@@ -19,6 +19,18 @@ namespace Game
             SpawnMonsters();
         }
 
+        void OnEnable()
+        {
+            monsterDatabase.OnReset.AddListener(Reset);
+        }
+
+        void OnDisable()
+        {
+            StopAllCoroutines();
+            Reset();
+            monsterDatabase.OnReset.RemoveListener(Reset);
+        }
+
         void Reset()
         {
             foreach (GameObject monster in activeInstances)
@@ -26,12 +38,6 @@ namespace Game
                 if (monster != null) Singleton.Pooler?.Despawn(monster);
             }
             activeInstances.Clear();
-        }
-
-        void OnDisable()
-        {
-            StopAllCoroutines();
-            Reset();
         }
 
         void SpawnMonsters()
