@@ -11,32 +11,26 @@ namespace Game.Management
         private enum TransitionState { FadeIn, Load, FadeOut }
 
         [SerializeField] private Image image;
-        private CanvasGroup cg;
+        private CanvasGroup canvasGroup;
         private AsyncOperation scenePreload;
-        private bool isSceneReady;
-        private SceneTransition transition;
-        private float targetAlpha;
+        private SceneTransition currentTransition;
+        private TransitionState state;
 
         public event Action OnTransitionStart;
         public event Action OnTransitionEnd;
 
-        private bool hasTransition => transition != null;
-        private TransitionState state = TransitionState.FadeIn;
-
-        void Awake()
+        private void Awake()
         {
-            cg = GetComponent<CanvasGroup>();
-            if (cg == null || image == null)
-            {
+            canvasGroup = GetComponent<CanvasGroup>();
+            if (!canvasGroup || !image)
                 Debug.LogError("SceneHandler: Missing required components!");
-            }
         }
 
         public void StartTransition(SceneTransition transition)
         {
-            if (hasTransition) return;
+            if (currentTransition != null) return;
 
-            this.transition = transition;
+            currentTransition = transition;
             image.color = transition.color;
 
             if (transition.time <= 0f)
@@ -45,73 +39,60 @@ namespace Game.Management
                 return;
             }
 
-            targetAlpha = 1f; // Begin Fade-In
-            enabled = true;
+            state = TransitionState.FadeIn;
             OnTransitionStart?.Invoke();
+            enabled = true;
         }
 
-        void Update()
+        private void Update()
         {
-            if (!hasTransition) return;
+            if (currentTransition == null) return;
 
             switch (state)
             {
                 case TransitionState.FadeIn:
-                    FadeTo(targetAlpha); // Fade-In auf Schwarz
-                    if (Mathf.Approximately(cg.alpha, 1f)) // Prüfen, ob der Bildschirm vollständig schwarz ist
-                    {
-                        StartCoroutine(PreloadScene(transition.scene)); // Lade die Szene
-                        state = TransitionState.Load;
-                    }
+                    PerformFade(1f, TransitionState.Load);
                     break;
 
                 case TransitionState.Load:
-                    if (isSceneReady) // Szene ist fertig geladen
-                    {
-                        scenePreload.allowSceneActivation = true; // Szene aktivieren
-                        targetAlpha = 0f; // Fade-Out vorbereiten
-                        state = TransitionState.FadeOut;
-                    }
+                    if (scenePreload == null) StartCoroutine(LoadSceneAsync(currentTransition.scene));
                     break;
 
                 case TransitionState.FadeOut:
-                    FadeTo(targetAlpha); // Fade-Out auf transparent
-                    if (Mathf.Approximately(cg.alpha, 0f)) // Prüfen, ob der Bildschirm vollständig transparent ist
-                    {
-                        OnTransitionEnd?.Invoke(); // Event am Ende der Transition
-                        ResetTransition(); // Übergang zurücksetzen
-                    }
+                    PerformFade(0f, TransitionState.FadeIn, ResetTransition);
                     break;
             }
         }
 
-        private void FadeTo(float target)
+        private void PerformFade(float targetAlpha, TransitionState nextState, Action onComplete = null)
         {
-            cg.alpha = Mathf.MoveTowards(cg.alpha, target, Time.deltaTime / transition.time);
-            if (Mathf.Approximately(cg.alpha, target))
+            canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, targetAlpha, Time.deltaTime / currentTransition.time);
+            if (Mathf.Approximately(canvasGroup.alpha, targetAlpha))
             {
-                cg.alpha = target; // Zielwert exakt setzen, um Fehler zu vermeiden
+                state = nextState;
+                onComplete?.Invoke();
             }
         }
 
-        private IEnumerator PreloadScene(SceneReference scene)
+        private IEnumerator LoadSceneAsync(SceneReference scene)
         {
+            canvasGroup.alpha = 1f;
             scenePreload = SceneManager.LoadSceneAsync(scene);
             scenePreload.allowSceneActivation = false;
 
-            while (scenePreload.progress < 0.9f) // Szene ist fast geladen
-            {
-                yield return null; // Warte, bis der Ladeprozess abgeschlossen ist
-            }
+            while (scenePreload.progress < 0.9f)
+                yield return null;
 
-            isSceneReady = true; // Szene ist bereit zur Aktivierung
+            scenePreload.allowSceneActivation = true;
+            state = TransitionState.FadeOut;
         }
 
         private void ResetTransition()
         {
-            transition = null;
-            state = TransitionState.FadeIn;
+            currentTransition = null;
+            scenePreload = null;
             enabled = false;
+            OnTransitionEnd?.Invoke();
         }
     }
 }

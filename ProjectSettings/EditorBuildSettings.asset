@@ -18,5 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SC_03_Hatch.unity
     guid: 7ded8979edca5452bb24165c0e12f92b
   m_configObjects:
-    com.unity.addressableassets: {fileID: 11400000, guid: 0c265655aed434c65bc178910fe346c7, type: 2}
-    com.unity.localization.settings: {fileID: 11400000, guid: 0312e8cde4d2b45e286057cfe28c41fc, type: 2}
+    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000,
+      guid: 6f245a48e9e8f4f6aac8d396744dedd6, type: 2}
+    com.unity.addressableassets: {fileID: 11400000, guid: 50f92f42c328549a3bbab0928de7defc,
+      type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: b4e85fb5f92ad4facadc754cd9d7c695,
+      type: 2}

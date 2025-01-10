@@ -2,10 +2,7 @@
     "name": "Game",
     "rootNamespace": "Game",
     "references": [
-        "GUID:b93f844d45cfcc44fa2b0eed5c9ec6bb",
-        "GUID:6055be8ebefd69e48b49212b09b47b2f",
-        "GUID:d412a96d6747945df9ca4ae6e5d2cc6a",
-        "GUID:0325d14bbf00144c7b16af001ad5ce2c"
+        "GUID:d412a96d6747945df9ca4ae6e5d2cc6a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

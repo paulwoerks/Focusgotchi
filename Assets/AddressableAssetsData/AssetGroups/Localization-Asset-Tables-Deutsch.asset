@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-Asset-Tables-Deutsch
   m_Data:
     m_SerializedData: []
-  m_GUID: 31b35ccf5692346199b7af248e275a08
-  m_SerializeEntries: []
+  m_GUID: 313c28dcf8c0d48bea60f7d945ff6001
+  m_SerializeEntries:
+  - m_GUID: 502da11f7ff344855ae88f37442ebbe1
+    m_Address: AssetTable_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
-  m_Settings: {fileID: 11400000, guid: 18b5d1b9094bf4fb9ba534ce4ae28e2f, type: 2}
+  m_Settings: {fileID: 11400000, guid: b9d2ce074683d41419f413b4ea5c27ce, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: c7028dd2c1f7145998b4322416cb7cb9, type: 2}
-    - {fileID: 11400000, guid: 113e6d2b018e8456dab79bca51641c8a, type: 2}
+    - {fileID: 11400000, guid: 7eedfccd13f1c470298f27dc0700f63a, type: 2}
+    - {fileID: 11400000, guid: 2109f3223a682448fbbe4f5848e672fd, type: 2}

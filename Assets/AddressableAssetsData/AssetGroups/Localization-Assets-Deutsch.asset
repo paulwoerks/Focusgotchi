@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Deutsch
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-Deutsch
+  m_Data:
+    m_SerializedData: []
+  m_GUID: d96b3206a020042b0a25bad94a301be3
+  m_SerializeEntries:
+  - m_GUID: fb0c9837a19b04074b2d971e891952fd
+    m_Address: Icon_LanguageFlag_Small_Deu
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: b9d2ce074683d41419f413b4ea5c27ce, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 81e8128d61c4d4e0eac75e310051f68f, type: 2}
+    - {fileID: 11400000, guid: 7116e0cdfc1274a07ae468cbdf45ebc5, type: 2}

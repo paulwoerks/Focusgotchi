@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 468a46d0ae32c3544b7d98094e6448a9, type: 3}
   m_Name: AddressableAssetSettings
   m_EditorClassIdentifier: 
-  m_DefaultGroup: 1965ea85da82e439b94bf90ef4a4f8cb
+  m_DefaultGroup: 42c00d4dd9ddc48e19b7e47c84613b92
   m_currentHash:
     serializedVersion: 2
-    Hash: d82dd453bb692e801bfee875d97520d3
+    Hash: b1f68c910e63bf1d3918702e6c074940
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -44,14 +44,16 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
-  - {fileID: 11400000, guid: 07be29b67597c4d139cd92e3126ceb69, type: 2}
-  - {fileID: 11400000, guid: 11cf74a7e3d754673b32e320f04e9b96, type: 2}
-  - {fileID: 11400000, guid: 455225ae3336e4853a9cd4b695fb443a, type: 2}
-  - {fileID: 11400000, guid: bfa94f7d5ab084145979a35159444e99, type: 2}
-  - {fileID: 11400000, guid: 7e3de0657b2b94cd5b7175909b579d6e, type: 2}
-  - {fileID: 11400000, guid: d2790b82ed46642359b27cd20228e8ad, type: 2}
-  - {fileID: 11400000, guid: 429cdaab749dd4ae78bda733a8eb1c1c, type: 2}
-  - {fileID: 11400000, guid: ef4c2f55cdeb54578b60858a4a20dd88, type: 2}
+  - {fileID: 11400000, guid: 8497a03fa3c6c48cd989718217ea1d55, type: 2}
+  - {fileID: 11400000, guid: 01f923a61dae7450ab5084f0cf88827c, type: 2}
+  - {fileID: 11400000, guid: 6be062d075bda46f18939d0912f94469, type: 2}
+  - {fileID: 11400000, guid: cf15178cfd6db47d8be571f44795b8fa, type: 2}
+  - {fileID: 11400000, guid: 3e495163e638942e4a04a9513261ae97, type: 2}
+  - {fileID: 11400000, guid: 939e5b985c55746238a743aabd65d2ea, type: 2}
+  - {fileID: 11400000, guid: 7260706866b864bc59a4c5fe9f2bc953, type: 2}
+  - {fileID: 11400000, guid: 81ab61c8684064b08b1e7aa815fa7fa6, type: 2}
+  - {fileID: 11400000, guid: 0bbdb3f8dd5b34139855f5f694b5e8f4, type: 2}
+  - {fileID: 11400000, guid: 3fad153a1572b4354bcc0258244e1aca, type: 2}
   m_BuildSettings:
     m_CompileScriptsInVirtualMode: 0
     m_CleanupStreamingAssetsAfterBuilds: 1
@@ -60,34 +62,34 @@ MonoBehaviour:
   m_ProfileSettings:
     m_Profiles:
     - m_InheritedParent: 
-      m_Id: 1d7cb6848a1284e34ae589524d81e035
+      m_Id: 7477b389c92a4468a8b98ed21acdb295
       m_ProfileName: Default
       m_Values:
-      - m_Id: 06bf24b7f33b0449f9a43fd87d32406b
+      - m_Id: 145f7cdc88fea4d4f8d30db271a3377a
         m_Value: '[UnityEngine.AddressableAssets.Addressables.BuildPath]/[BuildTarget]'
-      - m_Id: 6e95a36a2279e47a68668dcf126fde58
-        m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
-      - m_Id: 78d29e51cecf648778da04a09d270dd9
+      - m_Id: 3d4178bcf47934ed4aec386c65216144
         m_Value: http://[PrivateIpAddress]:[HostingServicePort]
-      - m_Id: 86e0857df2edf44cf8eebf1e905a5bd6
-        m_Value: '[UnityEditor.EditorUserBuildSettings.activeBuildTarget]'
-      - m_Id: d902874dd9eaa41f98b8a33286f9dcc0
+      - m_Id: 6f70b1ca196004e11872e707dd463fdd
         m_Value: ServerData/[BuildTarget]
+      - m_Id: 7c816f7edfbd444eeaa8ef551cf27519
+        m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
+      - m_Id: e6506a38a88ad4d4fbf7f0cb17b86643
+        m_Value: '[UnityEditor.EditorUserBuildSettings.activeBuildTarget]'
     m_ProfileEntryNames:
-    - m_Id: 06bf24b7f33b0449f9a43fd87d32406b
+    - m_Id: 145f7cdc88fea4d4f8d30db271a3377a
       m_Name: Local.BuildPath
       m_InlineUsage: 0
-    - m_Id: 6e95a36a2279e47a68668dcf126fde58
-      m_Name: Local.LoadPath
-      m_InlineUsage: 0
-    - m_Id: 78d29e51cecf648778da04a09d270dd9
+    - m_Id: 3d4178bcf47934ed4aec386c65216144
       m_Name: Remote.LoadPath
       m_InlineUsage: 0
-    - m_Id: 86e0857df2edf44cf8eebf1e905a5bd6
-      m_Name: BuildTarget
-      m_InlineUsage: 0
-    - m_Id: d902874dd9eaa41f98b8a33286f9dcc0
+    - m_Id: 6f70b1ca196004e11872e707dd463fdd
       m_Name: Remote.BuildPath
+      m_InlineUsage: 0
+    - m_Id: 7c816f7edfbd444eeaa8ef551cf27519
+      m_Name: Local.LoadPath
+      m_InlineUsage: 0
+    - m_Id: e6506a38a88ad4d4fbf7f0cb17b86643
+      m_Name: BuildTarget
       m_InlineUsage: 0
     m_ProfileVersion: 1
   m_LabelTable:
@@ -96,21 +98,20 @@ MonoBehaviour:
     - Locale
     - Locale-de
     - Locale-en
-    - Preload
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
-  - {fileID: 11400000, guid: 3d5122055d8a74bf988c3011e3babaa6, type: 2}
+  - {fileID: 11400000, guid: 88f0e216063be4bfb980ff61ff25b0d9, type: 2}
   m_InitializationObjects: []
   m_CertificateHandlerType:
     m_AssemblyName: 
     m_ClassName: 
   m_ActivePlayerDataBuilderIndex: 3
   m_DataBuilders:
-  - {fileID: 11400000, guid: e6092d4685ae24ed29cad993ceaf935c, type: 2}
-  - {fileID: 11400000, guid: db261ee31287942c58c49f2d40b658b6, type: 2}
-  - {fileID: 11400000, guid: 5fe7dc74e272e44b0beb0be955581483, type: 2}
-  - {fileID: 11400000, guid: d9976dc6f39c2401d944c83d4201ec20, type: 2}
-  m_ActiveProfileId: 1d7cb6848a1284e34ae589524d81e035
+  - {fileID: 11400000, guid: 3a022d5f6e3704e04ad1e721744e335f, type: 2}
+  - {fileID: 11400000, guid: a55fd730789c84ee18b4826ecca60f17, type: 2}
+  - {fileID: 11400000, guid: f265ae8fc7a544cbbb9d9dd35eccc460, type: 2}
+  - {fileID: 11400000, guid: c4d56a4a4f7174f079a93cf3298196ff, type: 2}
+  m_ActiveProfileId: 7477b389c92a4468a8b98ed21acdb295
   m_HostingServicesManager:
     m_HostingServiceInfos: []
     m_Settings: {fileID: 11400000}

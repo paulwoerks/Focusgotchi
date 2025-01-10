@@ -146,6 +146,30 @@ MonoBehaviour:
     m_Localized: "zur\xFCcksetzen"
     m_Metadata:
       m_Items: []
+  - m_Id: 1467455586164736
+    m_Localized: Deutsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477460590845952
+    m_Localized: Beste Leistung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477518589681664
+    m_Localized: ausgewogen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477569168793600
+    m_Localized: "Beste Qualit\xE4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1661197517578240
+    m_Localized: Ein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1661233739587584
+    m_Localized: Aus
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

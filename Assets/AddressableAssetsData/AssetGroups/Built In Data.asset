@@ -15,7 +15,7 @@ MonoBehaviour:
   m_GroupName: Built In Data
   m_Data:
     m_SerializedData: []
-  m_GUID: 45e35f3049db6438eac7c81c2324e231
+  m_GUID: bfe3b2dd403324b8f8bd9e0665c17cc1
   m_SerializeEntries:
   - m_GUID: EditorSceneList
     m_Address: EditorSceneList
@@ -28,7 +28,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
-  m_Settings: {fileID: 11400000, guid: 18b5d1b9094bf4fb9ba534ce4ae28e2f, type: 2}
+  m_Settings: {fileID: 11400000, guid: b9d2ce074683d41419f413b4ea5c27ce, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: b34bc2344987c41ca8582989779d58a2, type: 2}
+    - {fileID: 11400000, guid: 54a9896cc987e491c9d9c73ffeef6e50, type: 2}

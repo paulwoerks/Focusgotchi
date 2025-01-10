@@ -9,7 +9,7 @@
                     "name": "PrimaryPress",
                     "type": "Button",
                     "id": "be3904a6-40d7-4f57-bf85-662b4cf075f5",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false

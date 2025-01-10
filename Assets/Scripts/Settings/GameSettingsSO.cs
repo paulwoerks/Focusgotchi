@@ -1,162 +1,224 @@
 using UnityEngine;
 using UnityEngine.Audio;
-using Sirenix.OdinInspector;
-using System;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using System.Collections.Generic;
+using UnityEngine.Events;
 
 namespace Game.Settings
 {
     [CreateAssetMenu(fileName = "GameSettings", menuName = "Game/Game Settings")]
     public class GameSettingsSO : ScriptableObject
     {
-        [Title("Sound")]
-        [SerializeField, Range(0f, 1f)] private float musicVolume = 1f;
-        public float MusicVolume => musicVolume;
-        [SerializeField, Range(0f, 1f)] private float fxVolume = 1f;
-        public float FXVolume => fxVolume;
-        [SerializeField, Required] private AudioMixer audioMixer;
+        public LanguageSetting Language;
+        public MusicSetting Music;
+        public SFXSetting SFX;
+        public QualitySetting GraphicsQuality;
+        public FrameRateSetting FrameRate;
+        public HapticsSetting Haptics;
 
-        [Title("Language")]
-        [SerializeField] private Locale currentLanguage;
+        private void OnEnable() => Load();
 
-        [Title("Performance")]
-        public enum GraphicsQuality { Low, Medium, High }
-        [SerializeField] private GraphicsQuality graphicsQuality = GraphicsQuality.High;
-        [SerializeField] private int frameRate = 60;
-
-        [Title("Haptics")]
-        [SerializeField] bool hasHaptics;
-        public bool HasHaptics => hasHaptics;
-        public Action<bool> OnHapticsChange;
-
-        private const string MusicVolKey = "MusicVol";
-        private const string FXVolKey = "FXvol";
-        private const string GraphicsQualityKey = "GraphicsQuality";
-        private const string FramerateKey = "Framerate";
-        private const string LanguageKey = "CurrentLanguage";
-        private const string HapticsKey = "HasHaptics";
-
-        public string CurrentLanguage => LocalizationSettings.SelectedLocale.ToString();
-        public GraphicsQuality Quality => graphicsQuality;
-        public int FrameRate => frameRate;
-
-        private void Start() => LoadSettings();
-
-        [Button("Load")]
-        private void LoadSettings()
+        public void Load()
         {
-            musicVolume = PlayerPrefs.GetFloat(MusicVolKey, 1f);
-            fxVolume = PlayerPrefs.GetFloat(FXVolKey, 1f);
-            frameRate = PlayerPrefs.GetInt(FramerateKey, 60);
-            hasHaptics = PlayerPrefs.GetInt(HapticsKey, 1) == 1 ? true : false;
+            Language.Load();
+            Music.Load();
+            SFX.Load();
+            GraphicsQuality.Load();
+            FrameRate.Load();
+            Haptics.Load();
+        }
 
-            string quality = PlayerPrefs.GetString(GraphicsQualityKey, GraphicsQuality.High.ToString());
-            graphicsQuality = Enum.TryParse(quality, out GraphicsQuality parsedQuality) ? parsedQuality : GraphicsQuality.High;
+        public void Save()
+        {
+            Language.Save();
+            Music.Save();
+            SFX.Save();
+            GraphicsQuality.Save();
+            FrameRate.Save();
+            Haptics.Save();
+        }
+    }
+    [System.Serializable]
+    public class LanguageSetting
+    {
+        [SerializeField] Locale currentLanguage;
 
-            string savedLanguage = PlayerPrefs.GetString(LanguageKey, null);
-            if (!string.IsNullOrEmpty(savedLanguage))
+        private const string KEY = "Language";
+
+        public void Load()
+        {
+            string savedLanguage = PlayerPrefs.GetString(KEY, LocalizationSettings.SelectedLocale.ToString());
+
+            if (string.IsNullOrEmpty(savedLanguage))
             {
-                var locales = LocalizationSettings.AvailableLocales.Locales;
-                var locale = locales.Find(l => l.Identifier.Code == savedLanguage);
-                if (locale != null)
-                {
-                    SetLanguage(locale);
-                }
+                Debug.LogWarning("Language was null or empty");
+                return;
             }
 
-            ApplyAudioSettings();
-            ApplyPerformanceSettings();
-            SetHaptics(hasHaptics);
-
-            SaveSettings();
+            List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
+            Locale locale = locales.Find(l => l.Identifier.Code == savedLanguage);
+            if (locale == null)
+            {
+                Debug.LogWarning($"{savedLanguage} is not identified");
+                return;
+            }
+            Set(locale);
         }
 
-        [Button("Save")]
-        public void SaveSettings()
+        public void Save()
         {
-            PlayerPrefs.SetFloat(MusicVolKey, musicVolume);
-            PlayerPrefs.SetFloat(FXVolKey, fxVolume);
-            PlayerPrefs.SetString(GraphicsQualityKey, graphicsQuality.ToString());
-            PlayerPrefs.SetInt(FramerateKey, frameRate);
-            PlayerPrefs.SetInt(HapticsKey, hasHaptics == true ? 1 : 0);
-
-            if (currentLanguage != null) PlayerPrefs.SetString(LanguageKey, currentLanguage.Identifier.Code);
+            PlayerPrefs.SetString(KEY, LocalizationSettings.SelectedLocale.Identifier.Code.ToString());
         }
+        public Locale Get() => currentLanguage;
 
-        #region Audio
-        private void ApplyAudioSettings()
+        public void Set(string language)
         {
-            UpdateAudioMixerVolume("musicVol", musicVolume);
-            UpdateAudioMixerVolume("fxVol", fxVolume);
-        }
+            if (string.IsNullOrEmpty(language)) return;
 
-        private void UpdateAudioMixerVolume(string parameter, float volume)
-        {
-            float db = Mathf.Lerp(-80, 0, volume);
-            audioMixer.SetFloat(parameter, db);
+            List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
+            Locale locale = locales.Find(l => l.Identifier.Code == language);
+            if (locale != null) Set(locale);
         }
-
-        public void SetMusicVolume(float volume)
-        {
-            musicVolume = Mathf.Clamp01(volume);
-            UpdateAudioMixerVolume("musicVol", musicVolume);
-        }
-
-        public void SetFXVolume(float volume)
-        {
-            fxVolume = Mathf.Clamp01(volume);
-            UpdateAudioMixerVolume("fxVol", fxVolume);
-        }
-        #endregion
-
-        #region Language
-        public void SetNextLanguage()
-        {
-            var locales = LocalizationSettings.AvailableLocales.Locales;
-            int nextIndex = (locales.IndexOf(LocalizationSettings.SelectedLocale) + 1) % locales.Count;
-            SetLanguage(locales[nextIndex]);
-        }
-
-        private void SetLanguage(Locale language)
+        public void Set(Locale language)
         {
             currentLanguage = language;
-            LocalizationSettings.SelectedLocale = language;
-        }
-        #endregion
-
-        #region Performance
-        public void ToggleGraphicsQuality()
-        {
-            graphicsQuality = (GraphicsQuality)(((int)graphicsQuality + 1) % Enum.GetValues(typeof(GraphicsQuality)).Length);
-            ApplyPerformanceSettings();
+            LocalizationSettings.SelectedLocale = currentLanguage;
         }
 
-        private void ApplyPerformanceSettings()
+        public void SetNext()
         {
-            QualitySettings.SetQualityLevel((int)graphicsQuality);
-            Application.targetFrameRate = frameRate;
+            var availableLocales = LocalizationSettings.AvailableLocales.Locales;
+            int currentIndex = availableLocales.IndexOf(LocalizationSettings.SelectedLocale);
+
+            // Get the next index, looping back to the start if necessary
+            int nextIndex = (currentIndex + 1) % availableLocales.Count;
+
+            Set(availableLocales[nextIndex]);
+        }
+    }
+    [System.Serializable]
+    public class MusicSetting
+    {
+        [SerializeField, Range(0f, 1f)] float volume = 1f;
+        [SerializeField] AudioMixer channel;
+        private const string KEY = "MusicVolume";
+        public float Get() => volume;
+        public void Load()
+        {
+            volume = PlayerPrefs.GetFloat(KEY, 1f);
+            Set(volume);
         }
 
-        public void SetGraphicsQuality(GraphicsQuality quality)
+        public void Save()
         {
-            graphicsQuality = quality;
-            QualitySettings.SetQualityLevel((int)graphicsQuality);
+            PlayerPrefs.SetFloat(KEY, volume);
         }
 
-        public void SetFrameRate(int targetFrameRate)
+        public void Set(float volume)
         {
-            frameRate = targetFrameRate;
-            Application.targetFrameRate = frameRate;
+            this.volume = volume;
+            float db = Mathf.Lerp(-80, 0, volume);
+            channel.SetFloat(KEY, db);
         }
-        #endregion
+    }
+    [System.Serializable]
+    public class SFXSetting
+    {
+        [SerializeField, Range(0f, 1f)] float volume = 1f;
+        [SerializeField] AudioMixer channel;
+        private const string KEY = "SFXVolume";
+        public float Get() => volume;
+        public void Load()
+        {
+            volume = PlayerPrefs.GetFloat(KEY, 1f);
+            Set(volume);
+        }
 
-        #region Haptics
-        public void SetHaptics(bool hasHaptics)
+        public void Save()
         {
-            this.hasHaptics = hasHaptics;
-            OnHapticsChange?.Invoke(this.hasHaptics);
+            PlayerPrefs.SetFloat(KEY, volume);
         }
-        #endregion
+
+        public void Set(float volume)
+        {
+            this.volume = volume;
+            float db = Mathf.Lerp(-80, 0, volume);
+            channel.SetFloat(KEY, db);
+        }
+    }
+
+    [System.Serializable]
+    public class QualitySetting
+    {
+        [SerializeField] int level = 2;
+
+        private const string KEY = "QualityLevel";
+
+        public int Get() => level;
+
+        public void Load()
+        {
+            Set(PlayerPrefs.GetInt(KEY, 2));
+        }
+
+        public void Save()
+        {
+            PlayerPrefs.SetInt(KEY, level);
+        }
+
+        public void Set(int level)
+        {
+            this.level = level;
+            QualitySettings.SetQualityLevel(this.level);
+        }
+
+    }
+
+    [System.Serializable]
+    public class FrameRateSetting
+    {
+        [SerializeField] int frameRate = 60;
+        private const string KEY = "FameRate";
+
+        public int Get() => frameRate;
+        public void Load()
+        {
+            Set(PlayerPrefs.GetInt(KEY, 60));
+        }
+        public void Save()
+        {
+            PlayerPrefs.SetInt(KEY, frameRate);
+        }
+        public void Set(int frameRate)
+        {
+            this.frameRate = frameRate;
+            Application.targetFrameRate = this.frameRate;
+        }
+    }
+
+    [System.Serializable]
+    public class HapticsSetting
+    {
+        [SerializeField] bool isEnabled = true;
+        public bool IsEnabled => isEnabled;
+        private const string KEY = "isHapticsEnabled";
+
+        public UnityEvent<bool> OnSetHaptics;
+
+        public void Load()
+        {
+            Set(PlayerPrefs.GetInt(KEY, 1) == 1 ? true : false);
+        }
+
+        public void Save()
+        {
+            PlayerPrefs.SetInt(KEY, isEnabled == true ? 1 : 0);
+        }
+        public void Set(bool enable)
+        {
+            isEnabled = enable;
+            OnSetHaptics?.Invoke(isEnabled);
+        }
     }
 }

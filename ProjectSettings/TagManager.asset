@@ -8,11 +8,9 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - EditorOnly
+  - 
   - Water
   - UI
-  - Visualizer
-  - Invisible
   - 
   - 
   - 
@@ -36,7 +34,9 @@ TagManager:
   - 
   - 
   - 
-  - Post Processing
+  - 
+  - 
+  - 
   m_SortingLayers:
   - name: Default
     uniqueID: 0

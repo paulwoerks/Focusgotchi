@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5834b5087d578d24c926ce20cd31e6d6, type: 3}
   m_Name: Localization-String-Tables-English_ContentUpdateGroupSchema
   m_EditorClassIdentifier: 
-  m_Group: {fileID: 11400000, guid: ef4c2f55cdeb54578b60858a4a20dd88, type: 2}
+  m_Group: {fileID: 11400000, guid: 939e5b985c55746238a743aabd65d2ea, type: 2}
   m_StaticContent: 0

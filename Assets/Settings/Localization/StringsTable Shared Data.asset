@@ -143,6 +143,30 @@ MonoBehaviour:
     m_Key: Reset
     m_Metadata:
       m_Items: []
+  - m_Id: 1467455586164736
+    m_Key: SelectedLanguage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477460590845952
+    m_Key: Best Performance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477518589681664
+    m_Key: Balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477569168793600
+    m_Key: Best Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1661197517578240
+    m_Key: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1661233739587584
+    m_Key: Off
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -151,6 +175,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 2447168870352158772
-      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
       data:
         m_CustomEpoch: 1736119907697

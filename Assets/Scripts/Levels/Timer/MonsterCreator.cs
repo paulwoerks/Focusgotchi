@@ -1,5 +1,6 @@
 using UnityEngine;
 using Game.Management;
+using UnityEngine.Events;
 
 namespace Game
 {
@@ -17,6 +18,8 @@ namespace Game
         [SerializeField] StringEventSO OnMonsterNameSet;
         [SerializeField] StringEventSO OnMonsterDescriptionSet;
         [SerializeField] StringEventSO OnMonsterRaritySet;
+
+        [SerializeField] UnityEvent OnCreate;
         private void Start()
         {
 #if UNITY_EDITOR
@@ -28,6 +31,7 @@ namespace Game
             }
 #endif
             CreateRandom();
+            OnCreate.Invoke();
         }
 
         void CreateRandom()

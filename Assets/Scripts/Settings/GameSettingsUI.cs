@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,76 +9,50 @@ namespace Game.Settings
     {
         [SerializeField] GameSettingsSO settings;
         [SerializeField] Slider musicSlider;
-        [SerializeField] Slider fxSlider;
-
-        [SerializeField] TextMeshProUGUI frameRate;
-        [SerializeField] TextMeshProUGUI graphicsQuality;
-        [SerializeField] TextMeshProUGUI language;
-        [SerializeField] Image localeImage;
-
-        [SerializeField] Sprite icon_EN;
-        [SerializeField] Sprite icon_DE;
+        [SerializeField] Slider sfxSlider;
+        [SerializeField] ToggleGroup graphicsQualityToggles;
+        [SerializeField] ToggleGroup frameRateToggles;
         [SerializeField] Toggle haptics;
 
         void OnEnable()
         {
-            musicSlider.value = settings.MusicVolume;
-            fxSlider.value = settings.FXVolume;
-            frameRate.SetText($"{settings.FrameRate} FPS");
-            UpdateQualityText();
-            UpdateLanguageUI();
-            haptics.isOn = settings.HasHaptics;
+            SetMusicUI();
+            SetSFXUI();
+            SetGraphicsQualityUI();
+            SetFrameRateUI();
+            SetHapticsUI();
         }
 
-        public void ToggleFramerate()
+        public void Save()
         {
-            int newFrameRate = settings.FrameRate == 60 ? 30 : 60;
-            settings.SetFrameRate(newFrameRate);
-            frameRate.SetText($"{settings.FrameRate} FPS");
+            settings.Save();
         }
-
-        void UpdateLanguageUI()
-        {
-            language.SetText(settings.CurrentLanguage);
-            switch (settings.CurrentLanguage.ToString())
-            {
-                case "English":
-                    localeImage.sprite = icon_EN;
-                    break;
-                case "Deutsch":
-                    localeImage.sprite = icon_DE;
-                    break;
-            }
-        }
-
         public void SetNextLanguage()
         {
-            settings.SetNextLanguage();
-            UpdateLanguageUI();
+            settings.Language.SetNext();
         }
+        public void SetLanguage(string language) => settings.Language.Set(language);
+        public void SetMusic(float volume) => settings.Music.Set(volume);
+        public void SetSFX(float volume) => settings.SFX.Set(volume);
+        public void SetQualityLevel(int level) => settings.GraphicsQuality.Set(level);
+        public void SetFrameRate(int frameRate) => settings.FrameRate.Set(frameRate);
+        public void SetHapticsEnabled(bool isEnabled) => settings.Haptics.Set(isEnabled);
 
-        public void ToggleGraphicsQuality()
-        {
-            settings.ToggleGraphicsQuality();
-            UpdateQualityText();
-        }
+        void SetMusicUI() => musicSlider.value = settings.Music.Get();
+        void SetSFXUI() => sfxSlider.value = settings.SFX.Get();
 
-        void UpdateQualityText()
+        void SetGraphicsQualityUI()
         {
-            string text = "";
-            switch (settings.Quality)
-            {
-                case GameSettingsSO.GraphicsQuality.Low:
-                    text = "Low";
-                    break;
-                case GameSettingsSO.GraphicsQuality.Medium:
-                    text = "Medium";
-                    break;
-                case GameSettingsSO.GraphicsQuality.High:
-                    text = "High";
-                    break;
-            }
-            graphicsQuality.SetText(text);
+            int activeIndex = settings.GraphicsQuality.Get();
+            Toggle toggle = graphicsQualityToggles.transform.GetChild(activeIndex).GetComponent<Toggle>();
+            toggle.isOn = true;
         }
+        void SetFrameRateUI()
+        {
+            int activeIndex = settings.FrameRate.Get() == 60 ? 1 : 0;
+            Toggle toggle = frameRateToggles.transform.GetChild(activeIndex).GetComponent<Toggle>();
+            toggle.isOn = true;
+        }
+        void SetHapticsUI() => haptics.isOn = settings.Haptics.IsEnabled;
     }
 }

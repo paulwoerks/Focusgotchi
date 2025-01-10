@@ -15,7 +15,7 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English
   m_Data:
     m_SerializedData: []
-  m_GUID: ef0a99eadec2b442583906c7f4d73ee7
+  m_GUID: a06c6f4413ffd44beb3a9b68f8f82a58
   m_SerializeEntries:
   - m_GUID: 6e4b7e4af72324546b89bc256ee090eb
     m_Address: StringsTable_en
@@ -24,8 +24,8 @@ MonoBehaviour:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
-  m_Settings: {fileID: 11400000, guid: 18b5d1b9094bf4fb9ba534ce4ae28e2f, type: 2}
+  m_Settings: {fileID: 11400000, guid: b9d2ce074683d41419f413b4ea5c27ce, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: ec525ec74a2324dcebd3b2ae9b1d69ca, type: 2}
-    - {fileID: 11400000, guid: 6ac6fcb7e175f415d85c1f3099f796ef, type: 2}
+    - {fileID: 11400000, guid: 3dadcd56797a84c67b66af917cca502d, type: 2}
+    - {fileID: 11400000, guid: 21e475e9ade52416fa3fe6d571dff241, type: 2}

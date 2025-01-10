@@ -15,7 +15,7 @@ MonoBehaviour:
   m_GroupName: Localization-Locales
   m_Data:
     m_SerializedData: []
-  m_GUID: 25c8a1c4fd1354bb6a556e143649b883
+  m_GUID: c1e4be931d85e4564a51bdba1b775ae6
   m_SerializeEntries:
   - m_GUID: 94d4b79c1504540b5a0069a9d439cbbe
     m_Address: Deutsch
@@ -30,8 +30,8 @@ MonoBehaviour:
     - Locale
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
-  m_Settings: {fileID: 11400000, guid: 18b5d1b9094bf4fb9ba534ce4ae28e2f, type: 2}
+  m_Settings: {fileID: 11400000, guid: b9d2ce074683d41419f413b4ea5c27ce, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 1489ced1be396476397a8a449151e512, type: 2}
-    - {fileID: 11400000, guid: d6f2bca696b654b46ab3394ae31fde90, type: 2}
+    - {fileID: 11400000, guid: eef766d6f7fe64b879f4398fb35e0de3, type: 2}
+    - {fileID: 11400000, guid: 0ea7e06ba95b54a588c2cc13757a8a3f, type: 2}

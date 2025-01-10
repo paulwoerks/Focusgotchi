@@ -15,16 +15,21 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_Data:
     m_SerializedData: []
-  m_GUID: be044608851fa4bf6bf58d77beda57bf
+  m_GUID: 013e4997dceeb42238425d0553decebd
   m_SerializeEntries:
+  - m_GUID: 6749a94be7df84c3283bc334438bf01d
+    m_Address: Assets/Settings/Localization/AssetTable Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d050ba881941744b39fc6dee417e937a
-    m_Address: Assets/Settings/Localization/Settings UI Shared Data.asset
+    m_Address: Assets/Settings/Localization/StringsTable Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
-  m_Settings: {fileID: 11400000, guid: 18b5d1b9094bf4fb9ba534ce4ae28e2f, type: 2}
+  m_Settings: {fileID: 11400000, guid: b9d2ce074683d41419f413b4ea5c27ce, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: fe8efe13e56df46a0b78c22e2d0cd92a, type: 2}
-    - {fileID: 11400000, guid: 30546bae08b0a413c94b9f569cf181f0, type: 2}
+    - {fileID: 11400000, guid: 525ff6dff9dd74b2c97e3fe9e70611fa, type: 2}
+    - {fileID: 11400000, guid: 2216a7e4a329c4b988959474f5089ac3, type: 2}

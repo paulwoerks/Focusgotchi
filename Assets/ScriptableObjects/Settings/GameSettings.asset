@@ -12,9 +12,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67ae8dccdf4ae47b2b1cedf801bd24e4, type: 3}
   m_Name: GameSettings
   m_EditorClassIdentifier: 
-  musicVolume: 1
-  fxVolume: 1
-  audioMixer: {fileID: 24100000, guid: e364d23b1f6644d01aef4715630ba97f, type: 2}
-  currentLanguage: {fileID: 11400000, guid: 94d4b79c1504540b5a0069a9d439cbbe, type: 2}
-  graphicsQuality: 2
-  frameRate: 30
+  Language:
+    currentLanguage: {fileID: 11400000, guid: f259cb0a4534b478faa83e6cfc213bd7, type: 2}
+  Music:
+    volume: 0.6102423
+    channel: {fileID: 24100000, guid: e364d23b1f6644d01aef4715630ba97f, type: 2}
+  SFX:
+    volume: 0.45557657
+    channel: {fileID: 24100000, guid: e364d23b1f6644d01aef4715630ba97f, type: 2}
+  GraphicsQuality:
+    level: 2
+  FrameRate:
+    frameRate: 60
+  Haptics:
+    isEnabled: 1
+    OnSetHaptics:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 11400000, guid: f850b3603584e453aa900e5273f5bd60, type: 2}
+          m_TargetAssemblyTypeName: VibrationHandlerSO, Game.Plugins
+          m_MethodName: OnSetHaptics
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2

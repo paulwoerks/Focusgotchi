@@ -23,7 +23,7 @@ namespace Game.UI
         [SerializeField] IntEventSO OnSetStartTime;
         [SerializeField] UnityEvent OnDragStart;
         [SerializeField] UnityEvent OnDragEnd;
-        [SerializeField] VoidEventSO OnVibration_SelectionChanged;
+        [SerializeField] UnityEvent OnSelectionChanged;
 
         RectTransform sampleListItem;
         ScrollRect scrollRect;
@@ -91,7 +91,7 @@ namespace Game.UI
 
             if (currentIndex.Equals(lastIndex)) return;
 
-            OnVibration_SelectionChanged?.Invoke();
+            OnSelectionChanged?.Invoke();
 
             int nextMinute = (int)Mathf.Floor(currentPosition / ItemLength);
 

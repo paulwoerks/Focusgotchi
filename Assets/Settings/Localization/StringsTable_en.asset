@@ -146,6 +146,30 @@ MonoBehaviour:
     m_Localized: Reset
     m_Metadata:
       m_Items: []
+  - m_Id: 1467455586164736
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477460590845952
+    m_Localized: Best Performance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477518589681664
+    m_Localized: Balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1477569168793600
+    m_Localized: Best Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1661197517578240
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1661233739587584
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

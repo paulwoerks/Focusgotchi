@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5d17a21594effb4e9591490b009e7aa, type: 3}
   m_Name: Localization-String-Tables-English_BundledAssetGroupSchema
   m_EditorClassIdentifier: 
-  m_Group: {fileID: 11400000, guid: ef4c2f55cdeb54578b60858a4a20dd88, type: 2}
+  m_Group: {fileID: 11400000, guid: 939e5b985c55746238a743aabd65d2ea, type: 2}
   m_InternalBundleIdMode: 1
   m_Compression: 1
   m_IncludeAddressInCatalog: 1
@@ -34,9 +34,9 @@ MonoBehaviour:
   m_RedirectLimit: -1
   m_RetryCount: 0
   m_BuildPath:
-    m_Id: 06bf24b7f33b0449f9a43fd87d32406b
+    m_Id: 145f7cdc88fea4d4f8d30db271a3377a
   m_LoadPath:
-    m_Id: 6e95a36a2279e47a68668dcf126fde58
+    m_Id: 7c816f7edfbd444eeaa8ef551cf27519
   m_BundleMode: 0
   m_AssetBundleProviderType:
     m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
