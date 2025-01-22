@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac1db57a9f33f41c88e70903f0ca4ab9, type: 3}
+  m_Name: Common Egg
+  m_EditorClassIdentifier: 
+  rarity: {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
+  visual: {fileID: 8690178053139520681, guid: b79f823957f6b4d21a3d7b4a409deb88, type: 3}
+  minTime: 5

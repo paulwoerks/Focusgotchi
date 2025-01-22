@@ -37,15 +37,17 @@ MonoBehaviour:
     - Game
     - Game.Camera
     - Game.Data
+    - Game.Data.Anchors
+    - Game.Data.Settings
     - Game.Events
     - Game.FX
     - Game.Levels
     - Game.Management
     - Game.Management.Input
     - Game.Plugins
-    - Game.Plugins.EasySave
+    - Game.Plugins.EasySave3
     - Game.Plugins.GradientSkybox
-    - Game.Settings
+    - Game.Plugins.Vibration
     - Game.UI
     - Sirenix.OdinInspector.Modules.Unity.Addressables
     - Sirenix.OdinInspector.Modules.UnityLocalization

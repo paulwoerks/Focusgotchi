@@ -1,0 +1,17 @@
+{
+    "name": "Game.Management",
+    "rootNamespace": "Game.Management",
+    "references": [
+        "GUID:1627dddce87fb4225abf4f5587dd6cd8",
+        "GUID:418e58800b2644b209cefc81c680632e"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
