@@ -9,7 +9,7 @@ namespace Game
     {
         [SerializeField] bool debug;
 #if UNITY_EDITOR
-        [SerializeField] MonsterSO testMonster;
+        [SerializeField] MonsterPresetSO testMonster;
 #endif
         [SerializeField] FocusSO focusObject;
         [SerializeField] MonsterCollectionSO monsterCollection;
@@ -36,11 +36,11 @@ namespace Game
 
         void CreateRandom()
         {
-            MonsterSO monster = Singleton.Database.Monsters.GetRandom(focusObject.Egg.RarityPreset);
+            MonsterPresetSO monster = Singleton.PresetsDB.Monsters.GetRandom(focusObject.Egg.RarityPreset);
             if (monster == null)
             {
                 Debug.LogWarning($"No monster of {focusObject.Egg.RarityPreset} found. Picking random");
-                monster = Singleton.Database.Monsters.GetRandom();
+                monster = Singleton.PresetsDB.Monsters.GetRandom();
             }
 
             Spawn(monster);
@@ -49,7 +49,7 @@ namespace Game
             if (debug) Debug.Log("Spawn Type: " + monster.Name);
         }
 
-        void Spawn(MonsterSO monster)
+        void Spawn(MonsterPresetSO monster)
         {
             GameObject m = Singleton.Pooler.Spawn(monster.Visual, monsterVisualizer.position, monsterVisualizer.rotation, monsterVisualizer);
             m.GetComponent<Poser>().SetPosing(true);

@@ -3,7 +3,7 @@ using Game.Data;
 using UnityEngine;
 
 [System.Serializable]
-public class EggDB
+public class EggPresetsDB
 {
     [SerializeField] bool debug;
     [SerializeField] EggPresetSO[] presets;

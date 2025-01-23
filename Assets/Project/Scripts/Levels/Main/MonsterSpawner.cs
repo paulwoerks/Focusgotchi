@@ -61,7 +61,7 @@ namespace Game
             return Quaternion.Euler(0, Random.Range(0, 360), 0);
         }
 
-        IEnumerator Spawn(MonsterSO type)
+        IEnumerator Spawn(MonsterPresetSO type)
         {
             float spawnDelay = 0.7f;
             Vector3 position = GetRandomPosition();

@@ -37,7 +37,7 @@ namespace Game
             foreach (MonsterCollectionSO.Monster monster in monsterCollection.GetAll())
             {
                 GameObject _preview = Singleton.Pooler.Spawn(preview, transform.position, Quaternion.identity, transform);
-                MonsterSO type = monster.Type;
+                MonsterPresetSO type = monster.Type;
                 _preview.GetComponent<MonsterPreviewUI>().SetPreview(type);
                 _preview.transform.localScale = Vector3.one;
                 previews.Add(_preview);

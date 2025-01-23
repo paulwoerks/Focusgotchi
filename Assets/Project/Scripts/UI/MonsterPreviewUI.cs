@@ -8,8 +8,8 @@ namespace Game
     {
         [SerializeField] TextMeshProUGUI nameField;
         [SerializeField] Image icon;
-        MonsterSO monster;
-        public void SetPreview(MonsterSO monster)
+        MonsterPresetSO monster;
+        public void SetPreview(MonsterPresetSO monster)
         {
             this.monster = monster;
 

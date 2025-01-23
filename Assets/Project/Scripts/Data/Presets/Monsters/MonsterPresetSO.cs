@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Game
 {
-    [CreateAssetMenu(fileName = "Monster", menuName = "Data/Monsters/Monster")]
-    public class MonsterSO : ScriptableObject
+    [CreateAssetMenu(fileName = "MonsterPreset", menuName = "Data/Presets/Monster Preset")]
+    public class MonsterPresetSO : ScriptableObject
     {
         [SerializeField] string monsterName;
         [SerializeField] RarityPresetSO rarity;

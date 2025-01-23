@@ -54,11 +54,11 @@ namespace Game
         void UpgradeRarity()
         {
             bool isRarityUpgrade = currentChance >= Random.Range(0, 100);
-            RarityPresetSO nextRarity = Singleton.Database.Rarities.GetNext(focus.Egg.RarityPreset);
+            RarityPresetSO nextRarity = Singleton.PresetsDB.Rarities.GetNext(focus.Egg.RarityPreset);
 
             if (isRarityUpgrade && nextRarity != null)
             {
-                EggPresetSO egg = Singleton.Database.Eggs.GetPreset(nextRarity);
+                EggPresetSO egg = Singleton.PresetsDB.Eggs.GetPreset(nextRarity);
                 focus.SetEgg(egg);
                 currentChance = 0;
             }

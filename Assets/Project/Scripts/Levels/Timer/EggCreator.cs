@@ -25,7 +25,7 @@ namespace Game
 
         EggPresetSO GetEgg(int minutes)
         {
-            return Singleton.Database.Eggs.GetPreset(minutes);
+            return Singleton.PresetsDB.Eggs.GetPreset(minutes);
         }
 
         int CalculateSlots(int minutes)

@@ -13,13 +13,13 @@ namespace Game.Management
         AudioPooler audioPooler;
         SceneHandler sceneHandler;
         InputReader inputReader;
-        DatabaseHandler databaseHandler;
+        PresetsDB presetsDB;
         public static AudioPooler Audio => Instance.audioPooler;
         public static Pooler Pooler => Instance.pooler;
         public static SceneHandler SceneHandler => Instance.sceneHandler;
         public static InputReader InputReader => Instance.inputReader;
 
-        public static DatabaseHandler Database => Instance.databaseHandler;
+        public static PresetsDB PresetsDB => Instance.presetsDB;
         void Awake()
         {
             if (Instance != null && Instance != this)
@@ -39,7 +39,7 @@ namespace Game.Management
             audioPooler = GetComponentInChildren<AudioPooler>();
             sceneHandler = GetComponentInChildren<SceneHandler>();
             inputReader = GetComponentInChildren<InputReader>();
-            databaseHandler = GetComponentInChildren<DatabaseHandler>();
+            presetsDB = GetComponentInChildren<PresetsDB>();
         }
     }
 }

@@ -3,20 +3,20 @@ using Game;
 using UnityEngine;
 
 [System.Serializable]
-public class MonsterDB
+public class MonsterPresetsDB
 {
-    [SerializeField] MonsterSO[] monsterPresets;
+    [SerializeField] MonsterPresetSO[] monsterPresets;
 
-    public MonsterSO GetRandom()
+    public MonsterPresetSO GetRandom()
     {
         int index = Random.Range(0, monsterPresets.Length);
         return monsterPresets[index];
     }
 
-    public MonsterSO GetRandom(RarityPresetSO byRarity)
+    public MonsterPresetSO GetRandom(RarityPresetSO byRarity)
     {
-        List<MonsterSO> validMonsters = new();
-        foreach (MonsterSO monster in monsterPresets)
+        List<MonsterPresetSO> validMonsters = new();
+        foreach (MonsterPresetSO monster in monsterPresets)
         {
             if (monster.Rarity.Equals(byRarity))
                 validMonsters.Add(monster);

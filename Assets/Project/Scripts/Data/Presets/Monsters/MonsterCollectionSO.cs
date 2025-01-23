@@ -49,7 +49,7 @@ namespace Game.Data
             return monsters;
         }
 
-        public void Add(MonsterSO type, int amount = 1)
+        public void Add(MonsterPresetSO type, int amount = 1)
         {
             foreach (Monster monster in monsters)
             {
@@ -65,13 +65,13 @@ namespace Game.Data
         [System.Serializable]
         public class Monster
         {
-            [SerializeField] MonsterSO type;
+            [SerializeField] MonsterPresetSO type;
             [SerializeField] int amount;
 
-            public MonsterSO Type => type;
+            public MonsterPresetSO Type => type;
             public int Amount => amount;
 
-            public Monster(MonsterSO type, int amount = 1)
+            public Monster(MonsterPresetSO type, int amount = 1)
             {
                 this.type = type;
                 this.amount = amount;

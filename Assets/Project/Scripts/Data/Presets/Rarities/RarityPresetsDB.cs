@@ -2,7 +2,7 @@ using Game;
 using UnityEngine;
 
 [System.Serializable]
-public class RarityDB
+public class RarityPresetsDB
 {
     [SerializeField] public RarityPresetSO[] presets;
 
