@@ -5,7 +5,7 @@ namespace Game
 {
     public class EggBackgroundApplier : MonoBehaviour
     {
-        [SerializeField] FocusSO egg;
+        [SerializeField] EggSO egg;
 
         [Header("Listening to ...")]
         [SerializeField] VoidEventSO OnFinishBreeding;
@@ -25,7 +25,7 @@ namespace Game
 
         void SetBackground()
         {
-            OnBackgroundSetTransition?.Invoke(egg.Egg.RarityPreset.Rarity.ToString());
+            OnBackgroundSetTransition?.Invoke(egg.EggType.RarityPreset.Rarity.ToString());
         }
     }
 }

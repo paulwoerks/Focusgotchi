@@ -13,14 +13,14 @@ namespace Game
         [SerializeField] int slotIntervalInMinutes = 5;
 
         [Header("References")]
-        [SerializeField] FocusSO currentEgg;
+        [SerializeField] EggSO currentEgg;
 
         public void OnStartTimeChanged(int minutes)
         {
             if (debug) Debug.Log("Start Time set to " + minutes + " minutes");
 
-            currentEgg.SetEgg(GetEgg(minutes));
-            currentEgg.SetSlots(CalculateSlots(minutes));
+            currentEgg.SetType(GetEgg(minutes));
+            currentEgg.SetUpgradeSlots(CalculateSlots(minutes));
         }
 
         EggPresetSO GetEgg(int minutes)
@@ -31,7 +31,7 @@ namespace Game
         int CalculateSlots(int minutes)
         {
             // 3 + (15-5)
-            return baseSlots + (minutes - currentEgg.Egg.MinTime) / slotIntervalInMinutes;
+            return baseSlots + (minutes - currentEgg.EggType.MinTime) / slotIntervalInMinutes;
         }
     }
 

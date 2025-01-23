@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4c164a96121c4d5ab37a932a57067fb, type: 3}
+  m_Name: Monster_Dragons_00_Emberix
+  m_EditorClassIdentifier: 
+  monsterName: Emberix
+  rarity: {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}
+  visual: {fileID: 2930149526105423447, guid: 1903a2d14c1b1494faac0ac3f684a613, type: 3}
+  icon: {fileID: 21300000, guid: 6f8f79aea62104dbf9dbe255acb6819e, type: 3}
+  uniqueID: e3411dab-f660-4a91-87dd-caa131b83b76

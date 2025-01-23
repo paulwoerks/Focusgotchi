@@ -15,7 +15,7 @@ namespace Game
         Color originalColor;
 
         [Header("References")]
-        [SerializeField] FocusSO focusObject;
+        [SerializeField] EggSO focusObject;
         [SerializeField] Transform animator;
 
         [Header("Listening to ...")]
@@ -52,7 +52,7 @@ namespace Game
         {
             DespawnVisual();
 
-            GameObject prefab = focusObject.Egg.Visual;
+            GameObject prefab = focusObject.EggType.Visual;
 
             visual = Singleton.Pooler.Spawn(prefab, animator.position, transform.rotation, animator);
             renderer = visual.GetComponent<MaterialBlinker>().Renderer;

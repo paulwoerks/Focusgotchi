@@ -12,9 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4c164a96121c4d5ab37a932a57067fb, type: 3}
   m_Name: Monster_Dragons_02_Inferno
   m_EditorClassIdentifier: 
-  monsterName: Inferno
-  rarity: 6
-  description: 
+  monsterName: Infernogon
+  rarity: {fileID: 0}
   visual: {fileID: 5256822711450246251, guid: cd1b1c9d253bc45b78e3a8627f1e40e8, type: 3}
-  icon: {fileID: 21300000, guid: d5e152bbb59de4ea4a24484956e4e976, type: 3}
-  tree: {fileID: 11400000, guid: 0b471f7cee513459884c8adcd0c81d67, type: 2}
+  icon: {fileID: 21300000, guid: 53e8c72f539d94c1b8bab916662f943a, type: 3}
+  uniqueID: cc8607b2-f9f3-42c2-a0ac-40a99bad5644

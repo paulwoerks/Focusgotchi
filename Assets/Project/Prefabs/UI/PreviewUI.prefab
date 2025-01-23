@@ -68,7 +68,8 @@ MonoBehaviour:
   m_text: Monster Name
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ad5569965d2734880a004e3e3d7d1358, type: 2}
-  m_sharedMaterial: {fileID: 3074828514974314926, guid: ad5569965d2734880a004e3e3d7d1358, type: 2}
+  m_sharedMaterial: {fileID: 3074828514974314926, guid: ad5569965d2734880a004e3e3d7d1358,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -192,8 +193,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be562a743a1c44bfcb1a0a183fe1c416, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  debug: 0
   nameField: {fileID: 4123773456763588311}
   icon: {fileID: 5873140196774060666}
+  OnMonsterSelected: {fileID: 11400000, guid: 39f53504dc11e4846aaf047b547da289, type: 2}
 --- !u!222 &8018653367701032026
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -275,7 +278,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5280201224514039638}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8265341479442094183}
+        m_TargetAssemblyTypeName: Game.MonsterPreviewUI, Game.UI
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &3752601675077154268
 MonoBehaviour:
   m_ObjectHideFlags: 0

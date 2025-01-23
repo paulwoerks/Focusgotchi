@@ -15,7 +15,7 @@ namespace Game
         int currentChance;
 
         [Title("References")]
-        [SerializeField] FocusSO focus;
+        [SerializeField] EggSO focus;
 
         [Header("Broadcasting on ...")]
         [SerializeField] VoidEventSO OnUpgrade;
@@ -39,7 +39,7 @@ namespace Game
 
         void Tap()
         {
-            int slots = focus.Slots;
+            int slots = focus.UpgradeSlots;
 
             if (taps < slots)
             {
@@ -54,12 +54,12 @@ namespace Game
         void UpgradeRarity()
         {
             bool isRarityUpgrade = currentChance >= Random.Range(0, 100);
-            RarityPresetSO nextRarity = Singleton.PresetsDB.Rarities.GetNext(focus.Egg.RarityPreset);
+            RarityPresetSO nextRarity = Singleton.PresetsDB.Rarities.GetNext(focus.EggType.RarityPreset);
 
             if (isRarityUpgrade && nextRarity != null)
             {
                 EggPresetSO egg = Singleton.PresetsDB.Eggs.GetPreset(nextRarity);
-                focus.SetEgg(egg);
+                focus.SetType(egg);
                 currentChance = 0;
             }
             else

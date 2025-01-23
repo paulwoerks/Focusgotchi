@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public class PresetsDB : MonoBehaviour
+namespace Game.Data
 {
-    [SerializeField] RarityPresetsDB rarityDB;
-    [SerializeField] EggPresetsDB eggDB;
-    [SerializeField] MonsterPresetsDB monsterDB;
+    public class PresetsDB : MonoBehaviour
+    {
+        [SerializeField] RarityPresetsDB rarityDB;
+        [SerializeField] EggPresetsDB eggDB;
+        [SerializeField] MonsterPresetsDB monsterDB;
 
-    public RarityPresetsDB Rarities => rarityDB;
-    public EggPresetsDB Eggs => eggDB;
-    public MonsterPresetsDB Monsters => monsterDB;
+        public RarityPresetsDB Rarities => rarityDB;
+        public EggPresetsDB Eggs => eggDB;
+        public MonsterPresetsDB Monsters => monsterDB;
+    }
 }

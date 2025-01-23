@@ -1,28 +1,43 @@
 using System.Collections.Generic;
-using Game;
 using UnityEngine;
 
-[System.Serializable]
-public class MonsterPresetsDB
+namespace Game.Data
 {
-    [SerializeField] MonsterPresetSO[] monsterPresets;
-
-    public MonsterPresetSO GetRandom()
+    [System.Serializable]
+    public class MonsterPresetsDB
     {
-        int index = Random.Range(0, monsterPresets.Length);
-        return monsterPresets[index];
-    }
+        [SerializeField] MonsterPresetSO[] monsterPresets;
 
-    public MonsterPresetSO GetRandom(RarityPresetSO byRarity)
-    {
-        List<MonsterPresetSO> validMonsters = new();
-        foreach (MonsterPresetSO monster in monsterPresets)
+        public MonsterPresetSO GetRandom()
         {
-            if (monster.Rarity.Equals(byRarity))
-                validMonsters.Add(monster);
+            int index = Random.Range(0, monsterPresets.Length);
+            return monsterPresets[index];
         }
-        int index = Random.Range(0, validMonsters.Count);
 
-        return validMonsters[index];
+        public MonsterPresetSO GetRandom(RarityPresetSO byRarity)
+        {
+            List<MonsterPresetSO> validMonsters = new();
+            foreach (MonsterPresetSO monster in monsterPresets)
+            {
+                if (monster.Rarity.Equals(byRarity))
+                    validMonsters.Add(monster);
+            }
+            int index = Random.Range(0, validMonsters.Count);
+
+            return validMonsters[index];
+        }
+
+        public MonsterPresetSO GetByUDID(string UDID)
+        {
+            foreach (MonsterPresetSO preset in monsterPresets)
+            {
+                if (preset.UDID == UDID)
+                {
+                    return preset;
+                }
+            }
+            Debug.LogError("No monster with UDID " + UDID + "found");
+            return null;
+        }
     }
 }

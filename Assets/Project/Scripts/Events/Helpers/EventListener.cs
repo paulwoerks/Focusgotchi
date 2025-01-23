@@ -101,25 +101,25 @@ namespace Game.Events.Helpers
             switch (inputType)
             {
                 case EventType.Void:
-                    voidEvent.Subscribe(OnVoid.Invoke, gameObject);
+                    voidEvent?.Subscribe(OnVoid.Invoke, gameObject);
                     break;
                 case EventType.Boolean:
-                    if (outputType.Equals(inputType)) boolEvent.Subscribe(OnDecideBool, gameObject);
-                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, gameObject);
+                    if (outputType.Equals(inputType)) boolEvent?.Subscribe(OnDecideBool, gameObject);
+                    else if (outputType.Equals(EventType.Void)) intEvent?.Subscribe(OnConvertVoid, gameObject);
                     break;
                 case EventType.Integer:
                     if (outputType.Equals(inputType)) intEvent.Subscribe(OnInt.Invoke, gameObject);
-                    else if (outputType.Equals(EventType.String)) intEvent.Subscribe(OnConvertString, gameObject);
-                    else if (outputType.Equals(EventType.Void)) intEvent.Subscribe(OnConvertVoid, gameObject);
+                    else if (outputType.Equals(EventType.String)) intEvent?.Subscribe(OnConvertString, gameObject);
+                    else if (outputType.Equals(EventType.Void)) intEvent?.Subscribe(OnConvertVoid, gameObject);
                     break;
                 case EventType.Float:
-                    if (outputType.Equals(inputType)) floatEvent.Subscribe(OnFloat.Invoke, gameObject);
-                    else if (outputType.Equals(EventType.String)) floatEvent.Subscribe(OnConvertString, gameObject);
-                    else if (outputType.Equals(EventType.Void)) floatEvent.Subscribe(OnConvertVoid, gameObject);
+                    if (outputType.Equals(inputType)) floatEvent?.Subscribe(OnFloat.Invoke, gameObject);
+                    else if (outputType.Equals(EventType.String)) floatEvent?.Subscribe(OnConvertString, gameObject);
+                    else if (outputType.Equals(EventType.Void)) floatEvent?.Subscribe(OnConvertVoid, gameObject);
                     break;
                 case EventType.String:
-                    if (outputType.Equals(inputType)) stringEvent.Subscribe(OnString.Invoke, gameObject);
-                    else if (outputType.Equals(EventType.Void)) stringEvent.Subscribe(OnConvertVoid, gameObject);
+                    if (outputType.Equals(inputType)) stringEvent?.Subscribe(OnString.Invoke, gameObject);
+                    else if (outputType.Equals(EventType.Void)) stringEvent?.Subscribe(OnConvertVoid, gameObject);
                     break;
             }
         }
@@ -129,21 +129,21 @@ namespace Game.Events.Helpers
             switch (inputType)
             {
                 case EventType.Void:
-                    voidEvent.Unsubscribe(OnVoid.Invoke, this);
+                    voidEvent?.Unsubscribe(OnVoid.Invoke, this);
                     break;
                 case EventType.Boolean:
-                    boolEvent.Unsubscribe(OnDecideBool, this);
+                    boolEvent?.Unsubscribe(OnDecideBool, this);
                     break;
                 case EventType.Integer:
-                    if (outputType.Equals(inputType)) intEvent.Unsubscribe(OnInt.Invoke, this);
-                    else if (outputType.Equals(EventType.String)) intEvent.Unsubscribe(OnConvertString, this);
+                    if (outputType.Equals(inputType)) intEvent?.Unsubscribe(OnInt.Invoke, this);
+                    else if (outputType.Equals(EventType.String)) intEvent?.Unsubscribe(OnConvertString, this);
                     break;
                 case EventType.Float:
-                    if (outputType.Equals(inputType)) floatEvent.Unsubscribe(OnFloat.Invoke, this);
-                    else if (outputType.Equals(EventType.String)) floatEvent.Unsubscribe(OnConvertString, this);
+                    if (outputType.Equals(inputType)) floatEvent?.Unsubscribe(OnFloat.Invoke, this);
+                    else if (outputType.Equals(EventType.String)) floatEvent?.Unsubscribe(OnConvertString, this);
                     break;
                 case EventType.String:
-                    stringEvent.Unsubscribe(OnString.Invoke, this);
+                    stringEvent?.Unsubscribe(OnString.Invoke, this);
                     break;
             }
         }

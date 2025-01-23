@@ -11,7 +11,7 @@ namespace Game
 #if UNITY_EDITOR
         [SerializeField] MonsterPresetSO testMonster;
 #endif
-        [SerializeField] FocusSO focusObject;
+        [SerializeField] EggSO focusObject;
         [SerializeField] MonsterCollectionSO monsterCollection;
         [SerializeField] Transform monsterVisualizer;
 
@@ -36,10 +36,10 @@ namespace Game
 
         void CreateRandom()
         {
-            MonsterPresetSO monster = Singleton.PresetsDB.Monsters.GetRandom(focusObject.Egg.RarityPreset);
+            MonsterPresetSO monster = Singleton.PresetsDB.Monsters.GetRandom(focusObject.EggType.RarityPreset);
             if (monster == null)
             {
-                Debug.LogWarning($"No monster of {focusObject.Egg.RarityPreset} found. Picking random");
+                Debug.LogWarning($"No monster of {focusObject.EggType.RarityPreset} found. Picking random");
                 monster = Singleton.PresetsDB.Monsters.GetRandom();
             }
 
