@@ -6,52 +6,54 @@ namespace Game.Camera
 {
     public class CameraController : MonoBehaviour
     {
-        [SerializeField] bool debug;
-        [SerializeField] float zoomStrength = .2f;
-        [SerializeField] private float zoomSpeed = 0.1f;
-        [SerializeField] private float minZoom = 5f;
-        [SerializeField] private float maxZoom = 20f;
+        [SerializeField] private bool debug = false;
+        [SerializeField] private float zoomStrength = 0.15f;
+        [SerializeField] private float zoomSpeed = 0.15f;
+        [SerializeField] private float minZoom = 15f;
+        [SerializeField] private float maxZoom = 35f;
 
-        [SerializeField] Vector2 maxBounds = Vector2.one * 5f;
-        [SerializeField] Vector2 minBounds = Vector2.zero;
+        [SerializeField] private Vector2 maxBounds = new Vector2(8, 20);
+        [SerializeField] private Vector2 minBounds = Vector2.zero;
 
-        [SerializeField] float boundsTolerance = 2f;
+        [SerializeField] private float boundsTolerance = 2f;
 
-        float zoomProgress => (maxZoom - targetZoom) / minZoom;
-        Vector2 zoomBounds => maxBounds * zoomProgress;
+        [SerializeField] private CinemachineVirtualCamera virtualCamera;
 
-        [SerializeField] CinemachineVirtualCamera virtualCamera;
-
-        private Plane plane;
+        private Plane dragPlane;
         private UnityEngine.Camera mainCamera;
 
-        private float targetZoom; // Ziel-OrthographicSize
-        private float zoomVelocity; // Referenz für SmoothDamp
+        private float targetZoom; // Target zoom level
+        private float zoomVelocity; // For SmoothDamp reference
+
+        private Vector2 ZoomBounds => maxBounds * ZoomProgress;
+        private float ZoomProgress => (maxZoom - targetZoom) / minZoom;
 
         private Ray rayBefore, rayNow;
 
         #region Life Cycle
-        void Awake()
+        private void Awake()
         {
             mainCamera = UnityEngine.Camera.main;
-            plane = new Plane(Vector3.up, transform.position); // Ebene initialisieren
-            // Starte Zoom auf die aktuelle Orthographic Size der Kamera
-            targetZoom = virtualCamera.m_Lens.Orthographic ? virtualCamera.m_Lens.OrthographicSize : virtualCamera.m_Lens.FieldOfView;
+            dragPlane = new Plane(Vector3.up, transform.position);
+
+            targetZoom = virtualCamera.m_Lens.Orthographic
+                ? virtualCamera.m_Lens.OrthographicSize
+                : virtualCamera.m_Lens.FieldOfView;
         }
 
-        void OnEnable()
+        private void OnEnable()
         {
             Singleton.InputReader.OnDrag += HandleDrag;
             Singleton.InputReader.OnZoom += HandleZoom;
         }
 
-        void OnDisable()
+        private void OnDisable()
         {
             Singleton.InputReader.OnDrag -= HandleDrag;
             Singleton.InputReader.OnZoom -= HandleZoom;
         }
 
-        void Update()
+        private void Update()
         {
             SmoothZoom();
             ClampPosition();
@@ -62,8 +64,6 @@ namespace Game.Camera
         private void HandleZoom(float zoomDelta)
         {
             float delta = zoomDelta * zoomStrength;
-
-            // Berechne das neue Ziel für den Zoom
             targetZoom = Mathf.Clamp(targetZoom - delta, minZoom, maxZoom);
         }
 
@@ -72,77 +72,72 @@ namespace Game.Camera
             if (virtualCamera == null) return;
 
             bool isOrthographic = virtualCamera.m_Lens.Orthographic;
-            float currentSize = isOrthographic ? virtualCamera.m_Lens.OrthographicSize : virtualCamera.m_Lens.FieldOfView;
+            float currentZoom = isOrthographic
+                ? virtualCamera.m_Lens.OrthographicSize
+                : virtualCamera.m_Lens.FieldOfView;
 
-            if (Mathf.Abs(currentSize - targetZoom) <= 0.01f) return;
+            if (Mathf.Abs(currentZoom - targetZoom) <= 0.01f) return;
 
-            if (isOrthographic) HandleOrthographicZoom(currentSize);
-            else HandlePerspectiveZoom(currentSize);
-        }
-
-        void HandleOrthographicZoom(float currentSize)
-        {
-            virtualCamera.m_Lens.OrthographicSize = Mathf.SmoothDamp(
-                currentSize,
-                targetZoom,
-                ref zoomVelocity,
-                zoomSpeed
-            );
-        }
-
-        void HandlePerspectiveZoom(float currentSize)
-        {
-            virtualCamera.m_Lens.FieldOfView = Mathf.SmoothDamp(
-                currentSize,
-                targetZoom,
-                ref zoomVelocity,
-                zoomSpeed
-            );
+            if (isOrthographic)
+            {
+                virtualCamera.m_Lens.OrthographicSize = Mathf.SmoothDamp(
+                    currentZoom,
+                    targetZoom,
+                    ref zoomVelocity,
+                    zoomSpeed
+                );
+            }
+            else
+            {
+                virtualCamera.m_Lens.FieldOfView = Mathf.SmoothDamp(
+                    currentZoom,
+                    targetZoom,
+                    ref zoomVelocity,
+                    zoomSpeed
+                );
+            }
         }
         #endregion
 
         #region Drag
-        void HandleDrag(Vector2 primaryPosition)
+        private void HandleDrag(Vector2 primaryPosition)
         {
-            Vector3 delta = PlanePositionDelta(primaryPosition);
+            Vector3 delta = GetDragDelta(primaryPosition);
             if (debug) Debug.Log(delta);
-            transform.Translate(delta, Space.World); // Bewege das GameObject
 
-            plane.SetNormalAndPosition(Vector3.up, transform.position);
+            transform.Translate(delta, Space.World);
+
+            // Update drag plane position
+            dragPlane.SetNormalAndPosition(Vector3.up, transform.position);
         }
 
-        void ClampPosition()
-        {
-            float boundDuration = 3f;
-
-            bool smoothClamp = Singleton.InputReader.TouchCount != 1 || Singleton.InputReader.IsZoom;
-
-            Vector2 bounds = zoomBounds;
-
-            if (smoothClamp)
-            {
-                float xClamped = Mathf.Clamp(transform.localPosition.x, -bounds.x, bounds.x);
-                float zClamped = Mathf.Clamp(transform.localPosition.z, -bounds.y, bounds.y);
-                transform.localPosition = Vector3.Lerp(transform.localPosition, new Vector3(xClamped, transform.localPosition.y, zClamped), boundDuration * Time.deltaTime);
-            }
-
-            if (zoomProgress > 0f) { bounds += Vector2.one * boundsTolerance; }
-
-            float _xClamped = Mathf.Clamp(transform.localPosition.x, -bounds.x, bounds.x);
-            float _zClamped = Mathf.Clamp(transform.localPosition.z, -bounds.y, bounds.y);
-            transform.localPosition = new Vector3(_xClamped, transform.localPosition.y, _zClamped);
-        }
-        #endregion
-
-        private Vector3 PlanePositionDelta(Vector2 primaryPosition)
+        private Vector3 GetDragDelta(Vector2 primaryPosition)
         {
             rayBefore = mainCamera.ScreenPointToRay(Singleton.InputReader.PrimaryDelta);
             rayNow = mainCamera.ScreenPointToRay(primaryPosition);
 
-            if (plane.Raycast(rayBefore, out float enterBefore) && plane.Raycast(rayNow, out float enterNow))
+            if (dragPlane.Raycast(rayBefore, out float enterBefore) && dragPlane.Raycast(rayNow, out float enterNow))
+            {
                 return rayBefore.GetPoint(enterBefore) - rayNow.GetPoint(enterNow);
+            }
 
             return Vector3.zero;
         }
+        #endregion
+
+        #region Position Clamping
+        private void ClampPosition()
+        {
+            Vector2 bounds = ZoomBounds + (ZoomProgress > 0f ? Vector2.one * boundsTolerance : Vector2.zero);
+
+            Vector3 clampedPosition = new Vector3(
+                Mathf.Clamp(transform.localPosition.x, -bounds.x, bounds.x),
+                transform.localPosition.y,
+                Mathf.Clamp(transform.localPosition.z, -bounds.y, bounds.y)
+            );
+
+            transform.localPosition = clampedPosition;
+        }
+        #endregion
     }
 }

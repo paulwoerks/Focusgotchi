@@ -8,7 +8,8 @@ namespace Game.Management.Input
     {
         [SerializeField] bool debug;
         [SerializeField] int touchCount;
-        bool isZoom;
+        private bool isZoom;
+        private float previousPinchDistance;
 
         // Events
         public Action<float> OnZoom;
@@ -26,8 +27,9 @@ namespace Game.Management.Input
         public Vector2 SecondaryDelta { get; private set; }
 
         // References
-        GameInput gameInput;
-        void OnEnable()
+        private GameInput gameInput;
+
+        private void OnEnable()
         {
             gameInput ??= new();
             gameInput.Gameplay.Enable();
@@ -40,7 +42,8 @@ namespace Game.Management.Input
 
             gameInput.Gameplay.Scroll.performed += ctx => HandleScroll(ctx);
         }
-        void OnDisable()
+
+        private void OnDisable()
         {
             gameInput.Gameplay.Disable();
 
@@ -53,33 +56,33 @@ namespace Game.Management.Input
             gameInput.Gameplay.Scroll.performed -= ctx => HandleScroll(ctx);
         }
 
-        void StartPrimary(InputAction.CallbackContext context)
+        private void StartPrimary(InputAction.CallbackContext context)
         {
             touchCount += 1;
             PrimaryPosition = gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>();
-            if (debug) Debug.Log("[+] Primary " + gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
+            if (debug) Debug.Log("[+] Primary " + PrimaryPosition);
         }
 
-        void EndPrimary(InputAction.CallbackContext context)
+        private void EndPrimary(InputAction.CallbackContext context)
         {
             touchCount -= 1;
             PrimaryPosition = gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>();
-            if (debug) Debug.Log("[-] Primary " + gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
+            if (debug) Debug.Log("[-] Primary " + PrimaryPosition);
             OnPrimaryUp?.Invoke();
         }
 
-        void StartSecondary(InputAction.CallbackContext context)
+        private void StartSecondary(InputAction.CallbackContext context)
         {
             touchCount += 1;
             SecondaryPosition = gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>();
-            if (debug) Debug.Log("[+] Secondary " + gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>());
+            if (debug) Debug.Log("[+] Secondary " + SecondaryPosition);
         }
 
-        void EndSecondary(InputAction.CallbackContext context)
+        private void EndSecondary(InputAction.CallbackContext context)
         {
             touchCount -= 1;
             SecondaryPosition = gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>();
-            if (debug) Debug.Log("[-] Secondary " + gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>());
+            if (debug) Debug.Log("[-] Secondary " + SecondaryPosition);
         }
 
         private void HandleScroll(InputAction.CallbackContext context)
@@ -90,7 +93,7 @@ namespace Game.Management.Input
             isZoom = !context.canceled;
         }
 
-        void Update()
+        private void Update()
         {
             if (touchCount > 0)
             {
@@ -101,9 +104,41 @@ namespace Game.Management.Input
 
             if (touchCount > 1)
             {
+                HandlePinchZoom();
                 SecondaryDelta = SecondaryPosition;
                 SecondaryPosition = gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>();
             }
+        }
+
+        private void HandlePinchZoom()
+        {
+            // Get current touch positions
+            var touch1 = Touchscreen.current.touches[0];
+            var touch2 = Touchscreen.current.touches[1];
+
+            if (!touch1.isInProgress || !touch2.isInProgress) return;
+
+            // Calculate the current pinch distance
+            Vector2 touch1Pos = touch1.position.ReadValue();
+            Vector2 touch2Pos = touch2.position.ReadValue();
+            float currentPinchDistance = Vector2.Distance(touch1Pos, touch2Pos);
+
+            // Compare with the previous pinch distance to calculate delta
+            if (previousPinchDistance > 0)
+            {
+                float pinchDelta = currentPinchDistance - previousPinchDistance;
+                OnZoom?.Invoke(pinchDelta * 0.01f); // Scale the delta if needed
+                if (debug) Debug.Log($"Pinch Delta: {pinchDelta}");
+            }
+
+            // Update the previous pinch distance
+            previousPinchDistance = currentPinchDistance;
+        }
+
+        private void LateUpdate()
+        {
+            // Reset pinch distance when no touches are active
+            if (touchCount <= 1) previousPinchDistance = 0;
         }
     }
 }
