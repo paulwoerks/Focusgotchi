@@ -1,6 +1,5 @@
 using UnityEngine;
 using DG.Tweening;
-using System.Collections.Generic;
 
 namespace Game
 {
@@ -15,6 +14,11 @@ namespace Game
 
         [Header("Listening to ...")]
         [SerializeField] IntEventSO OnRotate;
+
+        void Awake()
+        {
+            desiredRotation = transform.rotation.eulerAngles;
+        }
 
         void OnEnable()
         {

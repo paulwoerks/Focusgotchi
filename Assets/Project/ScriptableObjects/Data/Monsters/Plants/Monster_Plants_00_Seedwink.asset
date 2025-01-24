@@ -15,5 +15,5 @@ MonoBehaviour:
   monsterName: Seedwink
   rarity: {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
   visual: {fileID: 732922947261915938, guid: d47a8fc7b1f074f759c785566b04cba2, type: 3}
-  icon: {fileID: 21300000, guid: 39f1d5cf8cd3842fe84f78506d823d9f, type: 3}
+  icon: {fileID: 21300000, guid: dbdfe35448d0e44d9805ebd0a6cb3061, type: 3}
   uniqueID: 7647d865-d64f-481f-b812-a081bf5e5b2c

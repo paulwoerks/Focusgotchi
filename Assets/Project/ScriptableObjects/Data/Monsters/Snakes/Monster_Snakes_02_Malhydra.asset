@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4c164a96121c4d5ab37a932a57067fb, type: 3}
+  m_Name: Monster_Snakes_02_Malhydra
+  m_EditorClassIdentifier: 
+  monsterName: Malhydra
+  rarity: {fileID: 0}
+  visual: {fileID: 8357062005112767896, guid: e8b303ec11ed040db8d4c5162b4c9cd3, type: 3}
+  icon: {fileID: 21300000, guid: 30911cbb4f35f44f5b6971416aa49694, type: 3}
+  uniqueID: ea32a57a-e6bc-4de1-887f-12d33a7a6eab

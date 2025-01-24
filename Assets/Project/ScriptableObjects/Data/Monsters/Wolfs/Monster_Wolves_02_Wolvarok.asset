@@ -15,5 +15,5 @@ MonoBehaviour:
   monsterName: Wolvarok
   rarity: {fileID: 0}
   visual: {fileID: 7384606776618883175, guid: 49c87ab2cbd434d11938553302443580, type: 3}
-  icon: {fileID: 21300000, guid: c98c1faf95e234f9da586b4838d12ba6, type: 3}
+  icon: {fileID: 21300000, guid: 752242715c0e0419584048cd0e645000, type: 3}
   uniqueID: a6a8c908-e8d7-4fae-8d34-a283db0b9188

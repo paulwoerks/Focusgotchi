@@ -4,7 +4,7 @@ using Game.Management;
 using System.Collections;
 using Game.Data;
 
-namespace Game
+namespace Game.UI
 {
     public class MonsterListUI : MonoBehaviour
     {
@@ -34,7 +34,7 @@ namespace Game
         IEnumerator PoolPreviews()
         {
             int i = 0;
-            foreach (MonsterCollectionSO.Monster monster in monsterCollection.GetAll())
+            foreach (Monster monster in monsterCollection.GetAll())
             {
                 GameObject _preview = Singleton.Pooler.Spawn(preview, transform.position, Quaternion.identity, transform);
                 MonsterPresetSO type = monster.Type;

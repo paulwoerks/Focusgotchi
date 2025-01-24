@@ -48,6 +48,7 @@ MonoBehaviour:
     - Game.Plugins.EasySave3
     - Game.Plugins.GradientSkybox
     - Game.Plugins.Vibration
+    - Game.SaveLoad
     - Game.UI
     - Sirenix.OdinInspector.Modules.Unity.Addressables
     - Sirenix.OdinInspector.Modules.UnityLocalization

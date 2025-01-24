@@ -6077,7 +6077,7 @@ PrefabInstance:
     - target: {fileID: 7437066414993737207, guid: ef4317edd08c444bca48a0025a7313a4,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 174.01
       objectReference: {fileID: 0}
     - target: {fileID: 7437066414993737207, guid: ef4317edd08c444bca48a0025a7313a4,
         type: 3}
@@ -12030,7 +12030,7 @@ GameObject:
   - component: {fileID: 319182898}
   - component: {fileID: 319182899}
   m_Layer: 0
-  m_Name: Timer
+  m_Name: FocusTimer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12064,7 +12064,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  currentFocus: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   startTimeInSeconds: 0
   timeLeftInSeconds: 0
   OnStartTimeSet: {fileID: 11400000, guid: b14418caa7f8e4b5ca1c2c9a88669dac, type: 2}
@@ -33202,6 +33201,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1229159962}
   - component: {fileID: 1229159963}
+  - component: {fileID: 1229159965}
   - component: {fileID: 1229159964}
   m_Layer: 0
   m_Name: EggVisualizer
@@ -33239,12 +33239,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  setOnAwake: 1
-  setBreedColor: 1
-  breedMaterialColor: {r: 0.34117648, g: 0.34117648, b: 0.34117648, a: 1}
-  focusObject: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   animator: {fileID: 811719699}
   OnEggRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
+  OnVisualSet:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1229159965}
+        m_TargetAssemblyTypeName: Game.MaterialChanger, Game.Levels
+        m_MethodName: SetRenderer
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1229159964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33269,9 +33281,9 @@ MonoBehaviour:
   OnVoid:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1229159963}
-        m_TargetAssemblyTypeName: Game.EggVisualizer, Game.Levels
-        m_MethodName: ResetEggColor
+      - m_Target: {fileID: 1229159965}
+        m_TargetAssemblyTypeName: Game.MaterialColorChanger, Game.Levels
+        m_MethodName: ResetColor
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -33301,6 +33313,19 @@ MonoBehaviour:
   OnString:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1229159965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229159960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6514c0f5c4c334712b61f13b71e5c9b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 0.34117648, g: 0.34117648, b: 0.34117648, a: 1}
 --- !u!1 &1243364325
 GameObject:
   m_ObjectHideFlags: 0
@@ -45018,7 +45043,7 @@ GameObject:
   - component: {fileID: 1829651965}
   - component: {fileID: 1829651967}
   m_Layer: 0
-  m_Name: Upgrader
+  m_Name: EggUpgrader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45054,7 +45079,7 @@ MonoBehaviour:
   value:
     scene:
       sceneAsset: {fileID: 102900000, guid: 7ded8979edca5452bb24165c0e12f92b, type: 3}
-      scenePath: Assets/Project/Levels/SC_03_Hatch.unity
+      scenePath: Assets/Project/Levels/SC_03_CollectMonster.unity
     time: 0.15
     color: {r: 1, g: 1, b: 1, a: 1}
     mode: 0
@@ -45071,12 +45096,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  chance: 5
-  focus: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  rarityUpgrade:
+    successRate: 1
+  countUpgrade:
+    successRate: 1
+  egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   OnUpgrade: {fileID: 11400000, guid: b94ade3b34daa4eb9bb4740f2594b945, type: 2}
-  OnHatchable: {fileID: 11400000, guid: 3d03bc99301ed4330978b9bba8222c4c, type: 2}
-  OnHatch: {fileID: 11400000, guid: fc6c6129dbf014c32b57fa4d0af15ea4, type: 2}
-  OnHatched:
+  OnUpgradeEnd: {fileID: 11400000, guid: 3d03bc99301ed4330978b9bba8222c4c, type: 2}
+  OnHatchStart: {fileID: 11400000, guid: fc6c6129dbf014c32b57fa4d0af15ea4, type: 2}
+  OnHatchEnd:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1829651965}

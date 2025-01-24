@@ -14,7 +14,7 @@ namespace Game.Data
             return monsterPresets[index];
         }
 
-        public MonsterPresetSO GetRandom(RarityPresetSO byRarity)
+        public MonsterPresetSO GetMonsterWithRarity(RarityPresetSO byRarity)
         {
             List<MonsterPresetSO> validMonsters = new();
             foreach (MonsterPresetSO monster in monsterPresets)

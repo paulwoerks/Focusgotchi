@@ -10,31 +10,7 @@ namespace Game.Data
     {
         [SerializeField] List<Monster> monsters = new();
         public List<Monster> Monsters => monsters;
-
-        public UnityEvent OnReset;
-
-        void OnEnable()
-        {
-            Load();
-        }
-
-        void OnDisable()
-        {
-            Save();
-        }
-
-        [Button("Load")]
-        void Load()
-        {
-            monsters = ES3.Load("monsterCollection", monsters);
-            monsters ??= new();
-        }
-
-        [Button("Save")]
-        void Save()
-        {
-            ES3.Save("monsterCollection", monsters);
-        }
+        [HideInInspector] public UnityEvent OnReset;
 
         [Button("Clear")]
         public void Clear()
@@ -49,7 +25,12 @@ namespace Game.Data
             return monsters;
         }
 
-        public void Add(MonsterPresetSO type, int amount = 1)
+        public void SetCollection(List<Monster> monsters)
+        {
+            this.monsters = monsters;
+        }
+
+        public void AddMonster(MonsterPresetSO type, int amount = 1)
         {
             foreach (Monster monster in monsters)
             {
@@ -60,27 +41,6 @@ namespace Game.Data
                 }
             }
             monsters.Add(new Monster(type, amount));
-        }
-
-        [System.Serializable]
-        public class Monster
-        {
-            [SerializeField] MonsterPresetSO type;
-            [SerializeField] int amount;
-
-            public MonsterPresetSO Type => type;
-            public int Amount => amount;
-
-            public Monster(MonsterPresetSO type, int amount = 1)
-            {
-                this.type = type;
-                this.amount = amount;
-            }
-
-            public void Add(int amount)
-            {
-                this.amount += amount;
-            }
         }
     }
 }

@@ -15,5 +15,5 @@ MonoBehaviour:
   monsterName: Pyrosaur
   rarity: {fileID: 0}
   visual: {fileID: 3164975931680646784, guid: 7c4dcb19e3c3e4c1291d63b493f932c9, type: 3}
-  icon: {fileID: 21300000, guid: d53f96197d38044498883b5a43311637, type: 3}
+  icon: {fileID: 21300000, guid: 9444a59d5affd42d8aa738edf0b4c029, type: 3}
   uniqueID: 0c5c466d-badb-4437-ae83-05b4545d48df

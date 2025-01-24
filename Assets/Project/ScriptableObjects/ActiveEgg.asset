@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ActiveEgg
   m_EditorClassIdentifier: 
   debug: 0
-  eggType: {fileID: 0}
-  upgradeSlots: 0
+  eggType: {fileID: 11400000, guid: fe04f57a98dde4376951342201ae4b18, type: 2}
+  upgradeSlots: 3
+  monsterCount: 1
   OnRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
   OnUpgradeSlotsSet: {fileID: 11400000, guid: 880c4ecc3c6e64b24ad044690200c4a9, type: 2}

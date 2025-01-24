@@ -1,0 +1,18 @@
+{
+    "name": "Game.SaveLoad",
+    "rootNamespace": "",
+    "references": [
+        "GUID:d412a96d6747945df9ca4ae6e5d2cc6a",
+        "GUID:418e58800b2644b209cefc81c680632e",
+        "GUID:17b5a019e66614937a326f1f871376e6"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4c164a96121c4d5ab37a932a57067fb, type: 3}
+  m_Name: Monster_Snakes_00_Sniggle
+  m_EditorClassIdentifier: 
+  monsterName: Sniggle
+  rarity: {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}
+  visual: {fileID: 8760651654182607254, guid: 102915514830d4ffc9929b0b6b827f59, type: 3}
+  icon: {fileID: 21300000, guid: 9983beb7c29394c9e9223e98a858c85a, type: 3}
+  uniqueID: 2853d4d2-2341-4245-8a3b-4a59b9b841a2

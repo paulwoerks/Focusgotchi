@@ -18,7 +18,7 @@ public class EggPresetsDB
 
         foreach (EggPresetSO preset in presets)
         {
-            if (preset.RarityPreset == rarity)
+            if (preset.Rarity == rarity)
                 return preset;
         }
 

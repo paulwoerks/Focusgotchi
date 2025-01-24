@@ -1,6 +1,6 @@
 {
     "name": "Game.Levels",
-    "rootNamespace": "",
+    "rootNamespace": "Game.Levels",
     "references": [
         "GUID:d412a96d6747945df9ca4ae6e5d2cc6a",
         "GUID:d7e75e8937124480892341906510b6b1",

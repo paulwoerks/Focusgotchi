@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   monsters:
   - type: {fileID: 11400000, guid: df8a1bbeef3f848998840f37ef4fbcdc, type: 2}
-    amount: 1
-  - type: {fileID: 11400000, guid: ea018faa3e8d042469de7ef3ecc44ba4, type: 2}
-    amount: 1
+    monsterData:
+      udid: 7647d865-d64f-481f-b812-a081bf5e5b2c
+      count: 4
   OnReset:
     m_PersistentCalls:
       m_Calls: []

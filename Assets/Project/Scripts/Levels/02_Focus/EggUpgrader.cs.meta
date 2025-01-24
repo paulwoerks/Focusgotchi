@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: dc9efbfc3010b45c6a6b9af1bc015301
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  - OnUpgrade: {instanceID: 0}
+  - OnHatchable: {instanceID: 0}
+  - OnHatch: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

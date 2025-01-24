@@ -15,5 +15,5 @@ MonoBehaviour:
   monsterName: Lunafang
   rarity: {fileID: 0}
   visual: {fileID: 5856433111492740095, guid: eb9f41918deaa4a2faa5ef5d2e69c199, type: 3}
-  icon: {fileID: 21300000, guid: 3db84d303b9e947d6836044b88053abc, type: 3}
+  icon: {fileID: 21300000, guid: dc75fd5598a9c465fa6f6da7e38a8353, type: 3}
   uniqueID: c67987a3-3815-4b32-bf4c-4e19b1e03826

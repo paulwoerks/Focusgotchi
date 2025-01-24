@@ -8,7 +8,7 @@ namespace Game.Data
         [SerializeField] RarityPresetSO rarity;
         [SerializeField] GameObject visual;
         [SerializeField] int minTime;
-        public RarityPresetSO RarityPreset => rarity;
+        public RarityPresetSO Rarity => rarity;
         public GameObject Visual => visual;
         public int MinTime => minTime;
     }

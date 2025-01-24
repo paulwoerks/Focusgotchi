@@ -10,7 +10,10 @@ namespace Game.Data
         [Header("Stats")]
         [SerializeField] EggPresetSO eggType = null;
         [SerializeField] int upgradeSlots;
+        [SerializeField] int monsterCount;
         public int UpgradeSlots => upgradeSlots;
+        public int MonsterCount => monsterCount;
+
         [Header("Broadcasting on ...")]
         [SerializeField] StringEventSO OnRaritySet;
         [SerializeField] IntEventSO OnUpgradeSlotsSet;
@@ -26,15 +29,19 @@ namespace Game.Data
 
             if (debug) Debug.Log($"Set Egg: {eggType.name}");
 
-            OnRaritySet?.Invoke(eggType.RarityPreset.name.ToString());
+            OnRaritySet?.Invoke(eggType.Rarity.name.ToString());
         }
 
-        public void SetUpgradeSlots(int count)
+        public void SetUpgradeSlots(int upgradeSlots)
         {
-            if (UpgradeSlots.Equals(count)) return;
-            this.upgradeSlots = count;
-            OnUpgradeSlotsSet?.Invoke(count);
-            if (debug) Debug.Log($"Set Slots: {count}");
+            if (UpgradeSlots.Equals(upgradeSlots)) return;
+            this.upgradeSlots = upgradeSlots;
+            OnUpgradeSlotsSet?.Invoke(upgradeSlots);
+            if (debug) Debug.Log($"Set Slots: {upgradeSlots}");
         }
+
+        public void SetMonsterCount(int count) => monsterCount = count;
+
+        public void AddMonsterCount(int addAmount) => monsterCount += addAmount;
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebc489826bd964b8d872477367c0ba8a, type: 3}
   m_Name: Legendary
   m_EditorClassIdentifier: 
-  color: {r: 0.99215686, g: 0.8745098, b: 0.003921569, a: 1}
+  color: {r: 1, g: 0.68235296, b: 0, a: 1}
   gradient:
     serializedVersion: 2
     key0: {r: 0.99215686, g: 0.8745098, b: 0.003921569, a: 1}
