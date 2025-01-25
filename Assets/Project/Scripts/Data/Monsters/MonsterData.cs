@@ -17,9 +17,8 @@ namespace Game.Data
             this.count = count;
         }
 
-        public void AddCount(int count)
-        {
-            this.count += count;
-        }
+        public void SetCount(int count) => this.count = count;
+
+        public void AddCount(int count) => this.count += count;
     }
 }

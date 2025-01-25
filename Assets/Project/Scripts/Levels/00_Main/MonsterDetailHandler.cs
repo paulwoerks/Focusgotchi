@@ -15,8 +15,8 @@ namespace Game.Levels.Main
             {
                 Singleton.Pooler.Despawn(activeMonster);
             }
-            MonsterPresetSO monster = Singleton.PresetsDB.Monsters.GetMonsterByUDID(UDID);
-            activeMonster = Singleton.Pooler.Spawn(monster.Visual, monsterVisualizer.position, monsterVisualizer.rotation, monsterVisualizer);
+            Monster monster = Singleton.PresetsDB.Monsters.GetMonsterByUDID(UDID);
+            activeMonster = Singleton.Pooler.Spawn(monster.Prefab, monsterVisualizer.position, monsterVisualizer.rotation, monsterVisualizer);
         }
     }
 }

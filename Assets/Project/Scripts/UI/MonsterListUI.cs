@@ -9,7 +9,6 @@ namespace Game.UI
     public class MonsterListUI : MonoBehaviour
     {
         [SerializeField] int itemsInRow = 2;
-        [SerializeField] MonsterCollectionSO monsterCollection;
         [SerializeField] GameObject preview;
 
         List<GameObject> previews = new();
@@ -34,7 +33,7 @@ namespace Game.UI
         IEnumerator PoolPreviews()
         {
             int i = 0;
-            foreach (Monster monster in monsterCollection.GetAllHighestFamilyMembers())
+            foreach (Monster monster in Singleton.PresetsDB.Monsters.GetAllHighestFamilyMembersUnlocked())
             {
                 GameObject _preview = Singleton.Pooler.Spawn(preview, transform.position, Quaternion.identity, transform);
                 _preview.GetComponent<MonsterPreviewUI>().SetPreview(monster);

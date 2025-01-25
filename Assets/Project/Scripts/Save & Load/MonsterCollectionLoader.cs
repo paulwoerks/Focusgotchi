@@ -8,8 +8,6 @@ namespace Game
 {
     public class MonsterCollectionLoader : MonoBehaviour
     {
-        [SerializeField] MonsterCollectionSO monsterCollection;
-
         void OnEnable()
         {
             Load();
@@ -28,18 +26,15 @@ namespace Game
             List<Monster> collection = new List<Monster>();
             foreach (MonsterData monsterData in saveData)
             {
-                MonsterPresetSO preset = Singleton.PresetsDB.Monsters.GetMonsterByUDID(monsterData.UDID);
-                Monster monster = new Monster(preset, monsterData.Count);
-                collection.Add(monster);
+                Singleton.PresetsDB.Monsters.SetMonsterCount(monsterData.UDID, monsterData.Count);
             }
-            monsterCollection.SetCollection(collection);
         }
 
         [Button("Save")]
         void Save()
         {
             List<MonsterData> saveData = new();
-            foreach (Monster monster in monsterCollection.GetAll())
+            foreach (Monster monster in Singleton.PresetsDB.Monsters.GetAll())
             {
                 saveData.Add(monster.Data);
             }
@@ -49,7 +44,7 @@ namespace Game
         [Button("Clear")]
         public void Clear()
         {
-            monsterCollection.Clear();
+            Singleton.PresetsDB.Monsters.ResetAllMonstersCount();
             Save();
         }
 

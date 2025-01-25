@@ -30,6 +30,7 @@ namespace Game.Data
             if (string.IsNullOrEmpty(uniqueID))
             {
                 uniqueID = System.Guid.NewGuid().ToString();
+                Debug.Log($"UDID created for {monsterName}: {uniqueID}");
             }
         }
     }

@@ -1843,7 +1843,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 225, y: -80}
-  m_SizeDelta: {x: 0, y: 160}
+  m_SizeDelta: {x: 150.01, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &461357305
 MonoBehaviour:
@@ -2488,9 +2488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  testMonster: {fileID: 0}
   egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
-  monsterCollection: {fileID: 11400000, guid: c0cb7f8becf844d6c905c9190ceaa1bf, type: 2}
   monsterVisualizer: {fileID: 108180563}
   OnMonsterNameSet: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711, type: 2}
   OnMonsterRaritySet: {fileID: 11400000, guid: 3a46ed8d91b2c4accb27bd68bfeed26c, type: 2}

@@ -12,7 +12,6 @@ namespace Game.Levels.Main
         [SerializeField] Vector2 mapSize = new Vector2(20, 10);
         [SerializeField] float spawnHeight = 4.5f;
         [SerializeField] List<GameObject> activeInstances;
-        [SerializeField] MonsterCollectionSO monsterCollection;
 
         [SerializeField] Transform monsterHolder;
         [SerializeField] GameObject spawnFX;
@@ -24,14 +23,14 @@ namespace Game.Levels.Main
 
         void OnEnable()
         {
-            monsterCollection.OnReset.AddListener(Reset);
+            Singleton.PresetsDB.Monsters.OnReset.AddListener(Reset);
         }
 
         void OnDisable()
         {
             StopAllCoroutines();
             Reset();
-            monsterCollection.OnReset.RemoveListener(Reset);
+            Singleton.PresetsDB.Monsters.OnReset.RemoveListener(Reset);
         }
 
         void Reset()
@@ -45,7 +44,7 @@ namespace Game.Levels.Main
 
         void SpawnMonsters()
         {
-            foreach (Monster monster in monsterCollection.GetAll())
+            foreach (Monster monster in Singleton.PresetsDB.Monsters.GetAllHighestFamilyMembersUnlocked())
             {
                 StartCoroutine(Spawn(monster.Info));
             }
