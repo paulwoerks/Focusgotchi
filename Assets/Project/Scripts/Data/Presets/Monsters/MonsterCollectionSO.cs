@@ -16,7 +16,6 @@ namespace Game.Data
         public void Clear()
         {
             monsters.Clear();
-            ES3.Save("monsterCollection", monsters);
             OnReset.Invoke();
         }
 

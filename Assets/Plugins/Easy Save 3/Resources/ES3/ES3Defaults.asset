@@ -33,6 +33,7 @@ MonoBehaviour:
     - Cinemachine
     - DOTween.Modules
     - DOTweenPro.Scripts
+    - EasySave3
     - External
     - Game
     - Game.Camera
@@ -44,8 +45,6 @@ MonoBehaviour:
     - Game.Levels
     - Game.Management
     - Game.Management.Input
-    - Game.Plugins
-    - Game.Plugins.EasySave3
     - Game.Plugins.GradientSkybox
     - Game.Plugins.Vibration
     - Game.SaveLoad

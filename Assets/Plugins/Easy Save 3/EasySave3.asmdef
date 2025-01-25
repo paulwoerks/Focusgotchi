@@ -1,8 +1,9 @@
 {
-    "name": "Game.Plugins",
+    "name": "EasySave3",
     "rootNamespace": "",
     "references": [
-        "GUID:343deaaf83e0cee4ca978e7df0b80d21"
+        "Unity.VisualScripting.Core",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

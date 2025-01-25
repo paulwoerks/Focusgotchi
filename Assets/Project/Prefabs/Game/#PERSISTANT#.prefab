@@ -12108,8 +12108,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11400000, guid: 15d04374692d34a8ebb3f145fca610ac, type: 2}
-        m_TargetAssemblyTypeName: Game.MonsterDatabaseSO, Game
+      - m_Target: {fileID: 11400000, guid: c0cb7f8becf844d6c905c9190ceaa1bf, type: 2}
+        m_TargetAssemblyTypeName: Game.Data.MonsterCollectionSO, Game.Data
         m_MethodName: Clear
         m_Mode: 1
         m_Arguments:
