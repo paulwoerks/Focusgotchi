@@ -9,7 +9,7 @@ namespace Game.UI
         {
             for (int i = 0; i < stars.Length; i++)
             {
-                stars[i].SetActive(i < stage);
+                stars[i].SetActive(i <= stage);
             }
         }
     }

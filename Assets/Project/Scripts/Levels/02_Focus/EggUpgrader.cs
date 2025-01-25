@@ -85,8 +85,8 @@ namespace Game.Levels.Focus
         void UpgradeRarity()
         {
             // Code
-            RarityPresetSO upgradedRarity = Singleton.PresetsDB.Rarities.GetHigherRarity(egg.EggType.Rarity);
-            EggPresetSO upgradedEggType = Singleton.PresetsDB.Eggs.GetPreset(upgradedRarity);
+            RaritySO upgradedRarity = Singleton.PresetsDB.Rarities.GetHigherRarity(egg.EggType.Rarity);
+            EggPresetSO upgradedEggType = Singleton.PresetsDB.Eggs.GetEgg(upgradedRarity);
             egg.SetType(upgradedEggType);
         }
 

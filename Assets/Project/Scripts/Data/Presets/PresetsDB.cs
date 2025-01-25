@@ -4,12 +4,12 @@ namespace Game.Data
 {
     public class PresetsDB : MonoBehaviour
     {
-        [SerializeField] RarityPresetsDB rarityDB;
-        [SerializeField] EggPresetsDB eggDB;
-        [SerializeField] MonsterPresetsDB monsterDB;
+        [SerializeField] RaritiesDB rarityDB;
+        [SerializeField] EggsDB eggDB;
+        [SerializeField] MonstersDB monsterDB;
 
-        public RarityPresetsDB Rarities => rarityDB;
-        public EggPresetsDB Eggs => eggDB;
-        public MonsterPresetsDB Monsters => monsterDB;
+        public RaritiesDB Rarities => rarityDB;
+        public EggsDB Eggs => eggDB;
+        public MonstersDB Monsters => monsterDB;
     }
 }

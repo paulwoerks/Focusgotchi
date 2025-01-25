@@ -37,12 +37,16 @@ MonoBehaviour:
     - External
     - Game
     - Game.Camera
+    - Game.Characters
     - Game.Data
     - Game.Data.Anchors
     - Game.Data.Settings
     - Game.Events
     - Game.FX
-    - Game.Levels
+    - Game.Levels.CollectMonster
+    - Game.Levels.Focus
+    - Game.Levels.Main
+    - Game.Levels.Timer
     - Game.Management
     - Game.Management.Input
     - Game.Plugins.GradientSkybox

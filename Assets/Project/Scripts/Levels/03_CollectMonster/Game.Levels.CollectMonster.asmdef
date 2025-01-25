@@ -1,0 +1,19 @@
+{
+    "name": "Game.Levels.CollectMonster",
+    "rootNamespace": "Game.Levels.CollectMonster",
+    "references": [
+        "GUID:c0e906a5ea2024c5d9e2833f7557c360",
+        "GUID:d412a96d6747945df9ca4ae6e5d2cc6a",
+        "GUID:418e58800b2644b209cefc81c680632e",
+        "GUID:fd5709d71d787404eb81c15f7ebfc0ec"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

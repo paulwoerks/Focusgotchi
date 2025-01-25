@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f604e83d5ccb4027a97f64a6f1ff228, type: 3}
+  m_Name: MonstersDB
+  m_EditorClassIdentifier: 
+  families:
+  - {fileID: 11400000, guid: 9fbcd579d9cbf4105b1521d09df0a21b, type: 2}
+  - {fileID: 11400000, guid: 7fb28dc64dcaf46b88caf9ecf146a827, type: 2}
+  - {fileID: 11400000, guid: 6648cbade63d745ce8b23cfc24a77814, type: 2}
+  - {fileID: 11400000, guid: edd92e03a069f4db2a0b77458664876e, type: 2}
+  - {fileID: 11400000, guid: 15e4db09dc3f0444abe766383f0c6b25, type: 2}

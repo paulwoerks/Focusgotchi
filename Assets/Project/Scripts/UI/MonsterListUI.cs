@@ -34,11 +34,10 @@ namespace Game.UI
         IEnumerator PoolPreviews()
         {
             int i = 0;
-            foreach (Monster monster in monsterCollection.GetAll())
+            foreach (Monster monster in monsterCollection.GetAllHighestFamilyMembers())
             {
                 GameObject _preview = Singleton.Pooler.Spawn(preview, transform.position, Quaternion.identity, transform);
-                MonsterPresetSO type = monster.Type;
-                _preview.GetComponent<MonsterPreviewUI>().SetPreview(type);
+                _preview.GetComponent<MonsterPreviewUI>().SetPreview(monster);
                 _preview.transform.localScale = Vector3.one;
                 previews.Add(_preview);
                 if (i % itemsInRow == 1) yield return new WaitForSecondsRealtime(0.05f);

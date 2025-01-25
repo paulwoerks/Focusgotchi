@@ -18,7 +18,7 @@ namespace Game.Levels.Timer
         public void OnStartTimeChanged(int minutes)
         {
             if (debug) Debug.Log("Start Time set to " + minutes + " minutes");
-            EggPresetSO newEggType = Singleton.PresetsDB.Eggs.GetPreset(minutes);
+            EggPresetSO newEggType = Singleton.PresetsDB.Eggs.GetEgg(minutes);
             currentEgg.SetType(newEggType);
 
             int upgradeSlots = baseSlots + (minutes - currentEgg.EggType.MinTime) / slotIntervalInMinutes;

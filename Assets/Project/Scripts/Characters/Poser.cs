@@ -1,9 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Game.Management;
 
-namespace Game
+namespace Game.Characters
 {
     public class Poser : MonoBehaviour
     {

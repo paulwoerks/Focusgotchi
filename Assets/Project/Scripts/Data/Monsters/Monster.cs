@@ -7,7 +7,7 @@ namespace Game.Data
     {
         [SerializeField] MonsterPresetSO type;
         [SerializeField] private MonsterData monsterData;
-        public MonsterPresetSO Type => type;
+        public MonsterPresetSO Info => type;
         public int Count => monsterData.Count;
         public MonsterData Data => monsterData;
 

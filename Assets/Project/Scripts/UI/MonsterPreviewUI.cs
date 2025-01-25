@@ -9,19 +9,21 @@ namespace Game.UI
     {
         [SerializeField] bool debug;
         [SerializeField] TextMeshProUGUI nameField;
+        [SerializeField] TextMeshProUGUI countText;
         [SerializeField] Image icon;
         [SerializeField] Image background;
         [SerializeField] MonsterStageUI stageUI;
         MonsterPresetSO monster;
         [SerializeField] StringEventSO OnMonsterSelected;
-        public void SetPreview(MonsterPresetSO monster)
+        public void SetPreview(Monster monster)
         {
-            this.monster = monster;
+            this.monster = monster.Info;
 
-            nameField.text = monster.Name;
-            icon.sprite = monster.Icon;
-            background.color = monster.Rarity.Color;
-            stageUI.SetStage(1);
+            nameField.text = monster.Info.Name;
+            icon.sprite = monster.Info.Icon;
+            countText.SetText(monster.Count.ToString());
+            background.color = monster.Info.Rarity.Color;
+            stageUI.SetStage(monster.Info.Stage);
         }
 
         public void OnSelect()

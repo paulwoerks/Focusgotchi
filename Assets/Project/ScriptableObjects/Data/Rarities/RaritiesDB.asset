@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01c93826870844862a6d34d64a1b5862, type: 3}
+  m_Name: RaritiesDB
+  m_EditorClassIdentifier: 
+  rarities:
+  - {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
+  - {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
+  - {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}

@@ -28,7 +28,7 @@ namespace Game
             List<Monster> collection = new List<Monster>();
             foreach (MonsterData monsterData in saveData)
             {
-                MonsterPresetSO preset = Singleton.PresetsDB.Monsters.GetByUDID(monsterData.UDID);
+                MonsterPresetSO preset = Singleton.PresetsDB.Monsters.GetMonsterByUDID(monsterData.UDID);
                 Monster monster = new Monster(preset, monsterData.Count);
                 collection.Add(monster);
             }
@@ -39,7 +39,7 @@ namespace Game
         void Save()
         {
             List<MonsterData> saveData = new();
-            foreach (Monster monster in monsterCollection.Monsters)
+            foreach (Monster monster in monsterCollection.GetAll())
             {
                 saveData.Add(monster.Data);
             }

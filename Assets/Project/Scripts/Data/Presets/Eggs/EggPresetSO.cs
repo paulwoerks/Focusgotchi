@@ -2,13 +2,13 @@ using UnityEngine;
 
 namespace Game.Data
 {
-    [CreateAssetMenu(menuName = "Data/Egg Preset")]
+    [CreateAssetMenu(menuName = "Data/Eggs/Preset")]
     public class EggPresetSO : ScriptableObject
     {
-        [SerializeField] RarityPresetSO rarity;
+        [SerializeField] RaritySO rarity;
         [SerializeField] GameObject visual;
         [SerializeField] int minTime;
-        public RarityPresetSO Rarity => rarity;
+        public RaritySO Rarity => rarity;
         public GameObject Visual => visual;
         public int MinTime => minTime;
     }

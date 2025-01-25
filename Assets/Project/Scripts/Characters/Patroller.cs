@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace Game
+namespace Game.Characters
 {
     public class Patroller : MonoBehaviour
     {
@@ -24,7 +24,9 @@ namespace Game
 
         void OnDisable()
         {
-            SetPatrolling(false);
+            StopAllCoroutines();
+            isPatrolling = false;
+            idleRoutine = null;
         }
 
         void Update()
@@ -45,8 +47,6 @@ namespace Game
             if (isPatrolling) SetIdle();
             else
             {
-                isPatrolling = false;
-
                 if (idleRoutine == null) return;
 
                 StopCoroutine(idleRoutine);

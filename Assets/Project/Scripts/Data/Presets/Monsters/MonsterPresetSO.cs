@@ -2,22 +2,28 @@ using UnityEngine;
 
 namespace Game.Data
 {
-    [CreateAssetMenu(fileName = "MonsterPreset", menuName = "Data/Presets/Monster Preset")]
+    [CreateAssetMenu(fileName = "Monster_Family_00_MonsterName", menuName = "Data/Monsters/Preset")]
     public class MonsterPresetSO : ScriptableObject
     {
         [SerializeField] string monsterName;
-        [SerializeField] RarityPresetSO rarity;
+        [SerializeField] RaritySO rarity;
         [SerializeField] GameObject visual;
         [SerializeField] Sprite icon;
+        [SerializeField] MonsterFamilySO family;
+        private int stage;
         public string Name => monsterName;
-        public RarityPresetSO Rarity => rarity;
+        public RaritySO Rarity => rarity;
         public GameObject Visual => visual;
         public Sprite Icon => icon;
-
-        [SerializeField]
+        public int Stage => stage;
+        public MonsterFamilySO Family => family;
         private protected string uniqueID;
-
         public string UDID => uniqueID;
+
+        public void SetRarity(RaritySO rarity) => this.rarity = rarity;
+        public void SetStage(int stage) => this.stage = stage;
+
+        public void SetPedigree(MonsterFamilySO pedigree) => this.family = pedigree;
 
         private void OnValidate()
         {

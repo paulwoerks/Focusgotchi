@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Game.Management;
 using Game.Data;
+using Game.Characters;
 using System.Collections;
 
 namespace Game.Levels.Main
@@ -46,7 +47,7 @@ namespace Game.Levels.Main
         {
             foreach (Monster monster in monsterCollection.GetAll())
             {
-                StartCoroutine(Spawn(monster.Type));
+                StartCoroutine(Spawn(monster.Info));
             }
         }
 

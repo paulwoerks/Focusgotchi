@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Data
 {
-    [CreateAssetMenu(menuName = "Data/Focus")]
+    [CreateAssetMenu(menuName = "Data/Eggs/Active Egg")]
     public class EggSO : ScriptableObject
     {
         [SerializeField] bool debug;

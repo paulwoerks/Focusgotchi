@@ -1,6 +1,7 @@
 using UnityEngine;
 using Game.Management;
 using Game.Data;
+using Game.Characters;
 using UnityEngine.Events;
 
 namespace Game.Levels.CollectMonster
@@ -36,16 +37,19 @@ namespace Game.Levels.CollectMonster
 
         void ChooseMonster()
         {
-            RarityPresetSO rarity = egg.EggType.Rarity;
-            MonsterPresetSO monster = Singleton.PresetsDB.Monsters.GetMonsterWithRarity(rarity);
+            RaritySO rarity = egg.EggType.Rarity;
+            int atStage = 0;
+            MonsterPresetSO monster = Singleton.PresetsDB.Monsters.GerRandomMonsterAtRarity(rarity, atStage);
 
             if (monster == null)
             {
                 Debug.LogWarning($"No monster of {egg.EggType.Rarity} found. Picking random");
-                monster = Singleton.PresetsDB.Monsters.GetRandom();
+                monster = Singleton.PresetsDB.Monsters.GetRandomMonster();
             }
 
             Spawn(monster);
+
+            Camera.main.backgroundColor = monster.Rarity.Color;
 
             monsterCollection.AddMonster(monster, egg.MonsterCount);
             if (debug) Debug.Log("Spawn Type: " + monster.Name);
