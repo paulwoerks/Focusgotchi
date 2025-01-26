@@ -39,9 +39,10 @@ namespace Game.Levels
         {
             bool isFirstTimeSpawning = spawnedPrefab == null;
             GameObject prefab = Singleton.Database.Session.Egg.Prefab;
-            if (prefab = null) return;
+            if (prefab == null) return;
 
             if (!isFirstTimeSpawning) Singleton.Pooler.Despawn(spawnedPrefab);
+
             spawnedPrefab = Singleton.Pooler.Spawn(prefab, prefabParent.position, transform.rotation, prefabParent);
             if (isFirstTimeSpawning) OnPrefabSpawned.Invoke(spawnedPrefab); // only called the first time, otherwise the color changer will change again when rarity is upgraded.
         }
