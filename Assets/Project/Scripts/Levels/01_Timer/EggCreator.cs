@@ -12,17 +12,14 @@ namespace Game.Levels.Timer
         [SerializeField] int baseSlots = 1;
         [SerializeField] int slotIntervalInMinutes = 5;
 
-        [Header("References")]
-        [SerializeField] EggSO currentEgg;
-
         public void OnStartTimeChanged(int minutes)
         {
             if (debug) Debug.Log("Start Time set to " + minutes + " minutes");
-            EggPresetSO newEggType = Singleton.PresetsDB.Eggs.GetEgg(minutes);
-            currentEgg.SetType(newEggType);
-
-            int upgradeSlots = baseSlots + (minutes - currentEgg.EggType.MinTime) / slotIntervalInMinutes;
-            currentEgg.SetUpgradeSlots(upgradeSlots);
+            EggPresetSO newEggType = Singleton.Database.Eggs.GetEgg(minutes);
+            Singleton.Database.Session.SetPreset(newEggType);
+            Singleton.Database.Session.SetDuration(minutes);
+            int upgradeSlots = baseSlots + (minutes - Singleton.Database.Session.Egg.MinTime) / slotIntervalInMinutes;
+            Singleton.Database.Session.SetUpgradeSlots(upgradeSlots);
         }
     }
 

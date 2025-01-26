@@ -1,4 +1,6 @@
 using UnityEngine;
+using Game.Data;
+using Game.Management;
 
 namespace Game.Plugins.GradientSkybox
 {
@@ -6,7 +8,6 @@ namespace Game.Plugins.GradientSkybox
     {
         [SerializeField] bool debug;
         [Header("Settings")]
-        [SerializeField] GradientDataseSO gradientDatabase;
         [SerializeField] float transitionTime = 7f;
 
         [Header("References")]
@@ -15,7 +16,7 @@ namespace Game.Plugins.GradientSkybox
 
         [Header("Listening to ...")]
         [SerializeField] StringEventSO[] OnEvents;
-        TwoColorGradient activeGradient;
+        GradientPresetSO activeGradient;
         float timePassed;
 
         #region Life Cycle
@@ -45,7 +46,7 @@ namespace Game.Plugins.GradientSkybox
         public void StartTransition(string gradientName)
         {
             if (debug) Debug.Log(gradientName);
-            activeGradient = gradientDatabase.GetGradient(gradientName);
+            activeGradient = Singleton.Database.Gradients.GetGradient(gradientName);
             timePassed = 0;
         }
 
@@ -58,19 +59,19 @@ namespace Game.Plugins.GradientSkybox
             timePassed += Time.deltaTime;
             float progress = timePassed / transitionTime;
 
-            material.SetColor(topProperty, Color.Lerp(currentTopColor, activeGradient.topColor, progress));
-            material.SetColor(bottomProperty, Color.Lerp(currentBottomColor, activeGradient.bottomColor, progress));
+            material.SetColor(topProperty, Color.Lerp(currentTopColor, activeGradient.Top, progress));
+            material.SetColor(bottomProperty, Color.Lerp(currentBottomColor, activeGradient.Bottom, progress));
 
-            bool isTransitioned = currentTopColor.Equals(activeGradient.topColor) && currentBottomColor.Equals(activeGradient.bottomColor);
+            bool isTransitioned = currentTopColor.Equals(activeGradient.Top) && currentBottomColor.Equals(activeGradient.Bottom);
             if (isTransitioned) activeGradient = null;
         }
 
         public void SetGradient(string gradientName)
         {
             if (debug) Debug.Log(gradientName);
-            activeGradient = gradientDatabase.GetGradient(gradientName);
-            material.SetColor(topProperty, activeGradient.topColor);
-            material.SetColor(bottomProperty, activeGradient.bottomColor);
+            activeGradient = Singleton.Database.Gradients.GetGradient(gradientName);
+            material.SetColor(topProperty, activeGradient.Top);
+            material.SetColor(bottomProperty, activeGradient.Bottom);
         }
         #endregion
     }

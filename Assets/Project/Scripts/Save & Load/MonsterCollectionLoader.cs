@@ -26,7 +26,7 @@ namespace Game
             List<Monster> collection = new List<Monster>();
             foreach (MonsterData monsterData in saveData)
             {
-                Singleton.PresetsDB.Monsters.SetMonsterCount(monsterData.UDID, monsterData.Count);
+                Singleton.Database.Monsters.SetMonsterCount(monsterData.UDID, monsterData.Count);
             }
         }
 
@@ -34,7 +34,7 @@ namespace Game
         void Save()
         {
             List<MonsterData> saveData = new();
-            foreach (Monster monster in Singleton.PresetsDB.Monsters.GetAll())
+            foreach (Monster monster in Singleton.Database.Monsters.GetAllMonsters())
             {
                 saveData.Add(monster.Data);
             }
@@ -44,7 +44,7 @@ namespace Game
         [Button("Clear")]
         public void Clear()
         {
-            Singleton.PresetsDB.Monsters.ResetAllMonstersCount();
+            Singleton.Database.Monsters.ResetAllMonstersCount();
             Save();
         }
 

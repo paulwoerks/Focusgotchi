@@ -6,10 +6,10 @@ namespace Game.Data
     public class EggPresetSO : ScriptableObject
     {
         [SerializeField] RaritySO rarity;
-        [SerializeField] GameObject visual;
+        [SerializeField] GameObject prefab;
         [SerializeField] int minTime;
         public RaritySO Rarity => rarity;
-        public GameObject Visual => visual;
+        public GameObject Prefab => prefab;
         public int MinTime => minTime;
     }
 }

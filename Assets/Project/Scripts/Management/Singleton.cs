@@ -20,7 +20,7 @@ namespace Game.Management
         public static SceneHandler SceneHandler => Instance.sceneHandler;
         public static InputReader InputReader => Instance.inputReader;
 
-        public static PresetsDB PresetsDB => Instance.presetsDB;
+        public static PresetsDB Database => Instance.presetsDB;
         void Awake()
         {
             if (Instance != null && Instance != this)

@@ -170,6 +170,14 @@ MonoBehaviour:
     m_Localized: Off
     m_Metadata:
       m_Items: []
+  - m_Id: 7531016682987520
+    m_Localized: New Focus Session
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7531092570529792
+    m_Localized: Enter Name ...
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

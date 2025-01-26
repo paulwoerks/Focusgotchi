@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Common Egg
   m_EditorClassIdentifier: 
   rarity: {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
-  visual: {fileID: 4141608602208400258, guid: 5b81f1345637a4cb798b928d669c1a49, type: 3}
+  prefab: {fileID: 4141608602208400258, guid: 5b81f1345637a4cb798b928d669c1a49, type: 3}
   minTime: 5

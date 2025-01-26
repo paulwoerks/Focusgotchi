@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Management;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -13,8 +14,8 @@ namespace Game.Levels.Focus
 
 
         [Header("Listening to ...")]
-        [SerializeField] IntEventSO OnStartTimeSet;
         [SerializeField] BoolEventSO OnTimerPause;
+        [Header("Broadcasting on ...")]
         [SerializeField] StringEventSO OnTimeUpdated;
         [SerializeField] FloatEventSO OnProgressUpdated;
         [SerializeField] VoidEventSO OnTimerEnd;
@@ -36,7 +37,7 @@ namespace Game.Levels.Focus
         void Start()
         {
             Pause(false);
-            startTimeInSeconds = OnStartTimeSet.Value * 60;
+            startTimeInSeconds = Singleton.Database.Session.Info.Duration * 60;
             timeLeftInSeconds = startTimeInSeconds;
 
             if (timeLeftInSeconds > 0) ReduceTime();

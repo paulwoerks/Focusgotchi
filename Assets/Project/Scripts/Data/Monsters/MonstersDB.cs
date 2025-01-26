@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -12,6 +13,14 @@ namespace Game.Data
         private List<Monster>[] monstersAtStages = new List<Monster>[3];
         private Dictionary<string, Monster> udidDictionary = new();
         [HideInInspector] public UnityEvent OnReset;
+
+        private List<Monster> evolvableMonsters = new();
+
+        bool hasEvolvableMonsters => evolvableMonsters.Count > 0;
+
+        public List<Monster> EvolvableMonsters => evolvableMonsters;
+
+        public Action<bool> OnEvolvableMonsterChanged;
 
         void OnValidate()
         {
@@ -35,28 +44,24 @@ namespace Game.Data
         }
 
         #region Getters
-        public List<Monster> GetAll() => allMonsters;
-        public Monster GetRandomMonster() => allMonsters[Random.Range(0, allMonsters.Count)];
-
-        public Monster GerRandomMonsterAtRarity(RaritySO byRarity, int atStage)
+        public Monster GetMonster(string UDID) => udidDictionary[UDID];
+        public List<Monster> GetAllMonsters() => allMonsters;
+        public List<Monster> GetMonstersOfType(RaritySO rarity, int stage, bool unlockedMonstersOnly)
         {
             List<Monster> monstersOfRarity = new();
 
-            foreach (Monster monster in monstersAtStages[atStage])
+            foreach (Monster monster in monstersAtStages[stage])
             {
-                if (monster.Rarity == byRarity)
+                if (monster.Rarity == rarity)
                 {
+                    if (unlockedMonstersOnly && monster.Count <= 0)
+                    {
+                        continue;
+                    }
                     monstersOfRarity.Add(monster);
                 }
             }
-            int randomIndex = Random.Range(0, monstersOfRarity.Count);
-
-            return monstersOfRarity[randomIndex];
-        }
-
-        public Monster GetMonsterByUDID(string UDID)
-        {
-            return udidDictionary[UDID];
+            return monstersOfRarity;
         }
 
         public List<Monster> GetAllHighestFamilyMembersUnlocked()
@@ -68,7 +73,7 @@ namespace Game.Data
                 foreach (MonsterPresetSO preset in family.Monsters)
                 {
                     Monster monster = udidDictionary[preset.UDID];
-                    if (!monster.isUnlocked) break;
+                    if (!monster.IsUnlocked) break;
                     highestMemberUnlocked = monster;
                 }
 
@@ -92,8 +97,36 @@ namespace Game.Data
             }
             OnReset.Invoke();
         }
-        public void SetMonsterCount(string udid, int count) => udidDictionary[udid].SetCount(count);
-        public void AddMonsterCount(string udid, int count) => udidDictionary[udid].AddCount(count);
+        public void SetMonsterCount(string udid, int count)
+        {
+            Monster monster = udidDictionary[udid];
+            monster.SetCount(count);
+            UpdateEvolvableMonsters(monster);
+        }
+        public void AddMonsterCount(string udid, int count)
+        {
+            Monster monster = udidDictionary[udid];
+            udidDictionary[udid].AddCount(count);
+            UpdateEvolvableMonsters(monster);
+        }
+
+        void UpdateEvolvableMonsters(Monster monster)
+        {
+            bool hadEvolvableMonsters = hasEvolvableMonsters;
+
+            if (monster.CanEvolve && !evolvableMonsters.Contains(monster))
+            {
+                evolvableMonsters.Add(monster);
+            }
+            else if (!monster.CanEvolve && evolvableMonsters.Contains(monster))
+            {
+                evolvableMonsters.Remove(monster);
+            }
+            if (hadEvolvableMonsters != hasEvolvableMonsters)
+            {
+                OnEvolvableMonsterChanged?.Invoke(hasEvolvableMonsters);
+            }
+        }
     }
 }
 

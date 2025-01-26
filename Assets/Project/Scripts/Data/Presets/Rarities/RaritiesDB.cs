@@ -15,10 +15,7 @@ namespace Game.Data
             }
         }
 
-        public bool IsHighestRarity(RaritySO rarity)
-        {
-            return rarities[rarities.Length - 2] == rarity;
-        }
+        public bool IsHighestRarity(RaritySO rarity) => rarities[rarities.Length - 1] == rarity;
 
         public RaritySO GetHigherRarity(RaritySO rarity)
         {

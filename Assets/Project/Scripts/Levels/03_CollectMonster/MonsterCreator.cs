@@ -3,52 +3,76 @@ using Game.Management;
 using Game.Data;
 using Game.Characters;
 using UnityEngine.Events;
+using System.Collections.Generic;
 
 namespace Game.Levels.CollectMonster
 {
     public class MonsterCreator : MonoBehaviour
     {
         [SerializeField] bool debug;
-        [SerializeField] EggSO egg;
-        [SerializeField] Transform monsterVisualizer;
+        [SerializeField] SessionSO egg;
+        [SerializeField] Transform monsterParent;
 
         [Header("Broadcasting on ...")]
         [SerializeField] StringEventSO OnMonsterNameSet;
         [SerializeField] StringEventSO OnMonsterRaritySet;
-
-        [SerializeField] UnityEvent OnCreate;
+        [SerializeField] UnityEvent OnMonsterHasSpawned;
+        [SerializeField] VoidEventSO OnMonsterUnlocked;
         private void Start()
         {
-            ChooseMonster();
-            OnCreate.Invoke();
+            CreateMonster();
         }
 
-        void ChooseMonster()
+        void CreateMonster()
         {
-            RaritySO rarity = egg.EggType.Rarity;
-            int atStage = 0;
-            Monster monster = Singleton.PresetsDB.Monsters.GerRandomMonsterAtRarity(rarity, atStage);
+            Egg egg = Singleton.Database.Session.Egg;
+            Monster monster = PickMonster(egg.Rarity, egg.Size);
+            monster.AddSession(Singleton.Database.Session.Info);
+            GameObject spawnedPrefab = Singleton.Pooler.Spawn(monster.Prefab, monsterParent.position, monsterParent.rotation, monsterParent);
+            spawnedPrefab.GetComponent<Poser>().SetPosing(true);
 
-            if (monster == null)
+            OnMonsterNameSet?.Invoke(monster.Name);
+            OnMonsterRaritySet?.Invoke(monster.Rarity.Name);
+            OnMonsterHasSpawned.Invoke();
+
+            if (!monster.IsUnlocked)
             {
-                Debug.LogWarning($"No monster of {egg.EggType.Rarity} found. Picking random");
-                monster = Singleton.PresetsDB.Monsters.GetRandomMonster();
+                OnMonsterUnlocked?.Invoke();
+                egg.SetMonsterAmount(1);
+                if (debug) Debug.Log("New Monster unlocked!");
             }
-
-            Spawn(monster);
 
             Camera.main.backgroundColor = monster.Rarity.Color;
 
-            Singleton.PresetsDB.Monsters.AddMonsterCount(monster.UDID, egg.MonsterCount);
-            if (debug) Debug.Log("Spawn Type: " + monster.Name);
+            Singleton.Database.Monsters.AddMonsterCount(monster.UDID, egg.MonsterAmount);
+            if (debug) Debug.Log($"{monster.Name} spawned x{monster.Count}");
         }
 
-        void Spawn(Monster monster)
+        public Monster PickMonster(RaritySO rarity, int stage)
         {
-            GameObject m = Singleton.Pooler.Spawn(monster.Prefab, monsterVisualizer.position, monsterVisualizer.rotation, monsterVisualizer);
-            m.GetComponent<Poser>().SetPosing(true);
-            OnMonsterNameSet?.Invoke(monster.Name);
-            OnMonsterRaritySet?.Invoke(monster.Rarity.Name);
+            while (stage >= 0)
+            {
+                // Check whether to include locked monsters (only at stage 0)
+                bool unlockedMonstersOnly = stage > 0;
+
+                // Fetch monsters matching the current criteria
+                List<Monster> monstersMatchingCriterias = Singleton.Database.Monsters.GetMonstersOfType(rarity, stage, unlockedMonstersOnly);
+
+                // If we found monsters, pick one and return it
+                if (monstersMatchingCriterias.Count > 0)
+                {
+                    if (debug) Debug.Log($"{monstersMatchingCriterias.Count} monsters found for {rarity} at stage {stage}.");
+                    return monstersMatchingCriterias[Random.Range(0, monstersMatchingCriterias.Count)];
+                }
+
+                // If no monsters are found, reduce the stage
+                Debug.LogWarning($"No unlocked monsters found in stage {stage}. Reducing stage to {stage - 1}.");
+                stage--;
+            }
+
+            // If no monsters are found after looping through all stages, return null
+            Debug.LogError($"No monsters found for {rarity} in any stage.");
+            return null;
         }
     }
 }

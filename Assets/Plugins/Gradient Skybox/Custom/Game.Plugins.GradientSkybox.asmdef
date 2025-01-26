@@ -2,7 +2,9 @@
     "name": "Game.Plugins.GradientSkybox",
     "rootNamespace": "Game.Plugins.GradientSkybox",
     "references": [
-        "GUID:fd5709d71d787404eb81c15f7ebfc0ec"
+        "GUID:fd5709d71d787404eb81c15f7ebfc0ec",
+        "GUID:418e58800b2644b209cefc81c680632e",
+        "GUID:d412a96d6747945df9ca4ae6e5d2cc6a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

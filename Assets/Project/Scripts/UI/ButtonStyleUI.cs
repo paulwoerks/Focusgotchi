@@ -9,8 +9,7 @@ namespace Game
         enum Style { Yellow, Violet, Blue }
         [SerializeField] Style buttonStyle;
 
-        [Button("Apply")]
-        void ApplyStyle()
+        void OnValidate()
         {
             background ??= GetComponent<Image>();
             ButtonStyle style = null;
@@ -37,11 +36,6 @@ namespace Game
         [SerializeField] Image frame;
         [SerializeField] RawImage scrollTexture;
         Image background;
-
-        void Awake()
-        {
-            ApplyStyle();
-        }
 
         [System.Serializable]
         class ButtonStyle

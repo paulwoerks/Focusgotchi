@@ -13,10 +13,10 @@ namespace Game.Data
         public MonsterData Data => monsterData;
         public RaritySO Rarity => preset.Rarity;
         public string Name => preset.Name;
-        public GameObject Prefab => preset.Visual;
+        public GameObject Prefab => preset.Prefab;
         public string UDID => preset.UDID;
-
-        public bool isUnlocked => monsterData.Count > 0;
+        public bool IsUnlocked => Count > 0;
+        public bool CanEvolve => Count > 9;
 
         public Monster(MonsterPresetSO preset, int amount = 0)
         {
@@ -26,5 +26,7 @@ namespace Game.Data
         public void SetCount(int count) => monsterData.SetCount(count);
 
         public void AddCount(int amount) => monsterData.AddCount(amount);
+
+        public void AddSession(SessionInfo session) => monsterData.AddSession(session);
     }
 }

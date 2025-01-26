@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace Game
+namespace Game.FX
 {
     public class MaterialBlinker : MonoBehaviour
     {

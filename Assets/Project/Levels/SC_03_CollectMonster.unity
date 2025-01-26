@@ -358,7 +358,7 @@ GameObject:
   - component: {fileID: 108180563}
   - component: {fileID: 108180564}
   m_Layer: 6
-  m_Name: MonsterVisualizer
+  m_Name: MonsterParent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1986,9 +1986,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1782476641}
-  - {fileID: 566167300}
   - {fileID: 108180563}
+  - {fileID: 566167300}
+  - {fileID: 1782476641}
   - {fileID: 11973045}
   - {fileID: 410119989}
   m_Father: {fileID: 0}
@@ -2489,15 +2489,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   debug: 0
   egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
-  monsterVisualizer: {fileID: 108180563}
+  monsterParent: {fileID: 108180563}
   OnMonsterNameSet: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711, type: 2}
   OnMonsterRaritySet: {fileID: 11400000, guid: 3a46ed8d91b2c4accb27bd68bfeed26c, type: 2}
-  OnCreate:
+  OnMonsterHasSpawned:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 11400000, guid: f850b3603584e453aa900e5273f5bd60, type: 2}
-        m_TargetAssemblyTypeName: VibrationHandlerSO, Game.Plugins
-        m_MethodName: Heavy
+        m_TargetAssemblyTypeName: VibrationHandlerSO, Game.Plugins.Vibration
+        m_MethodName: Light
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2507,6 +2507,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnMonsterUnlocked: {fileID: 11400000, guid: a9f5d9a9f11084ba497434d50b7e6b8f, type: 2}
 --- !u!1001 &718788959
 PrefabInstance:
   m_ObjectHideFlags: 0

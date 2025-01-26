@@ -10,12 +10,15 @@ namespace Game.Levels.Focus
     public class EggUpgrader : MonoBehaviour
     {
         [SerializeField] bool debug;
+        [SerializeField] protected int currentLuck;
         [Header("Stats")]
+        [SerializeField] int luckUpgradeAmount = 5;
         [SerializeField] SuccessChanceCalculator rarityUpgrade;
+        [SerializeField] SuccessChanceCalculator stageUpgrade;
         [SerializeField] SuccessChanceCalculator countUpgrade;
 
         [Title("References")]
-        [SerializeField] EggSO egg;
+        [SerializeField] EggSizeUpgrader eggSizeUpgrader;
 
         [Header("Broadcasting on ...")]
         [SerializeField] VoidEventSO OnUpgrade;
@@ -29,7 +32,9 @@ namespace Game.Levels.Focus
 
         void Awake()
         {
-            egg.SetMonsterCount(1);
+            Singleton.Database.Session.Egg.SetMonsterAmount(1);
+            Singleton.Database.Session.Egg.SetSize(0);
+            ResetLuck();
             tapsPerformed = 0;
         }
 
@@ -42,10 +47,17 @@ namespace Game.Levels.Focus
         {
             Singleton.InputReader.OnPrimaryUp -= OnTap;
         }
+        [Title("Debug Actions")]
+        [Button("Reset Luck")]
+        void ResetLuck()
+        {
+            currentLuck = 0;
+            if (debug) Debug.Log($"Luck reset to {currentLuck}.");
+        }
 
         void OnTap()
         {
-            int tapsLeft = egg.UpgradeSlots - tapsPerformed;
+            int tapsLeft = Singleton.Database.Session.Egg.UpgradeSlots - tapsPerformed;
             tapsPerformed++;
 
             switch (tapsLeft)
@@ -55,6 +67,7 @@ namespace Game.Levels.Focus
                     OnUpgrade?.Invoke();
                     break;
                 case 1:
+                    Upgrade();
                     OnUpgradeEnd?.Invoke();
                     break;
                 case 0:
@@ -65,34 +78,58 @@ namespace Game.Levels.Focus
                     break;
             }
         }
-
+        [Button("Upgrade Random")]
         void Upgrade()
         {
-            bool isHighestRarity = Singleton.PresetsDB.Rarities.IsHighestRarity(egg.EggType.Rarity);
+            bool isHighestRarity = Singleton.Database.Rarities.IsHighestRarity(Singleton.Database.Session.Egg.Rarity);
 
-            if (!isHighestRarity && rarityUpgrade.IsSuccess(0))
+            if (!isHighestRarity && rarityUpgrade.IsSuccess(currentLuck))
             {
                 UpgradeRarity();
+                if (debug) Debug.Log("Upgrade Rarity!");
             }
-            else if (countUpgrade.IsSuccess(0))
+            else if (Singleton.Database.Session.Egg.Size < 2 && stageUpgrade.IsSuccess(currentLuck))
+            {
+                UpgradeSize();
+                if (debug) Debug.Log("Upgrade Size!");
+            }
+            else if (countUpgrade.IsSuccess(currentLuck))
             {
                 UpgradeMonsterCount(1);
+                if (debug) Debug.Log("Upgrade MonsterCount!");
             }
-            // else no upgrade
+            else
+            {
+                UpgradeLuck();
+                if (debug) Debug.Log($"Luck +{luckUpgradeAmount} = {currentLuck}");
+            }
             OnVibrate_Light.Invoke();
         }
-
+        [Button("Upgrade Rarity")]
         void UpgradeRarity()
         {
-            // Code
-            RaritySO upgradedRarity = Singleton.PresetsDB.Rarities.GetHigherRarity(egg.EggType.Rarity);
-            EggPresetSO upgradedEggType = Singleton.PresetsDB.Eggs.GetEgg(upgradedRarity);
-            egg.SetType(upgradedEggType);
+            RaritySO upgradedRarity = Singleton.Database.Rarities.GetHigherRarity(Singleton.Database.Session.Egg.Rarity);
+            EggPresetSO upgradedEggType = Singleton.Database.Eggs.GetEgg(upgradedRarity);
+            Singleton.Database.Session.SetPreset(upgradedEggType);
+            ResetLuck();
+        }
+        [Button("Upgrade Size")]
+        void UpgradeSize()
+        {
+            Singleton.Database.Session.Egg.AddSize();
+            eggSizeUpgrader.UpgradeEggSize(Singleton.Database.Session.Egg.Size);
         }
 
+        [Button("Upgrade Monster Count")]
         void UpgradeMonsterCount(int addAmount)
         {
-            egg.AddMonsterCount(addAmount);
+            Singleton.Database.Session.Egg.AddMonsterCount(addAmount);
+        }
+
+        [Button("Upgrade Luck")]
+        void UpgradeLuck()
+        {
+            currentLuck += luckUpgradeAmount;
         }
 
         IEnumerator Hatch()

@@ -23,14 +23,14 @@ namespace Game.Levels.Main
 
         void OnEnable()
         {
-            Singleton.PresetsDB.Monsters.OnReset.AddListener(Reset);
+            Singleton.Database.Monsters.OnReset.AddListener(Reset);
         }
 
         void OnDisable()
         {
             StopAllCoroutines();
             Reset();
-            Singleton.PresetsDB.Monsters.OnReset.RemoveListener(Reset);
+            Singleton.Database.Monsters.OnReset.RemoveListener(Reset);
         }
 
         void Reset()
@@ -44,7 +44,7 @@ namespace Game.Levels.Main
 
         void SpawnMonsters()
         {
-            foreach (Monster monster in Singleton.PresetsDB.Monsters.GetAllHighestFamilyMembersUnlocked())
+            foreach (Monster monster in Singleton.Database.Monsters.GetAllHighestFamilyMembersUnlocked())
             {
                 StartCoroutine(Spawn(monster.Info));
             }
@@ -71,7 +71,7 @@ namespace Game.Levels.Main
 
             yield return new WaitForSeconds(spawnDelay);
 
-            GameObject monster = Singleton.Pooler.Spawn(type.Visual, position, rotation, monsterHolder);
+            GameObject monster = Singleton.Pooler.Spawn(type.Prefab, position, rotation, monsterHolder);
             activeInstances.Add(monster);
             monster.GetComponent<Patroller>().SetPatrolling(true);
         }

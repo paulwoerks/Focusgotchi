@@ -1,12 +1,11 @@
 using UnityEngine;
 using Game.Data;
+using Game.Management;
 
 namespace Game.Levels
 {
     public class EggBackgroundApplier : MonoBehaviour
     {
-        [SerializeField] EggSO egg;
-
         [Header("Listening to ...")]
         [SerializeField] VoidEventSO OnFinishBreeding;
 
@@ -25,7 +24,7 @@ namespace Game.Levels
 
         void SetBackground()
         {
-            OnBackgroundSetTransition?.Invoke(egg.EggType.Rarity.Name.ToString());
+            OnBackgroundSetTransition?.Invoke(Singleton.Database.Session.Egg.Rarity.Name);
         }
     }
 }

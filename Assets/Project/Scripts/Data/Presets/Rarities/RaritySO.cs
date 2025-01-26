@@ -6,11 +6,11 @@ namespace Game.Data
     public class RaritySO : ScriptableObject
     {
         [SerializeField] private Color color;
-        [SerializeField] private Gradient gradient;
+        [SerializeField] GradientPresetSO gradient;
         private int index;
         public string Name => name;
         public Color Color => color;
-        public Gradient Gradient => gradient;
+        public GradientPresetSO Gradient => gradient;
 
         public int Index => index;
 

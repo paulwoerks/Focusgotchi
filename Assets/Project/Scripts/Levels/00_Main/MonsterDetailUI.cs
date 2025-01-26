@@ -21,7 +21,7 @@ namespace Game.Levels.Main
         /// <param name="udid"></param>
         public void SetUI(string udid)
         {
-            Monster monster = Singleton.PresetsDB.Monsters.GetMonsterByUDID(udid);
+            Monster monster = Singleton.Database.Monsters.GetMonster(udid);
             MonsterPresetSO info = monster.Info;
 
             cam.backgroundColor = info.Rarity.Color;
@@ -31,7 +31,7 @@ namespace Game.Levels.Main
 
             for (int i = 0; i < 3; i++)
             {
-                Monster familyMember = Singleton.PresetsDB.Monsters.GetMonsterByUDID(monster.Info.Family.Monsters[i].UDID);
+                Monster familyMember = Singleton.Database.Monsters.GetMonster(monster.Info.Family.Monsters[i].UDID);
                 familyUI[i].SetUI(familyMember);
             }
         }

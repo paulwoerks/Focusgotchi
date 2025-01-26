@@ -33,7 +33,7 @@ namespace Game.UI
         IEnumerator PoolPreviews()
         {
             int i = 0;
-            foreach (Monster monster in Singleton.PresetsDB.Monsters.GetAllHighestFamilyMembersUnlocked())
+            foreach (Monster monster in Singleton.Database.Monsters.GetAllHighestFamilyMembersUnlocked())
             {
                 GameObject _preview = Singleton.Pooler.Spawn(preview, transform.position, Quaternion.identity, transform);
                 _preview.GetComponent<MonsterPreviewUI>().SetPreview(monster);
