@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -86,8 +87,7 @@ namespace Game.Data
         }
         #endregion
 
-        #region Setters
-        #endregion 
+        [Button("Reset All Monsters Count")]
         public void ResetAllMonstersCount()
         {
             List<Monster> monsters = new List<Monster>(udidDictionary.Values);

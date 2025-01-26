@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace Game.Data
 {
@@ -17,6 +18,8 @@ namespace Game.Data
         public string UDID => preset.UDID;
         public bool IsUnlocked => Count > 0;
         public bool CanEvolve => Count > 9;
+        [SerializeField] private List<SessionInfo> sessions = new();
+        public List<SessionInfo> Sessions => sessions;
 
         public Monster(MonsterPresetSO preset, int amount = 0)
         {
@@ -27,6 +30,11 @@ namespace Game.Data
 
         public void AddCount(int amount) => monsterData.AddCount(amount);
 
-        public void AddSession(SessionInfo session) => monsterData.AddSession(session);
+        public void AddSession(SessionInfo session)
+        {
+            if (sessions.Contains(session)) return;
+            sessions.Add(session);
+        }
+        public void SetSessions(List<SessionInfo> sessions) => this.sessions = sessions;
     }
 }

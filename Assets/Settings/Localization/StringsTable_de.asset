@@ -178,6 +178,14 @@ MonoBehaviour:
     m_Localized: Namen eingeben ...
     m_Metadata:
       m_Items: []
+  - m_Id: 7579959865368576
+    m_Localized: Historie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7580005872689152
+    m_Localized: Session Historie
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -243,6 +243,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   icon: {fileID: 4618750633529740131}
   count: {fileID: 768602877704767111}
+  lockedIcon: {fileID: 6863866849158236722}
+  frame: {fileID: 2128175115316434032}
+  frames:
+  - {fileID: 21300000, guid: 0d64f6174c0ee48ac82b9113016322ad, type: 3}
+  - {fileID: 21300000, guid: 43d850e9432604fbe9fc16c8c0fa806a, type: 3}
+  colors:
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.38679248, g: 0.38679248, b: 0.38679248, a: 1}
+  stars:
+  - {fileID: 7422250367071797753}
+  - {fileID: 408456279066582108}
+  - {fileID: 6612230432134306469}
 --- !u!114 &8236162198907179855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585,7 +597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.74509805, g: 0.74509805, b: 0.74509805, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

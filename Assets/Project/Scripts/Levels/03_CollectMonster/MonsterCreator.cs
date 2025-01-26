@@ -27,7 +27,6 @@ namespace Game.Levels.CollectMonster
         {
             Egg egg = Singleton.Database.Session.Egg;
             Monster monster = PickMonster(egg.Rarity, egg.Size);
-            monster.AddSession(Singleton.Database.Session.Info);
             GameObject spawnedPrefab = Singleton.Pooler.Spawn(monster.Prefab, monsterParent.position, monsterParent.rotation, monsterParent);
             spawnedPrefab.GetComponent<Poser>().SetPosing(true);
 
@@ -45,6 +44,10 @@ namespace Game.Levels.CollectMonster
             Camera.main.backgroundColor = monster.Rarity.Color;
 
             Singleton.Database.Monsters.AddMonsterCount(monster.UDID, egg.MonsterAmount);
+
+            Singleton.Database.Session.Info.SetUDID(monster.UDID);
+            Singleton.Database.Session.AddSessionToHistory();
+
             if (debug) Debug.Log($"{monster.Name} spawned x{monster.Count}");
         }
 
