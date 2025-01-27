@@ -34,7 +34,7 @@ namespace Game
             List<MonsterData> savedMonsterData = ES3.Load(MONSTER_DATA_KEY, new List<MonsterData>());
             foreach (MonsterData monsterData in savedMonsterData)
             {
-                Singleton.Database.Monsters.SetMonsterCount(monsterData.UDID, monsterData.Count);
+                Singleton.Database.Monsters.SetMonsterCount(monsterData.Name, monsterData.Count);
             }
         }
 
@@ -44,7 +44,7 @@ namespace Game
             Singleton.Database.Session.SetSessionHistory(sessionHistory);
             foreach (SessionData info in sessionHistory)
             {
-                Singleton.Database.Monsters.GetMonster(info.UDID).AddSession(info);
+                Singleton.Database.Monsters.GetMonster(info.MonsterName).AddSession(info);
             }
         }
 
@@ -61,7 +61,7 @@ namespace Game
             List<MonsterData> monsterData = new();
             foreach (Monster monster in Singleton.Database.Monsters.GetAllMonsters())
             {
-                MonsterData data = new MonsterData(monster.UDID, monster.Count);
+                MonsterData data = new MonsterData(monster.Name, monster.Count);
                 monsterData.Add(data);
             }
             ES3.Save(MONSTER_DATA_KEY, monsterData);

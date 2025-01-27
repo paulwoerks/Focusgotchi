@@ -12,7 +12,7 @@ namespace Game.Data
         [SerializeField] MonsterFamilySO[] families;
         [SerializeField] protected List<Monster> allMonsters = new();
         private List<Monster>[] monstersAtStages = new List<Monster>[3];
-        private Dictionary<string, Monster> udidDictionary = new();
+        private Dictionary<string, Monster> nameDictionary = new();
         [HideInInspector] public UnityEvent OnReset;
 
         private List<Monster> evolvableMonsters = new();
@@ -30,7 +30,7 @@ namespace Game.Data
                 monstersAtStages[i] = new();
             }
             allMonsters = new();
-            udidDictionary = new();
+            nameDictionary = new();
 
             foreach (MonsterFamilySO pedigree in families)
             {
@@ -39,13 +39,13 @@ namespace Game.Data
                     Monster monster = new Monster(preset, 0);
                     monstersAtStages[preset.Stage].Add(monster);
                     allMonsters.Add(monster);
-                    udidDictionary.Add(preset.UDID, monster);
+                    nameDictionary.Add(preset.Name, monster);
                 }
             }
         }
 
         #region Getters
-        public Monster GetMonster(string UDID) => udidDictionary[UDID];
+        public Monster GetMonster(string Name) => nameDictionary[Name];
         public List<Monster> GetAllMonsters() => allMonsters;
         public List<Monster> GetMonstersUnlocked()
         {
@@ -85,7 +85,7 @@ namespace Game.Data
                 Monster highestMemberUnlocked = null;
                 foreach (MonsterPresetSO preset in family.Monsters)
                 {
-                    Monster monster = udidDictionary[preset.UDID];
+                    Monster monster = nameDictionary[preset.Name];
                     if (!monster.IsUnlocked) break;
                     highestMemberUnlocked = monster;
                 }
@@ -102,23 +102,23 @@ namespace Game.Data
         [Button("Reset All Monsters Count")]
         public void ResetAllMonstersCount()
         {
-            List<Monster> monsters = new List<Monster>(udidDictionary.Values);
+            List<Monster> monsters = new List<Monster>(nameDictionary.Values);
             foreach (Monster monster in monsters)
             {
                 monster.SetCount(0);
             }
             OnReset.Invoke();
         }
-        public void SetMonsterCount(string udid, int count)
+        public void SetMonsterCount(string monsterName, int count)
         {
-            Monster monster = udidDictionary[udid];
+            Monster monster = nameDictionary[monsterName];
             monster.SetCount(count);
             UpdateEvolvableMonsters(monster);
         }
-        public void AddMonsterCount(string udid, int count)
+        public void AddMonsterCount(string monsterName, int count)
         {
-            Monster monster = udidDictionary[udid];
-            udidDictionary[udid].AddCount(count);
+            Monster monster = nameDictionary[monsterName];
+            nameDictionary[monsterName].AddCount(count);
             UpdateEvolvableMonsters(monster);
         }
 

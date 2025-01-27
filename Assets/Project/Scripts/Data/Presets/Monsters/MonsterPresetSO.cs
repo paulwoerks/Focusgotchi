@@ -18,20 +18,10 @@ namespace Game.Data
         public Sprite Icon => icon;
         public int Stage => stage;
         public MonsterFamilySO Family => family;
-        public string UDID => udid;
 
         public void SetRarity(RaritySO rarity) => this.rarity = rarity;
         public void SetStage(int stage) => this.stage = stage;
 
         public void SetPedigree(MonsterFamilySO pedigree) => this.family = pedigree;
-
-        private void OnValidate()
-        {
-            if (string.IsNullOrEmpty(udid))
-            {
-                udid = System.Guid.NewGuid().ToString();
-                Debug.Log($"UDID created for {monsterName}: {udid}");
-            }
-        }
     }
 }

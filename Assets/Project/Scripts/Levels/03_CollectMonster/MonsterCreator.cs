@@ -43,9 +43,9 @@ namespace Game.Levels.CollectMonster
 
             Camera.main.backgroundColor = monster.Rarity.Color;
 
-            Singleton.Database.Monsters.AddMonsterCount(monster.UDID, egg.MonsterAmount);
+            Singleton.Database.Monsters.AddMonsterCount(monster.Name, egg.MonsterAmount);
 
-            Singleton.Database.Session.AddSessionToHistory(monster.UDID);
+            Singleton.Database.Session.AddSessionToHistory(monster.Name);
 
             if (debug) Debug.Log($"{monster.Name} spawned x{monster.Count}");
         }

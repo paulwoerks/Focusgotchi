@@ -14,7 +14,6 @@ namespace Game.Data
         public RaritySO Rarity => preset.Rarity;
         public string Name => preset.Name;
         public GameObject Prefab => preset.Prefab;
-        public string UDID => preset.UDID;
         public bool IsUnlocked => Count > 0;
         public bool CanEvolve => Count > 9;
         [SerializeField] private List<SessionData> sessionHistory = new();
@@ -23,7 +22,7 @@ namespace Game.Data
         public Monster(MonsterPresetSO preset, int amount = 0)
         {
             this.preset = preset;
-            monsterData = new(preset.UDID, amount);
+            monsterData = new(preset.Name, amount);
         }
         public void SetCount(int count) => monsterData.SetCount(count);
 

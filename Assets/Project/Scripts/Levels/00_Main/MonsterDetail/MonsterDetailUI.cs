@@ -31,7 +31,7 @@ namespace Game.Levels.Main
 
             for (int i = 0; i < 3; i++)
             {
-                Monster familyMember = Singleton.Database.Monsters.GetMonster(monster.Info.Family.Monsters[i].UDID);
+                Monster familyMember = Singleton.Database.Monsters.GetMonster(monster.Info.Family.Monsters[i].Name);
                 familyUI[i].SetUI(familyMember);
             }
         }

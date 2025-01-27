@@ -28,8 +28,8 @@ namespace Game.UI
 
         public void OnSelect()
         {
-            if (debug) Debug.Log("Monster " + monster.UDID + " selected");
-            OnMonsterSelected?.Invoke(monster.UDID);
+            if (debug) Debug.Log("Monster " + monster.Name + " selected");
+            OnMonsterSelected?.Invoke(monster.Name);
         }
     }
 }

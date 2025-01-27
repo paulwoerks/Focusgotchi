@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Data
@@ -6,14 +5,14 @@ namespace Game.Data
     [System.Serializable]
     public class MonsterData
     {
-        [SerializeField] private string udid;
+        [SerializeField] private string monsterName;
         [SerializeField] private int count;
-        public string UDID => udid;
+        public string Name => monsterName;
         public int Count => count;
 
-        public MonsterData(string udid, int count)
+        public MonsterData(string monsterName, int count)
         {
-            this.udid = udid;
+            this.monsterName = monsterName;
             this.count = count;
         }
         public void SetCount(int count) => this.count = count;
