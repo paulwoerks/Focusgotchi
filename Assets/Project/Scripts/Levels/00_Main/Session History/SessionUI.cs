@@ -10,7 +10,7 @@ namespace Game.Levels.Main
         [SerializeField] TextMeshProUGUI timestampText;
         [SerializeField] TextMeshProUGUI nameText;
         [SerializeField] TextMeshProUGUI durationText;
-        public void SetUI(SessionInfo info)
+        public void SetUI(SessionData info)
         {
             SetTimestamp(info.Timestamp);
             string sessionName = info.Name == "" ? "Session" : info.Name;

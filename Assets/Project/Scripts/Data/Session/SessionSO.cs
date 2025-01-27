@@ -10,22 +10,29 @@ namespace Game.Data
         [SerializeField] bool debug;
 
         [Header("Stats")]
-        [SerializeField] SessionInfo info = new("", 0, DateTime.Now.ToString(), "");
-        [SerializeField] List<SessionInfo> sessionHistory = new();
+
+        [SerializeField] private string sessionName;
+        [SerializeField] int duration;
+        [SerializeField] DateTime timestamp;
         [SerializeField] private Egg egg = new();
-        public SessionInfo Info => info;
+        [SerializeField] List<SessionData> sessionHistory = new();
         public Egg Egg => egg;
-        public List<SessionInfo> SessionHistory => sessionHistory;
+        public int Duration => duration;
+        public List<SessionData> SessionHistory => sessionHistory;
 
         [Header("Broadcasting on ...")]
         [SerializeField] StringEventSO OnRaritySet;
         [SerializeField] IntEventSO OnUpgradeSlotsSet;
 
-        public void SetName(string sessionName) => info.SetName(sessionName);
-        public void SetDuration(int duration) => info.SetDuration(duration);
-        public void SetTimeStamp() => info.SetTimeStamp();
-        public void SetSessionHistory(List<SessionInfo> sessionHistory) => this.sessionHistory = sessionHistory;
-        public void AddSessionToHistory() => sessionHistory.Add(info);
+        public void SetName(string sessionName) => this.sessionName = sessionName;
+        public void SetDuration(int duration) => this.duration = duration;
+        public void SetSessionHistory(List<SessionData> sessionHistory) => this.sessionHistory = sessionHistory;
+        public void AddSessionToHistory(string udid)
+        {
+            timestamp = DateTime.Now;
+            SessionData data = new(sessionName, duration, timestamp.ToString(), udid, egg.MonsterAmount);
+            sessionHistory.Add(data);
+        }
         public void SetPreset(EggPresetSO preset)
         {
             if (egg.Preset == preset) return;

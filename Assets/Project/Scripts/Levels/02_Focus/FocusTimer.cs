@@ -37,7 +37,7 @@ namespace Game.Levels.Focus
         void Start()
         {
             Pause(false);
-            startTimeInSeconds = Singleton.Database.Session.Info.Duration * 60;
+            startTimeInSeconds = Singleton.Database.Session.Duration * 60;
             timeLeftInSeconds = startTimeInSeconds;
 
             if (timeLeftInSeconds > 0) ReduceTime();

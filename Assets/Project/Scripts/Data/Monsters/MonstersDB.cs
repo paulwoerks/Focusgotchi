@@ -47,6 +47,18 @@ namespace Game.Data
         #region Getters
         public Monster GetMonster(string UDID) => udidDictionary[UDID];
         public List<Monster> GetAllMonsters() => allMonsters;
+        public List<Monster> GetMonstersUnlocked()
+        {
+            List<Monster> monstersUnlocked = new();
+            foreach (Monster monster in allMonsters)
+            {
+                if (monster.IsUnlocked)
+                {
+                    monstersUnlocked.Add(monster);
+                }
+            }
+            return monstersUnlocked;
+        }
         public List<Monster> GetMonstersOfType(RaritySO rarity, int stage, bool unlockedMonstersOnly)
         {
             List<Monster> monstersOfRarity = new();

@@ -45,8 +45,7 @@ namespace Game.Levels.CollectMonster
 
             Singleton.Database.Monsters.AddMonsterCount(monster.UDID, egg.MonsterAmount);
 
-            Singleton.Database.Session.Info.SetUDID(monster.UDID);
-            Singleton.Database.Session.AddSessionToHistory();
+            Singleton.Database.Session.AddSessionToHistory(monster.UDID);
 
             if (debug) Debug.Log($"{monster.Name} spawned x{monster.Count}");
         }

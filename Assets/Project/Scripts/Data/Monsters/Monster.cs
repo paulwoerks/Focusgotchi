@@ -11,15 +11,14 @@ namespace Game.Data
         [SerializeField] private MonsterData monsterData;
         public MonsterPresetSO Info => preset;
         public int Count => monsterData.Count;
-        public MonsterData Data => monsterData;
         public RaritySO Rarity => preset.Rarity;
         public string Name => preset.Name;
         public GameObject Prefab => preset.Prefab;
         public string UDID => preset.UDID;
         public bool IsUnlocked => Count > 0;
         public bool CanEvolve => Count > 9;
-        [SerializeField] private List<SessionInfo> sessions = new();
-        public List<SessionInfo> Sessions => sessions;
+        [SerializeField] private List<SessionData> sessionHistory = new();
+        public List<SessionData> SessionHistory => sessionHistory;
 
         public Monster(MonsterPresetSO preset, int amount = 0)
         {
@@ -30,11 +29,11 @@ namespace Game.Data
 
         public void AddCount(int amount) => monsterData.AddCount(amount);
 
-        public void AddSession(SessionInfo session)
+        public void AddSession(SessionData session)
         {
-            if (sessions.Contains(session)) return;
-            sessions.Add(session);
+            if (sessionHistory.Contains(session)) return;
+            sessionHistory.Add(session);
         }
-        public void SetSessions(List<SessionInfo> sessions) => this.sessions = sessions;
+        public void SetSessions(List<SessionData> sessions) => this.sessionHistory = sessions;
     }
 }

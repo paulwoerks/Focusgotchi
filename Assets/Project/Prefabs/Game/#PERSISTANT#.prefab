@@ -11531,7 +11531,7 @@ GameObject:
   - component: {fileID: 4570332639849348798}
   - component: {fileID: 8876999782079943392}
   m_Layer: 0
-  m_Name: SaveFileHandler
+  m_Name: SaveGameHandler
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
