@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Wolves_02_Wolvarok
   m_EditorClassIdentifier: 
   monsterName: Wolvarok
-  rarity: {fileID: 0}
+  rarity: {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
+  family: {fileID: 11400000, guid: 6648cbade63d745ce8b23cfc24a77814, type: 2}
   visual: {fileID: 7384606776618883175, guid: 49c87ab2cbd434d11938553302443580, type: 3}
   icon: {fileID: 21300000, guid: 752242715c0e0419584048cd0e645000, type: 3}
-  uniqueID: a6a8c908-e8d7-4fae-8d34-a283db0b9188
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

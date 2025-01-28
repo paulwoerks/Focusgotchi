@@ -854,6 +854,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 314508492}
+  - component: {fileID: 314508493}
+  - component: {fileID: 314508494}
   m_Layer: 6
   m_Name: MONSTERS
   m_TagString: Untagged
@@ -891,6 +893,31 @@ Transform:
   - {fileID: 1777624357}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0.73, z: 0}
+--- !u!114 &314508493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314508491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca62ba524a7b437187511d3f937afb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeScale: 1
+--- !u!114 &314508494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314508491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c7794d3aef444f078abc3d56bc0cbe1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &359934901 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7040595329731422614, guid: 8a0c3f985aa574f4182da32318f67364,
@@ -1168,8 +1195,12 @@ MonoBehaviour:
   rotationRate: 20
   allowXRotation: 1
   allowYRotation: 1
+  allowZRotation: 0
   invertX: 0
   invertY: 0
+  invertZ: 0
+  lockFirstAxis: 1
+  deadZoneThreshold: 2
   target: {fileID: 314508492}
 --- !u!1001 &855181175
 PrefabInstance:
@@ -2825,7 +2856,7 @@ PrefabInstance:
     - target: {fileID: 5256822711450246251, guid: cd1b1c9d253bc45b78e3a8627f1e40e8,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5256822711450246253, guid: cd1b1c9d253bc45b78e3a8627f1e40e8,
         type: 3}

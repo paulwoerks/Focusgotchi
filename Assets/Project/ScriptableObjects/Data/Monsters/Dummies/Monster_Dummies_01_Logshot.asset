@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dummies_01_Logshot
   m_EditorClassIdentifier: 
   monsterName: Logshot
-  rarity: {fileID: 0}
+  rarity: {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
+  family: {fileID: 11400000, guid: 9fbcd579d9cbf4105b1521d09df0a21b, type: 2}
   visual: {fileID: 1634578870068016465, guid: edba533012f2d47779e62205beacbc25, type: 3}
   icon: {fileID: 21300000, guid: db0eff48c78104202baa87eec0f20ca2, type: 3}
-  uniqueID: ce383ed6-3c82-483d-90b6-ee3830ebb781
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

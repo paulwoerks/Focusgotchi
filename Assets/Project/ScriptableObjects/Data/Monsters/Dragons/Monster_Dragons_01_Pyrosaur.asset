@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dragons_01_Pyrosaur
   m_EditorClassIdentifier: 
   monsterName: Pyrosaur
-  rarity: {fileID: 0}
+  rarity: {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}
+  family: {fileID: 11400000, guid: 15e4db09dc3f0444abe766383f0c6b25, type: 2}
   visual: {fileID: 3164975931680646784, guid: 7c4dcb19e3c3e4c1291d63b493f932c9, type: 3}
   icon: {fileID: 21300000, guid: 9444a59d5affd42d8aa738edf0b4c029, type: 3}
-  uniqueID: 0c5c466d-badb-4437-ae83-05b4545d48df
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

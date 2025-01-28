@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Snakes_00_Sniggle
   m_EditorClassIdentifier: 
   monsterName: Sniggle
-  rarity: {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}
+  rarity: {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
+  family: {fileID: 11400000, guid: edd92e03a069f4db2a0b77458664876e, type: 2}
   visual: {fileID: 8760651654182607254, guid: 102915514830d4ffc9929b0b6b827f59, type: 3}
   icon: {fileID: 21300000, guid: 9983beb7c29394c9e9223e98a858c85a, type: 3}
-  uniqueID: 2853d4d2-2341-4245-8a3b-4a59b9b841a2
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

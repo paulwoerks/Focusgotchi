@@ -44,6 +44,17 @@ namespace Game.Management.Pooling
         }
 
         ///<summary>
+        ///Despawn existing List of Instance of Prefab.
+        ///</summary>
+        public void Despawn(List<GameObject> instances, bool destroy = true)
+        {
+            foreach (GameObject instance in instances)
+            {
+                Despawn(instance, destroy);
+            }
+        }
+
+        ///<summary>
         ///Despawn existing Instance of Prefab.
         ///</summary>
         public void Despawn(GameObject instance, bool destroy = true)

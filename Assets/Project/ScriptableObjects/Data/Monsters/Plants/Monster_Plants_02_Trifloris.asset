@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Plants_02_Trifloris
   m_EditorClassIdentifier: 
   monsterName: Trifloris
-  rarity: {fileID: 0}
+  rarity: {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
+  family: {fileID: 11400000, guid: 7fb28dc64dcaf46b88caf9ecf146a827, type: 2}
   visual: {fileID: 7040595329731655094, guid: 8a0c3f985aa574f4182da32318f67364, type: 3}
   icon: {fileID: 21300000, guid: 2f77b647aef6243fa88ca0e0fad39de1, type: 3}
-  uniqueID: 5cee9115-7250-40cf-ba1c-351c3c073601
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

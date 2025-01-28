@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Dragons_02_Infernogon
   m_EditorClassIdentifier: 
   monsterName: Infernogon
-  rarity: {fileID: 0}
+  rarity: {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}
+  family: {fileID: 11400000, guid: 15e4db09dc3f0444abe766383f0c6b25, type: 2}
   visual: {fileID: 5256822711450246251, guid: cd1b1c9d253bc45b78e3a8627f1e40e8, type: 3}
   icon: {fileID: 21300000, guid: 6db73ea4fabd44b08953d9c895caf67c, type: 3}
-  uniqueID: cc8607b2-f9f3-42c2-a0ac-40a99bad5644
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

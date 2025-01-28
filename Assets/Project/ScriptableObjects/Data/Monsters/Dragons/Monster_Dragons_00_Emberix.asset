@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   monsterName: Emberix
   rarity: {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}
+  family: {fileID: 11400000, guid: 15e4db09dc3f0444abe766383f0c6b25, type: 2}
   visual: {fileID: 2930149526105423447, guid: 1903a2d14c1b1494faac0ac3f684a613, type: 3}
   icon: {fileID: 21300000, guid: 2be22a5f8e14d4eef868985e02975ed1, type: 3}
-  uniqueID: e3411dab-f660-4a91-87dd-caa131b83b76
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

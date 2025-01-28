@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Monster_Snakes_02_Malhydra
   m_EditorClassIdentifier: 
   monsterName: Malhydra
-  rarity: {fileID: 0}
+  rarity: {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
+  family: {fileID: 11400000, guid: edd92e03a069f4db2a0b77458664876e, type: 2}
   visual: {fileID: 8357062005112767896, guid: e8b303ec11ed040db8d4c5162b4c9cd3, type: 3}
   icon: {fileID: 21300000, guid: 30911cbb4f35f44f5b6971416aa49694, type: 3}
-  uniqueID: ea32a57a-e6bc-4de1-887f-12d33a7a6eab
+  backgroundSprite: {fileID: 21300000, guid: 03f0513cf9924497c8eb042e999d16dd, type: 3}

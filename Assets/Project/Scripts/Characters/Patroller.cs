@@ -73,7 +73,7 @@ namespace Game.Characters
             if (idleRoutine != null) return;
             isIdle = true;
             animator.SetBool(moveBool, false);
-            idleRoutine = StartCoroutine(IdleTimer());
+            if (gameObject.activeSelf && gameObject.activeInHierarchy) idleRoutine = StartCoroutine(IdleTimer());
 
             destination = transform.position + new Vector3(-1f, 0f, Random.Range(0.5f, 3f));
         }
