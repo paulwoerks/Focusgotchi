@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0417c69c8b95f426a9309d1bf2d57e09, type: 3}
   m_Name: Family_Wolves
   m_EditorClassIdentifier: 
+  familyName: Wolves
   rarity: {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
   monsters:
   - {fileID: 11400000, guid: ea018faa3e8d042469de7ef3ecc44ba4, type: 2}

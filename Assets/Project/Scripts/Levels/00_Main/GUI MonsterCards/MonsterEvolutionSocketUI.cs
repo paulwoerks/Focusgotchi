@@ -1,7 +1,9 @@
 using Game.Data;
 using Game.UI;
 using TMPro;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace Game.Levels.Main
@@ -12,16 +14,22 @@ namespace Game.Levels.Main
         [SerializeField] MonsterStageUI stageUI;
         [SerializeField] Image monsterIcon;
         [SerializeField] TextMeshProUGUI countText;
-        [SerializeField] GameObject unselectedVisuals;
-        [SerializeField] GameObject[] selectedVisuals;
-        [SerializeField] Image[] backgroundImages;
+        [SerializeField] GameObject selected;
+        string monsterName;
+
+        [Header("Broadcasting on ...")]
+        [SerializeField] StringEventSO OnSetMonsterSelected;
+
+        public void SetMonsterActive()
+        {
+            OnSetMonsterSelected?.Invoke(monsterName);
+        }
         public void SetMonster(Monster monster)
         {
+            monsterName = monster.Name;
             stageUI.SetStage(monster.Info.Stage);
-            countText.SetText($"{monster.Count}/10");
+            countText.SetText($"{monster.Count}/9");
             monsterIcon.sprite = monster.Info.Icon;
-            backgroundImages[0].color = monster.Rarity.Gradient.Top;
-            backgroundImages[1].color = monster.Rarity.Gradient.Bottom;
         }
 
         public void SetState(SelectionState state)
@@ -30,25 +38,13 @@ namespace Game.Levels.Main
             switch (state)
             {
                 case SelectionState.Unselected:
-                    unselectedVisuals?.SetActive(true);
-                    foreach (GameObject part in selectedVisuals)
-                    {
-                        part.SetActive(false);
-                    }
+                    selected?.SetActive(false);
                     break;
                 case SelectionState.Selected:
-                    foreach (GameObject part in selectedVisuals)
-                    {
-                        part.SetActive(true);
-                    }
-                    unselectedVisuals?.SetActive(false);
+                    selected?.SetActive(true);
                     break;
                 default:
-                    unselectedVisuals?.SetActive(false);
-                    foreach (GameObject part in selectedVisuals)
-                    {
-                        part.SetActive(false);
-                    }
+                    selected?.SetActive(false);
                     break;
             }
         }

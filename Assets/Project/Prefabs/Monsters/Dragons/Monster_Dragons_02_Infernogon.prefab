@@ -15,6 +15,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3319832262098260677, guid: 5aa274becdffa9c46b69f1cf98445a50,
         type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3319832262098260677, guid: 5aa274becdffa9c46b69f1cf98445a50,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3319832262098260677, guid: 5aa274becdffa9c46b69f1cf98445a50,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3319832262098260677, guid: 5aa274becdffa9c46b69f1cf98445a50,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: -0
       objectReference: {fileID: 0}
@@ -110,7 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a61fe87c23fcb400b988df2d999d7b11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  flexAnimation: Flex
+  enterAnimation: {fileID: 7400000, guid: 53221f7efd0ee8241b70958ee30d1340, type: 3}
   fxPrefab: {fileID: 0}
 --- !u!114 &1559695928820346811
 MonoBehaviour:
@@ -124,7 +139,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55939c62f8f0a453eb0e4400b76b51f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   targetRenderer: {fileID: 5256822711461745003}
 --- !u!137 &5256822711461745003 stripped
 SkinnedMeshRenderer:

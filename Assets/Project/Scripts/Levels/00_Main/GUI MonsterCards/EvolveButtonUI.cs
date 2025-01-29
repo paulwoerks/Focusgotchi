@@ -11,6 +11,8 @@ namespace Game.Levels.Main
         [SerializeField] Slider slider;
         [SerializeField] TextMeshProUGUI buttonText;
         [SerializeField] Button button;
+
+        [SerializeField] Image[] rarityColors;
         float finalValue;
         float currentValue;
 
@@ -20,11 +22,14 @@ namespace Game.Levels.Main
         public void SetMonster(Monster monster)
         {
             this.monster = monster;
-            finalValue = 1f - monster.Count / 10f;
+            finalValue = 1f - monster.Count / 9f;
             SetButtonText();
             button.interactable = canEvolve;
             currentValue = 1f;
             slider.value = 1f;
+
+            rarityColors[0].color = monster.Rarity.Gradient.Top;
+            rarityColors[1].color = monster.Rarity.Gradient.Bottom;
         }
 
         void Update()
@@ -45,7 +50,7 @@ namespace Game.Levels.Main
             }
             if (!canEvolve)
             {
-                buttonText.SetText($"{monster.Count}/10");
+                buttonText.SetText($"{monster.Count}/9");
             }
             else
             {

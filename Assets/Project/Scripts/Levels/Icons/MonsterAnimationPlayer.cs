@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
+using Game.Data;
+using Game.Management;
 
-namespace Game
+namespace Game.Levels.Icons
 {
     public class MonsterAnimationPlayer : MonoBehaviour
     {
+        [SerializeField] MonstersDB monstersDB;
         private AnimationClip[] animations; // Fetched animations (read-only in Inspector)
 
         [ShowInInspector, ValueDropdown("AvailableAnimations", IsUniqueList = true)]
@@ -23,26 +26,24 @@ namespace Game
         private GameObject activeMonster;
         private Animator activeAnimator;
 
-        void Start()
+        int activeIndex = 0;
+
+        void Awake()
         {
             foreach (Transform child in transform)
             {
-                if (!child.gameObject.activeSelf) continue;
-
-                if (activeMonster != null)
-                {
-                    child.gameObject.SetActive(false);
-                    continue;
-                }
-                activeMonster = child.gameObject;
+                child.gameObject.SetActive(false);
             }
+            SetMonsterActive(0);
+        }
 
-            if (activeMonster == null && transform.childCount > 0)
+        void SetMonsterActive(int index)
+        {
+            if (activeMonster != null)
             {
-                activeMonster = transform.GetChild(0).gameObject;
-                activeMonster.SetActive(true);
+                Singleton.Pooler.Despawn(activeMonster);
             }
-
+            activeMonster = Singleton.Pooler.Spawn(monstersDB.GetAllMonsters()[index].Prefab, transform.position, transform.rotation, transform);
             GetMonsterAnimations();
         }
 
@@ -58,46 +59,30 @@ namespace Game
             Debug.Log($"Playing animation: {animationToPlay.name}");
         }
 
-        [Button("Set Next Monster")]
+        [Button("Prev")]
+        void SetPreviousMonster()
+        {
+            int index = activeIndex - 1;
+            int monstersTotal = monstersDB.GetAllMonsters().Count;
+            if (index < 0)
+            {
+                index += monstersTotal;
+            }
+            index %= monstersTotal;
+            SetMonsterActive(index);
+        }
+
+        [Button("Next")]
         void SetNextMonster()
         {
-            List<GameObject> children = new();
-            foreach (Transform child in transform) children.Add(child.gameObject);
-
-            if (activeMonster == null && children.Count > 0)
+            int index = activeIndex + 1;
+            int monstersTotal = monstersDB.GetAllMonsters().Count;
+            if (index < 0)
             {
-                activeMonster = children[0];
-                activeMonster.SetActive(true);
-                GetMonsterAnimations();
-                return;
+                index += monstersTotal;
             }
-
-            bool setNextChildActive = false;
-            for (int i = 0; i < children.Count; i++)
-            {
-                if (children[i] == activeMonster)
-                {
-                    activeMonster.SetActive(false);
-                    setNextChildActive = true;
-                    continue;
-                }
-
-                if (setNextChildActive)
-                {
-                    activeMonster = children[i];
-                    activeMonster.SetActive(true);
-                    GetMonsterAnimations();
-                    return;
-                }
-            }
-
-            // Loop back to the first child if we reach the end
-            if (setNextChildActive && children.Count > 0)
-            {
-                activeMonster = children[0];
-                activeMonster.SetActive(true);
-                GetMonsterAnimations();
-            }
+            index %= monstersTotal;
+            SetMonsterActive(index);
         }
 
         void GetMonsterAnimations()

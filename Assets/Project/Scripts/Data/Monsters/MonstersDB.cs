@@ -113,12 +113,20 @@ namespace Game.Data
         {
             Monster monster = nameDictionary[monsterName];
             monster.SetCount(count);
+            if (monster.Count > 0 && !monster.IsUnlocked)
+            {
+                monster.SetUnlocked(true);
+            }
             UpdateEvolvableMonsters(monster);
         }
         public void AddMonsterCount(string monsterName, int count)
         {
             Monster monster = nameDictionary[monsterName];
-            nameDictionary[monsterName].AddCount(count);
+            monster.AddCount(count);
+            if (monster.Count > 0 && !monster.IsUnlocked)
+            {
+                monster.SetUnlocked(true);
+            }
             UpdateEvolvableMonsters(monster);
         }
 

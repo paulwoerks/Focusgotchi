@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0417c69c8b95f426a9309d1bf2d57e09, type: 3}
   m_Name: Family_Plants
   m_EditorClassIdentifier: 
+  familyName: Plants
   rarity: {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
   monsters:
   - {fileID: 11400000, guid: df8a1bbeef3f848998840f37ef4fbcdc, type: 2}

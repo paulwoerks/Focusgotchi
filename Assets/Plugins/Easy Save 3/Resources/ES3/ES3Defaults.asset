@@ -45,6 +45,7 @@ MonoBehaviour:
     - Game.FX
     - Game.Levels.CollectMonster
     - Game.Levels.Focus
+    - Game.Levels.Icons
     - Game.Levels.Main
     - Game.Levels.Timer
     - Game.Management

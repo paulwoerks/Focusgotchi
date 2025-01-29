@@ -1,11 +1,12 @@
 using Game.Data;
+using Game.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Levels.Main
 {
-    public class MonsterCardUI : MonoBehaviour, IMonsterSettable, ISelectable
+    public class MonsterCardUI : MonoBehaviour, IMonsterSettable
     {
         [SerializeField] SelectionState selectionState;
         [SerializeField] Image monsterImage;
@@ -13,9 +14,8 @@ namespace Game.Levels.Main
         [SerializeField] TextMeshProUGUI nameText;
         [SerializeField] TextMeshProUGUI rarityText;
         [SerializeField] TextMeshProUGUI countText;
-        [SerializeField] GameObject[] stageIcons;
-
-        [SerializeField] GameObject[] selectionStates;
+        [SerializeField] RectTransform countFrame;
+        [SerializeField] MonsterStageUI stageUI;
 
         [SerializeField] StringEventSO OnSetMonsterOverviewUI;
 
@@ -29,63 +29,14 @@ namespace Game.Levels.Main
             nameText.SetText(monster.Name);
             rarityText.SetText(monster.Rarity.Name);
             countText.SetText(monster.Count.ToString());
-            SetStageIcons();
-        }
-
-        void SetStageIcons()
-        {
-            for (int i = 0; i < stageIcons.Length; i++)
-            {
-                stageIcons[i].SetActive(i <= monster.Info.Stage);
-            }
-        }
-
-        public void SetState(SelectionState state)
-        {
-            this.selectionState = state;
-            ApplySelectionState();
-        }
-
-        void ApplySelectionState()
-        {
-            switch (selectionState)
-            {
-                case SelectionState.None:
-                    selectionStates[0].SetActive(false);
-                    selectionStates[1].SetActive(false);
-                    break;
-                case SelectionState.Selected:
-                    selectionStates[0].SetActive(true);
-                    selectionStates[1].SetActive(false);
-                    break;
-                case SelectionState.Unselected:
-                    selectionStates[0].SetActive(false);
-                    selectionStates[1].SetActive(false);
-                    break;
-            }
+            int countFrameWidth = monster.Count > 9 ? 140 : 120;
+            countFrame.sizeDelta = new Vector2(countFrameWidth, countFrame.sizeDelta.y);
+            stageUI.SetStage(monster.Info.Stage);
         }
 
         public void SetMonsterOverviewUI()
         {
             OnSetMonsterOverviewUI?.Invoke(monster.Name);
-        }
-
-        public void SetState_Selected()
-        {
-            selectionStates[0].SetActive(true);
-            selectionStates[1].SetActive(false);
-        }
-
-        public void SetState_Unselected()
-        {
-            selectionStates[0].SetActive(false);
-            selectionStates[1].SetActive(false);
-        }
-
-        public void SetState_Neutral()
-        {
-            selectionStates[0].SetActive(false);
-            selectionStates[1].SetActive(false);
         }
     }
 }

@@ -15,6 +15,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 955717841895351523, guid: f8b62f332c9589e4e847b449066a2967,
         type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 955717841895351523, guid: f8b62f332c9589e4e847b449066a2967,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 955717841895351523, guid: f8b62f332c9589e4e847b449066a2967,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 955717841895351523, guid: f8b62f332c9589e4e847b449066a2967,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -63,6 +78,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1056598032475004340, guid: f8b62f332c9589e4e847b449066a2967,
+        type: 3}
+      propertyPath: enterAnimation
+      value: 
+      objectReference: {fileID: 7400000, guid: 860a949fa42b2534fbc0f9d6ff34245e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -90,7 +110,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55939c62f8f0a453eb0e4400b76b51f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   targetRenderer: {fileID: 2930149526110630741}
 --- !u!137 &2930149526110630741 stripped
 SkinnedMeshRenderer:

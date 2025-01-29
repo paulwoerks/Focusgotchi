@@ -5,7 +5,7 @@ namespace Game.Characters
 {
     public class Poser : MonoBehaviour
     {
-        [SerializeField] string flexAnimation = "Flex";
+        [SerializeField] AnimationClip enterAnimation;
         [SerializeField] GameObject fxPrefab;
         GameObject fx;
         Animator animator;
@@ -23,7 +23,7 @@ namespace Game.Characters
         {
             if (isPosing)
             {
-                animator.SetTrigger(flexAnimation);
+                animator.Play(enterAnimation.name);
 
                 if (fxPrefab != null) fx = Singleton.Pooler.Spawn(fxPrefab, transform.position, Quaternion.identity);
             }

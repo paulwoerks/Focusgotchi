@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Game.Characters;
 using Game.Data;
 using Game.Management;
+using Game.Management.Pooling;
 using Game.UI;
 using TMPro;
 using UnityEngine;
@@ -13,6 +15,7 @@ namespace Game.Levels.Main
     {
         [SerializeField] Color monsterLockedColor = Color.black;
         [SerializeField] TextMeshProUGUI nameText;
+        [SerializeField] TextMeshProUGUI familyText;
         [SerializeField] MonsterStageUI stageUI;
         [SerializeField] RarityTextUI rarityUI;
         [SerializeField] EvolveButtonUI evolveButtonUI;
@@ -34,11 +37,16 @@ namespace Game.Levels.Main
 
         Vector3 defaultMonsterHolderRotation = new Vector3(0f, 45f, 0f);
 
-        public void SetUI(string monsterName)
+        void OnEnable()
         {
             monsterHolder.rotation = Quaternion.Euler(defaultMonsterHolderRotation);
+        }
+
+        public void SetUI(string monsterName)
+        {
             activeMonster = Singleton.Database.Monsters.GetMonster(monsterName);
             nameText.SetText(activeMonster.Name);
+            familyText.SetText(activeMonster.Info.Family.Name);
             stageUI.SetStage(activeMonster.Info.Stage);
             rarityUI.SetRarity(activeMonster.Rarity.Name);
             SpawnModel();
@@ -48,6 +56,7 @@ namespace Game.Levels.Main
                 colorChanger.SetColor(monsterLockedColor);
                 colorChanger.SetTexture(null);
             }
+            monsterModel.GetComponent<Poser>().SetPosing(true);
             SpawnEvolutionSockets();
             evolveButtonUI.SetMonster(activeMonster);
 
@@ -130,7 +139,11 @@ namespace Game.Levels.Main
 
         public void EvolveMonster()
         {
-            throw new NotImplementedException();
+            if (activeMonster.Count < 9) { throw new Exception("Count < 9"); }
+            activeMonster.ReduceCount(9);
+            string nextEvolution = familyMembers[activeMonster.Info.Stage + 1].Name;
+            Singleton.Database.Monsters.AddMonsterCount(nextEvolution, 1);
+            SpawnEvolutionSockets();
         }
     }
 }
