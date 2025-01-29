@@ -1,21 +1,27 @@
+using System;
 using System.Collections.Generic;
 using Game.Data;
 using Game.Management;
 using Game.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.Levels.Main
 {
     public class MonsterScreenUI : MonoBehaviour
     {
+        [SerializeField] Color monsterLockedColor = Color.black;
         [SerializeField] TextMeshProUGUI nameText;
         [SerializeField] MonsterStageUI stageUI;
         [SerializeField] RarityTextUI rarityUI;
+        [SerializeField] EvolveButtonUI evolveButtonUI;
         [SerializeField] Transform monsterHolder;
         [SerializeField] GameObject socketUnlockedPrefab;
         [SerializeField] GameObject socketLockedPrefab;
         [SerializeField] Transform socketParent;
+
+        [SerializeField] Button[] switchMonsterButtons;
 
         List<GameObject> sockets = new();
         private GameObject monsterModel;
@@ -24,14 +30,28 @@ namespace Game.Levels.Main
 #endif
         private Monster activeMonster;
 
+        MonsterPresetSO[] familyMembers;
+
+        Vector3 defaultMonsterHolderRotation = new Vector3(0f, 45f, 0f);
+
         public void SetUI(string monsterName)
         {
+            monsterHolder.rotation = Quaternion.Euler(defaultMonsterHolderRotation);
             activeMonster = Singleton.Database.Monsters.GetMonster(monsterName);
             nameText.SetText(activeMonster.Name);
             stageUI.SetStage(activeMonster.Info.Stage);
             rarityUI.SetRarity(activeMonster.Rarity.Name);
             SpawnModel();
+            if (!activeMonster.IsUnlocked)
+            {
+                MonsterColorChanger colorChanger = monsterModel.GetComponent<MonsterColorChanger>();
+                colorChanger.SetColor(monsterLockedColor);
+                colorChanger.SetTexture(null);
+            }
             SpawnEvolutionSockets();
+            evolveButtonUI.SetMonster(activeMonster);
+
+            SetFamilyMemberButtons();
         }
 
         void SpawnModel()
@@ -50,12 +70,8 @@ namespace Game.Levels.Main
                 Singleton.Pooler.Despawn(sockets);
                 sockets.Clear();
             }
-            foreach (Transform child in socketParent)
-            {
-                child.gameObject.SetActive(false);
-            }
 
-            MonsterPresetSO[] familyMembers = activeMonster.Info.Family.Monsters;
+            familyMembers = activeMonster.Info.Family.Monsters;
 
             foreach (MonsterPresetSO monsterInfo in familyMembers)
             {
@@ -64,22 +80,57 @@ namespace Game.Levels.Main
 
                 if (monster.IsUnlocked)
                 {
-                    socket = Singleton.Pooler.Spawn(socketUnlockedPrefab, socketParent.position, Quaternion.identity, socketParent);
+                    socket = Singleton.Pooler.Spawn(socketUnlockedPrefab, socketParent.position, socketParent.rotation, socketParent);
                     SelectionState state = monster.Equals(activeMonster) ? SelectionState.Selected : SelectionState.Unselected;
-                    socket.GetComponent<IMonsterSettable>().SetUI(monster);
+                    socket.GetComponent<IMonsterSettable>().SetMonster(monster);
                     socket.GetComponent<ISelectable>().SetState(state);
                 }
                 else
                 {
-                    socket = Singleton.Pooler.Spawn(socketLockedPrefab, socketParent.position, Quaternion.identity, socketParent);
-                    socket.GetComponent<MonsterStageUI>().SetStage(monster.Info.Stage);
+                    socket = Singleton.Pooler.Spawn(socketLockedPrefab, socketParent.position, socketParent.rotation, socketParent);
                     socket.SetActive(true);
+                    bool isActiveMonster = monsterInfo.Name == activeMonster.Name;
+                    socket.GetComponent<MonsterEvolutionSocketLockedUI>().SetActive(isActiveMonster);
                 }
-
+                socket.GetComponent<IMonsterSettable>().SetMonster(monster);
 
                 sockets.Add(socket);
                 socket.transform.localScale = Vector3.one;
             }
+        }
+
+        void SetFamilyMemberButtons()
+        {
+            int stage = activeMonster.Info.Stage;
+
+            bool hasPreviousMonster = stage > 0;
+            switchMonsterButtons[0].interactable = hasPreviousMonster;
+
+            bool hasNextMonster = stage < familyMembers.Length - 1;
+            switchMonsterButtons[1].interactable = hasNextMonster;
+        }
+
+        public void SetPreviousMonter()
+        {
+            if (familyMembers == null) return;
+            int previousStage = activeMonster.Info.Stage - 1;
+            if (previousStage < 0) return;
+            string previousName = familyMembers[previousStage].Name;
+            SetUI(previousName);
+        }
+
+        public void SetNextMonter()
+        {
+            if (familyMembers == null) return;
+            int nextStage = activeMonster.Info.Stage + 1;
+            if (nextStage >= familyMembers.Length) return;
+            string nextName = familyMembers[activeMonster.Info.Stage + 1].Name;
+            SetUI(nextName);
+        }
+
+        public void EvolveMonster()
+        {
+            throw new NotImplementedException();
         }
     }
 }

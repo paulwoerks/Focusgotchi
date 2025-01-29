@@ -95,6 +95,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 3226510519390662037}
+    - targetCorrespondingSourceObject: {fileID: 4707392404464825594, guid: db3eb18d719b05b44bc17972989753e1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5905924004285382928}
   m_SourcePrefab: {fileID: 100100000, guid: db3eb18d719b05b44bc17972989753e1, type: 3}
 --- !u!1 &8760651654182607254 stripped
 GameObject:
@@ -127,4 +131,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   flexAnimation: Flex
-  fxPrefab: {fileID: 0}
+  fxPrefab: {fileID: 8760651654182607296}
+--- !u!114 &5905924004285382928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8760651654182607254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55939c62f8f0a453eb0e4400b76b51f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
+  targetRenderer: {fileID: 8760651654185784466}
+--- !u!1 &8760651654182607296 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4707392404464825516, guid: db3eb18d719b05b44bc17972989753e1,
+    type: 3}
+  m_PrefabInstance: {fileID: 4089288459255115116}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &8760651654185784466 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4707392404468005374, guid: db3eb18d719b05b44bc17972989753e1,
+    type: 3}
+  m_PrefabInstance: {fileID: 4089288459255115116}
+  m_PrefabAsset: {fileID: 0}

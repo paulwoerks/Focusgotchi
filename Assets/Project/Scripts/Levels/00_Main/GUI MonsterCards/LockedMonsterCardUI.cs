@@ -5,6 +5,6 @@ namespace Game.Levels.Main
 {
     public class LockedMonsterCardUI : MonoBehaviour, IMonsterSettable
     {
-        public void SetUI(Monster monster) { }
+        public void SetMonster(Monster monster) { }
     }
 }

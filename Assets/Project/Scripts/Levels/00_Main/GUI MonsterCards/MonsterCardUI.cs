@@ -21,7 +21,7 @@ namespace Game.Levels.Main
 
         Monster monster;
 
-        public void SetUI(Monster monster)
+        public void SetMonster(Monster monster)
         {
             this.monster = monster;
             monsterImage.sprite = monster.Info.Icon;

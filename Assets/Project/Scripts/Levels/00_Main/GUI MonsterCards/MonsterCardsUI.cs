@@ -19,7 +19,6 @@ namespace Game.UI
         [SerializeField] GameObject cardLockedPrefab;
         List<GameObject> cards = new();
         [SerializeField] Transform parent;
-
         Coroutine spawnRoutine;
 
         void OnEnable()
@@ -69,7 +68,7 @@ namespace Game.UI
             {
                 card = Singleton.Pooler.Spawn(cardLockedPrefab, transform.position, Quaternion.identity, parent);
             }
-            card.GetComponent<IMonsterSettable>().SetUI(monster);
+            card.GetComponent<IMonsterSettable>().SetMonster(monster);
 
             if (card.TryGetComponent(out ISelectable selectable))
             {

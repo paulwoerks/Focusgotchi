@@ -13,8 +13,9 @@ namespace Game.Levels.Main
         [SerializeField] Image monsterIcon;
         [SerializeField] TextMeshProUGUI countText;
         [SerializeField] GameObject unselectedVisuals;
+        [SerializeField] GameObject[] selectedVisuals;
         [SerializeField] Image[] backgroundImages;
-        public void SetUI(Monster monster)
+        public void SetMonster(Monster monster)
         {
             stageUI.SetStage(monster.Info.Stage);
             countText.SetText($"{monster.Count}/10");
@@ -29,10 +30,25 @@ namespace Game.Levels.Main
             switch (state)
             {
                 case SelectionState.Unselected:
-                    unselectedVisuals.SetActive(true);
+                    unselectedVisuals?.SetActive(true);
+                    foreach (GameObject part in selectedVisuals)
+                    {
+                        part.SetActive(false);
+                    }
+                    break;
+                case SelectionState.Selected:
+                    foreach (GameObject part in selectedVisuals)
+                    {
+                        part.SetActive(true);
+                    }
+                    unselectedVisuals?.SetActive(false);
                     break;
                 default:
-                    unselectedVisuals.SetActive(false);
+                    unselectedVisuals?.SetActive(false);
+                    foreach (GameObject part in selectedVisuals)
+                    {
+                        part.SetActive(false);
+                    }
                     break;
             }
         }

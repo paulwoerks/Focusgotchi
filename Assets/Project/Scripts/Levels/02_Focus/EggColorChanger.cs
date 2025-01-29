@@ -13,7 +13,7 @@ namespace Game.Levels.Focus
 
         public void SetRenderer(GameObject target)
         {
-            targetRenderer = target.GetComponent<MaterialBlinker>().Renderer;
+            targetRenderer ??= target.GetComponent<MaterialBlinker>().Renderer;
             SetTimerColor();
         }
 

@@ -4,6 +4,6 @@ namespace Game.Levels.Main
 {
     public interface IMonsterSettable
     {
-        public void SetUI(Monster monster);
+        public void SetMonster(Monster monster);
     }
 }

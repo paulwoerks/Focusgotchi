@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 4744564874646842726}
   - component: {fileID: 7953730556041353139}
   - component: {fileID: 5872216531586514758}
-  - component: {fileID: 6771202262448000726}
+  - component: {fileID: 3634004172916124637}
   m_Layer: 5
   m_Name: LockedEvolutionSocketUI
   m_TagString: Untagged
@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
---- !u!114 &6771202262448000726
+--- !u!114 &3634004172916124637
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -177,13 +177,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 494343176410476985}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e1cf1598a3954e64bdeba2f43baa578, type: 3}
+  m_Script: {fileID: 11500000, guid: 5fd8c3bc73e9c45dd86a61984a6f0a03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stars:
-  - {fileID: 8532535509683030032}
-  - {fileID: 7823564652859508818}
-  - {fileID: 23518411408135556}
+  stageUI: {fileID: 1197800186561325156}
+  monsterIcon: {fileID: 2988600557983573013}
+  sepiaMaterial: {fileID: 2100000, guid: 27d514ea6318a430993e29154f282649, type: 2}
 --- !u!1 &3511402158056821046
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,8 +217,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -100}
+  m_AnchoredPosition: {x: 0, y: 15}
+  m_SizeDelta: {x: 0, y: -70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4013109738685891626
 CanvasRenderer:
@@ -241,7 +240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 27d514ea6318a430993e29154f282649, type: 2}
   m_Color: {r: 0.6392157, g: 0.56078434, b: 0.52156866, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -249,7 +248,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 15f649e8f23314a72a516901b7f4403a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6db73ea4fabd44b08953d9c895caf67c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -480,6 +479,7 @@ GameObject:
   - component: {fileID: 2017029204861339213}
   - component: {fileID: 7754424155382066893}
   - component: {fileID: 4009291261252705983}
+  - component: {fileID: 1197800186561325156}
   m_Layer: 5
   m_Name: Stage
   m_TagString: Untagged
@@ -543,6 +543,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1197800186561325156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8436058589137973481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e1cf1598a3954e64bdeba2f43baa578, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stars:
+  - {fileID: 8532535509683030032}
+  - {fileID: 7823564652859508818}
+  - {fileID: 23518411408135556}
 --- !u!1 &8532535509683030032
 GameObject:
   m_ObjectHideFlags: 0
