@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using Game.Characters;
 using Game.Data;
 using Game.Management;
-using Game.Management.Pooling;
 using Game.UI;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Game.Levels.Main
 {
@@ -15,18 +13,14 @@ namespace Game.Levels.Main
     {
         [SerializeField] Color monsterLockedColor = Color.black;
         [SerializeField] TextMeshProUGUI nameText;
-        [SerializeField] TextMeshProUGUI familyText;
-        [SerializeField] MonsterStageUI stageUI;
         [SerializeField] RarityTextUI rarityUI;
+        [SerializeField] MonsterStageIndicatorUI[] sockets;
         [SerializeField] EvolveButtonUI evolveButtonUI;
         [SerializeField] Transform monsterHolder;
-        [SerializeField] GameObject socketUnlockedPrefab;
-        [SerializeField] GameObject socketLockedPrefab;
         [SerializeField] Transform socketParent;
 
-        [SerializeField] Button[] switchMonsterButtons;
+        [SerializeField] GameObject[] switchMonsterButtons;
 
-        List<GameObject> sockets = new();
         private GameObject monsterModel;
 #if UNITY_EDITOR
         [SerializeField] private GameObject mockupMonsters;
@@ -46,8 +40,6 @@ namespace Game.Levels.Main
         {
             activeMonster = Singleton.Database.Monsters.GetMonster(monsterName);
             nameText.SetText(activeMonster.Name);
-            familyText.SetText(activeMonster.Info.Family.Name);
-            stageUI.SetStage(activeMonster.Info.Stage);
             rarityUI.SetRarity(activeMonster.Rarity.Name);
             SpawnModel();
             if (!activeMonster.IsUnlocked)
@@ -74,37 +66,20 @@ namespace Game.Levels.Main
 
         void SpawnEvolutionSockets()
         {
-            if (sockets.Count > 0)
-            {
-                Singleton.Pooler.Despawn(sockets);
-                sockets.Clear();
-            }
-
             familyMembers = activeMonster.Info.Family.Monsters;
 
-            foreach (MonsterPresetSO monsterInfo in familyMembers)
+            for (int i = 0; i < 3; i++)
             {
-                Monster monster = Singleton.Database.Monsters.GetMonster(monsterInfo.Name);
-                GameObject socket;
-
-                if (monster.IsUnlocked)
+                Monster monster = Singleton.Database.Monsters.GetMonster(familyMembers[i].Name);
+                sockets[i].SetMonster(monster);
+                if (monster == activeMonster)
                 {
-                    socket = Singleton.Pooler.Spawn(socketUnlockedPrefab, socketParent.position, socketParent.rotation, socketParent);
-                    SelectionState state = monster.Equals(activeMonster) ? SelectionState.Selected : SelectionState.Unselected;
-                    socket.GetComponent<IMonsterSettable>().SetMonster(monster);
-                    socket.GetComponent<ISelectable>().SetState(state);
+                    sockets[i].SetState(SelectionState.Selected);
                 }
                 else
                 {
-                    socket = Singleton.Pooler.Spawn(socketLockedPrefab, socketParent.position, socketParent.rotation, socketParent);
-                    socket.SetActive(true);
-                    bool isActiveMonster = monsterInfo.Name == activeMonster.Name;
-                    socket.GetComponent<MonsterEvolutionSocketLockedUI>().SetActive(isActiveMonster);
+                    sockets[i].SetState(SelectionState.Unselected);
                 }
-                socket.GetComponent<IMonsterSettable>().SetMonster(monster);
-
-                sockets.Add(socket);
-                socket.transform.localScale = Vector3.one;
             }
         }
 
@@ -113,10 +88,10 @@ namespace Game.Levels.Main
             int stage = activeMonster.Info.Stage;
 
             bool hasPreviousMonster = stage > 0;
-            switchMonsterButtons[0].interactable = hasPreviousMonster;
+            switchMonsterButtons[0].SetActive(hasPreviousMonster);
 
             bool hasNextMonster = stage < familyMembers.Length - 1;
-            switchMonsterButtons[1].interactable = hasNextMonster;
+            switchMonsterButtons[1].SetActive(hasNextMonster);
         }
 
         public void SetPreviousMonter()

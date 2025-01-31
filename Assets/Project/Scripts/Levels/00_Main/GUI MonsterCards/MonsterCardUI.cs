@@ -1,5 +1,4 @@
 using Game.Data;
-using Game.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,15 +7,12 @@ namespace Game.Levels.Main
 {
     public class MonsterCardUI : MonoBehaviour, IMonsterSettable
     {
-        [SerializeField] SelectionState selectionState;
         [SerializeField] Image monsterImage;
-        [SerializeField] Image monsterBackground;
+        [SerializeField] Image[] gradients;
+        [SerializeField] Image background;
         [SerializeField] TextMeshProUGUI nameText;
-        [SerializeField] TextMeshProUGUI rarityText;
         [SerializeField] TextMeshProUGUI countText;
-        [SerializeField] RectTransform countFrame;
-        [SerializeField] MonsterStageUI stageUI;
-
+        [SerializeField] TextMeshProUGUI stageText;
         [SerializeField] StringEventSO OnSetMonsterOverviewUI;
 
         Monster monster;
@@ -25,13 +21,14 @@ namespace Game.Levels.Main
         {
             this.monster = monster;
             monsterImage.sprite = monster.Info.Icon;
-            monsterBackground.sprite = monster.Info.BackgroundSprite;
+            foreach (Image gradient in gradients)
+            {
+                gradient.color = monster.Rarity.Gradient.Bottom;
+            }
+            background.color = monster.Rarity.Gradient.Top;
             nameText.SetText(monster.Name);
-            rarityText.SetText(monster.Rarity.Name);
             countText.SetText(monster.Count.ToString());
-            int countFrameWidth = monster.Count > 9 ? 140 : 120;
-            countFrame.sizeDelta = new Vector2(countFrameWidth, countFrame.sizeDelta.y);
-            stageUI.SetStage(monster.Info.Stage);
+            stageText.SetText((monster.Info.Stage + 1).ToString());
         }
 
         public void SetMonsterOverviewUI()
