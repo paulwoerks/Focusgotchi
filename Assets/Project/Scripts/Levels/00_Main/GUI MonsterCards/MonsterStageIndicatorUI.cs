@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using Game.Data;
 using TMPro;
 using UnityEngine;
@@ -13,26 +11,22 @@ namespace Game.Levels.Main
         [SerializeField] Image gradient;
         [SerializeField] TextMeshProUGUI stageText;
         [SerializeField] Color unselectedColor;
-        public void SetState(SelectionState state)
+        public void Select(bool setSelected)
         {
-            switch (state)
+            stageText.color = setSelected ? Color.white : unselectedColor;
+            if (!setSelected)
             {
-                case SelectionState.Selected:
-                    stageText.color = Color.white;
-                    gradient.gameObject.SetActive(true);
-                    break;
-                case SelectionState.Unselected:
-                    frame.color = unselectedColor;
-                    stageText.color = unselectedColor;
-                    gradient.gameObject.SetActive(false);
-                    break;
+                gradient.gameObject.SetActive(false);
+                frame.color = unselectedColor;
+                stageText.color = unselectedColor;
             }
         }
 
         public void SetMonster(Monster monster)
         {
-            stageText.SetText((monster.Info.Stage + 1).ToString());
+            stageText.SetText((monster.Stage + 1).ToString());
             frame.color = monster.Rarity.Gradient.Top;
+            gradient.gameObject.SetActive(true);
             gradient.color = monster.Rarity.Gradient.Bottom;
         }
     }

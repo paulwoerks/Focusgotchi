@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0417c69c8b95f426a9309d1bf2d57e09, type: 3}
+  m_Name: Family_Bombs
+  m_EditorClassIdentifier: 
+  familyName: Bombs
+  rarity: {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
+  monsters:
+  - {fileID: 11400000, guid: 8417aa2ebf58f4c4cbc93f80e8212495, type: 2}
+  - {fileID: 11400000, guid: f54165a9815924f96906403a0839ca8a, type: 2}
+  - {fileID: 11400000, guid: 417e23c540c7c43a986bb9226a5407b1, type: 2}

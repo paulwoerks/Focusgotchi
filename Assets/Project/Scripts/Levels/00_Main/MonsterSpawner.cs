@@ -44,9 +44,12 @@ namespace Game.Levels.Main
 
         void SpawnMonsters()
         {
-            foreach (Monster monster in Singleton.Database.Monsters.GetAllHighestFamilyMembersUnlocked())
+            List<Monster> monstersToSpawn = new();
+            foreach (MonsterFamilySO family in Singleton.Database.Monsters.Families)
             {
-                StartCoroutine(Spawn(monster.Info));
+                Monster highestMonsterOfFamily = Singleton.Database.Monsters.GetHighestMonsterUnlocked(family);
+                if (highestMonsterOfFamily == null) continue;
+                StartCoroutine(Spawn(highestMonsterOfFamily.Prefab));
             }
         }
 
@@ -62,7 +65,7 @@ namespace Game.Levels.Main
             return Quaternion.Euler(0, Random.Range(0, 360), 0);
         }
 
-        IEnumerator Spawn(MonsterPresetSO type)
+        IEnumerator Spawn(GameObject prefab)
         {
             float spawnDelay = 0.7f;
             Vector3 position = GetRandomPosition();
@@ -71,7 +74,7 @@ namespace Game.Levels.Main
 
             yield return new WaitForSeconds(spawnDelay);
 
-            GameObject monster = Singleton.Pooler.Spawn(type.Prefab, position, rotation, monsterHolder);
+            GameObject monster = Singleton.Pooler.Spawn(prefab, position, rotation, monsterHolder);
             activeInstances.Add(monster);
             monster.GetComponent<Patroller>().SetPatrolling(true);
         }

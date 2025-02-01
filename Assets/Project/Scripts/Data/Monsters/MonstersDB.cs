@@ -18,7 +18,7 @@ namespace Game.Data
         private List<Monster> evolvableMonsters = new();
 
         bool hasEvolvableMonsters => evolvableMonsters.Count > 0;
-
+        public MonsterFamilySO[] Families => families;
         public List<Monster> EvolvableMonsters => evolvableMonsters;
 
         public Action<bool> OnEvolvableMonsterChanged;
@@ -36,7 +36,7 @@ namespace Game.Data
             {
                 foreach (MonsterPresetSO preset in pedigree.Monsters)
                 {
-                    Monster monster = new Monster(preset, 0);
+                    Monster monster = new Monster(preset, 0, false);
                     monstersAtStages[preset.Stage].Add(monster);
                     allMonsters.Add(monster);
                     nameDictionary.Add(preset.Name, monster);
@@ -76,36 +76,27 @@ namespace Game.Data
             }
             return monstersOfRarity;
         }
-
-        public List<Monster> GetAllHighestFamilyMembersUnlocked()
+        public Monster GetHighestMonsterUnlocked(MonsterFamilySO family)
         {
-            List<Monster> highestMembers = new();
-            foreach (MonsterFamilySO family in families)
+            Monster highestMonster = null;
+            foreach (MonsterPresetSO preset in family.Monsters)
             {
-                Monster highestMemberUnlocked = null;
-                foreach (MonsterPresetSO preset in family.Monsters)
-                {
-                    Monster monster = nameDictionary[preset.Name];
-                    if (!monster.IsUnlocked) break;
-                    highestMemberUnlocked = monster;
-                }
-
-                if (highestMemberUnlocked != null)
-                {
-                    highestMembers.Add(highestMemberUnlocked);
-                }
+                Monster monster = nameDictionary[preset.Name];
+                if (monster.IsUnlocked) highestMonster = monster;
             }
-            return highestMembers;
+
+            return highestMonster;
         }
         #endregion
 
-        [Button("Reset All Monsters Count")]
-        public void ResetAllMonstersCount()
+        [Button("Reset All Monsters")]
+        public void ResetAllMonsters()
         {
             List<Monster> monsters = new List<Monster>(nameDictionary.Values);
             foreach (Monster monster in monsters)
             {
                 monster.SetCount(0);
+                monster.SetUnlocked(false);
             }
             OnReset.Invoke();
         }

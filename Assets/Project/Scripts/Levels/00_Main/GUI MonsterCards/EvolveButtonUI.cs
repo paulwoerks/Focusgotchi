@@ -15,16 +15,19 @@ namespace Game.Levels.Main
         [SerializeField] Image[] rarityColors;
         float finalValue;
         float currentValue;
-
-        bool canEvolve => finalValue <= 0f;
         Monster monster;
 
         public void SetMonster(Monster monster)
         {
             this.monster = monster;
+            UpdateUI();
+        }
+
+        public void UpdateUI()
+        {
             finalValue = 1f - monster.Count / 9f;
             SetButtonText();
-            button.interactable = canEvolve;
+            button.interactable = monster.CanEvolve;
             currentValue = 1f;
             slider.value = 1f;
 
@@ -48,7 +51,7 @@ namespace Game.Levels.Main
                 buttonText.SetText("Locked");
                 return;
             }
-            if (!canEvolve)
+            if (!monster.CanEvolve)
             {
                 buttonText.SetText($"{monster.Count}/9");
             }

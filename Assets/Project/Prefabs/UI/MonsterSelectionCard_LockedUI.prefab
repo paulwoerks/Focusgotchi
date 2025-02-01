@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3903874230873816333}
   - component: {fileID: 3848256970575166466}
   m_Layer: 5
-  m_Name: Frame (1)
+  m_Name: InnerShadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.46226418, g: 0.35605273, b: 0.29000536, a: 0.29411766}
+  m_Color: {r: 0.6320754, g: 0.5347236, b: 0.40250087, a: 0.5882353}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -278,11 +278,10 @@ GameObject:
   m_Component:
   - component: {fileID: 3808388528776426493}
   - component: {fileID: 922472528676265259}
-  - component: {fileID: 9122499402793197354}
   - component: {fileID: 5307280415267636273}
   - component: {fileID: 1208802925254508582}
   m_Layer: 5
-  m_Name: LockedSelectionCardUI
+  m_Name: MonsterSelectionCard_LockedUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -316,18 +315,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4478935101750718108}
   m_CullTransparentMesh: 1
---- !u!114 &9122499402793197354
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4478935101750718108}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef2e1277c007d434b86e1371ee4234dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &5307280415267636273
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -7,35 +7,43 @@ namespace Game.Data
     [System.Serializable]
     public class Monster
     {
-        [SerializeField] private MonsterPresetSO preset;
-        [SerializeField] private MonsterData monsterData;
-        public MonsterPresetSO Info => preset;
-        public int Count => monsterData.Count;
-        public RaritySO Rarity => preset.Rarity;
-        public string Name => preset.Name;
-        public GameObject Prefab => preset.Prefab;
-        public bool IsUnlocked => monsterData.IsUnlocked;
+        [Header("Stats")]
+        [SerializeField] private int count;
+        [SerializeField] private bool isUnlocked;
+        public bool IsUnlocked => isUnlocked;
+        public int Count => count;
         public bool CanEvolve => Count > 9;
+        [Header("Info")]
+        [SerializeField] private MonsterPresetSO preset;
+        public string Name => preset.Name;
+        public MonsterFamilySO Family => preset.Family;
+        public int Stage => preset.Stage;
+        public RaritySO Rarity => preset.Rarity;
+        public Sprite Icon => preset.Icon;
+        public GameObject Prefab => preset.Prefab;
         [SerializeField] private List<SessionData> sessionHistory = new();
         public List<SessionData> SessionHistory => sessionHistory;
 
-        public Monster(MonsterPresetSO preset, int amount = 0)
+        public Monster(MonsterPresetSO preset, int amount, bool isUnlocked)
         {
             this.preset = preset;
-            monsterData = new(preset.Name, amount);
         }
-        public void SetUnlocked(bool isUnlocked) => monsterData.SetUnlocked(isUnlocked);
-        public void SetCount(int count) => monsterData.SetCount(count);
-
-        public void AddCount(int amount) => monsterData.AddCount(amount);
-
-        public void ReduceCount(int amount) => monsterData.RemoveCount(amount);
-
+        public void SetUnlocked(bool isUnlocked) => this.isUnlocked = isUnlocked;
+        public void SetCount(int count)
+        {
+            this.count = count;
+            if (count > 0)
+            {
+                isUnlocked = true;
+            }
+        }
+        public void AddCount(int amount) => count += amount;
+        public void ReduceCount(int amount) => count -= amount;
         public void AddSession(SessionData session)
         {
             if (sessionHistory.Contains(session)) return;
             sessionHistory.Add(session);
         }
-        public void SetSessions(List<SessionData> sessions) => this.sessionHistory = sessions;
+        public void SetSessions(List<SessionData> sessions) => sessionHistory = sessions;
     }
 }

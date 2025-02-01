@@ -10,13 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4c164a96121c4d5ab37a932a57067fb, type: 3}
-  m_Name: Monster_Crabs_00_Shell
+  m_Name: Monster_Crabs_00_Shelly
   m_EditorClassIdentifier: 
-  monsterName: Shell
-  rarity: 0
-  description: Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
-    nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
-    voluptua.
+  monsterName: Shelly
+  rarity: {fileID: 11400000, guid: 43ec57635bdb14e7aa09052826fa0b09, type: 2}
+  family: {fileID: 11400000, guid: 94a6a2e34db66491abd9264f766612d3, type: 2}
   visual: {fileID: 5436178058166897215, guid: 908cfc36e4d1f489780f493ecce7a0b4, type: 3}
-  icon: {fileID: 21300000, guid: 2b7e59f402a1c43f6953206db6a7caa9, type: 3}
-  tree: {fileID: 11400000, guid: 0c5b88d7d749443a2bee00a2d15f5f1f, type: 2}
+  icon: {fileID: 21300000, guid: d8ec7bed8b86f4a3d905859476e40a84, type: 3}
+  backgroundSprite: {fileID: 0}

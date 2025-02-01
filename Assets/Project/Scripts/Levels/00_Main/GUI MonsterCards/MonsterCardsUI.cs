@@ -10,9 +10,6 @@ namespace Game.UI
 {
     public class MonsterCardsUI : MonoBehaviour
     {
-        [Header("Settings")]
-        [SerializeField] bool unlockedMonstersOnly;
-        [SerializeField] int itemsInRow = 3;
         [Header("References")]
         [SerializeField] TextMeshProUGUI monstersUnlockedText;
         [SerializeField] GameObject cardPrefab;
@@ -24,8 +21,8 @@ namespace Game.UI
         void OnEnable()
         {
             DespawnCards();
+            SpawnMonstersCards(GetMonstersToSpawn());
             SetMonstersUnlockedText();
-            spawnRoutine = StartCoroutine(SpawnCards());
         }
 
         void OnDisable()
@@ -37,45 +34,45 @@ namespace Game.UI
             }
         }
 
+        List<Monster> GetMonstersToSpawn()
+        {
+            List<Monster> monstersToSpawn = new();
+
+            foreach (MonsterFamilySO family in Singleton.Database.Monsters.Families)
+            {
+                Monster highestMonster = Singleton.Database.Monsters.GetHighestMonsterUnlocked(family);
+                if (highestMonster == null) highestMonster = Singleton.Database.Monsters.GetMonster(family.Monsters[0].Name);
+                monstersToSpawn.Add(highestMonster);
+            }
+
+            return monstersToSpawn;
+        }
+
+        void SpawnMonstersCards(List<Monster> monstersToSpawn)
+        {
+            foreach (Monster monster in monstersToSpawn)
+            {
+                GameObject card = null;
+                if (monster.IsUnlocked)
+                {
+                    card = Singleton.Pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
+                    card.GetComponent<IMonsterSettable>().SetMonster(monster);
+                }
+                else
+                {
+                    card = Singleton.Pooler.Spawn(cardLockedPrefab, transform.position, Quaternion.identity, parent);
+                }
+
+                card.transform.localScale = Vector3.one;
+                cards.Add(card);
+            }
+        }
+
         void SetMonstersUnlockedText()
         {
             int totalMonsters = Singleton.Database.Monsters.GetAllMonsters().Count;
             int monstersUnlocked = Singleton.Database.Monsters.GetMonstersUnlocked().Count;
             monstersUnlockedText.SetText($"{monstersUnlocked}/{totalMonsters}");
-        }
-
-        IEnumerator SpawnCards()
-        {
-            int i = 0;
-            foreach (Monster monster in Singleton.Database.Monsters.GetAllMonsters())
-            {
-                if (unlockedMonstersOnly && !monster.IsUnlocked) continue;
-                SpawnCard(monster);
-                if (i % itemsInRow == 1) yield return new WaitForSecondsRealtime(0.05f);
-                i++;
-            }
-            spawnRoutine = null;
-        }
-
-        void SpawnCard(Monster monster)
-        {
-            GameObject card = null;
-            if (monster.IsUnlocked)
-            {
-                card = Singleton.Pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
-            }
-            else
-            {
-                card = Singleton.Pooler.Spawn(cardLockedPrefab, transform.position, Quaternion.identity, parent);
-            }
-            card.GetComponent<IMonsterSettable>().SetMonster(monster);
-
-            if (card.TryGetComponent(out ISelectable selectable))
-            {
-                selectable.SetState(SelectionState.None);
-            }
-            card.transform.localScale = Vector3.one;
-            cards.Add(card);
         }
 
         void DespawnCards()

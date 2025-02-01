@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Game.Characters;
 using Game.Data;
 using Game.Management;
@@ -9,7 +8,7 @@ using UnityEngine;
 
 namespace Game.Levels.Main
 {
-    public class MonsterScreenUI : MonoBehaviour
+    public class MonsterOverviewUI : MonoBehaviour
     {
         [SerializeField] Color monsterLockedColor = Color.black;
         [SerializeField] TextMeshProUGUI nameText;
@@ -66,26 +65,20 @@ namespace Game.Levels.Main
 
         void SpawnEvolutionSockets()
         {
-            familyMembers = activeMonster.Info.Family.Monsters;
+            familyMembers = activeMonster.Family.Monsters;
 
             for (int i = 0; i < 3; i++)
             {
                 Monster monster = Singleton.Database.Monsters.GetMonster(familyMembers[i].Name);
                 sockets[i].SetMonster(monster);
-                if (monster == activeMonster)
-                {
-                    sockets[i].SetState(SelectionState.Selected);
-                }
-                else
-                {
-                    sockets[i].SetState(SelectionState.Unselected);
-                }
+                bool isActiveMonster = monster.Name == activeMonster.Name;
+                sockets[i].Select(isActiveMonster);
             }
         }
 
         void SetFamilyMemberButtons()
         {
-            int stage = activeMonster.Info.Stage;
+            int stage = activeMonster.Stage;
 
             bool hasPreviousMonster = stage > 0;
             switchMonsterButtons[0].SetActive(hasPreviousMonster);
@@ -97,7 +90,7 @@ namespace Game.Levels.Main
         public void SetPreviousMonter()
         {
             if (familyMembers == null) return;
-            int previousStage = activeMonster.Info.Stage - 1;
+            int previousStage = activeMonster.Stage - 1;
             if (previousStage < 0) return;
             string previousName = familyMembers[previousStage].Name;
             SetUI(previousName);
@@ -106,9 +99,9 @@ namespace Game.Levels.Main
         public void SetNextMonter()
         {
             if (familyMembers == null) return;
-            int nextStage = activeMonster.Info.Stage + 1;
+            int nextStage = activeMonster.Stage + 1;
             if (nextStage >= familyMembers.Length) return;
-            string nextName = familyMembers[activeMonster.Info.Stage + 1].Name;
+            string nextName = familyMembers[activeMonster.Stage + 1].Name;
             SetUI(nextName);
         }
 
@@ -116,9 +109,18 @@ namespace Game.Levels.Main
         {
             if (activeMonster.Count < 9) { throw new Exception("Count < 9"); }
             activeMonster.ReduceCount(9);
-            string nextEvolution = familyMembers[activeMonster.Info.Stage + 1].Name;
-            Singleton.Database.Monsters.AddMonsterCount(nextEvolution, 1);
-            SpawnEvolutionSockets();
+            Monster nextStageMonster = Singleton.Database.Monsters.GetMonster(familyMembers[activeMonster.Stage + 1].Name);
+            Singleton.Database.Monsters.AddMonsterCount(nextStageMonster.Name, 1);
+
+            if (!nextStageMonster.IsUnlocked)
+            {
+                SetUI(nextStageMonster.Name);
+            }
+            else
+            {
+                SpawnEvolutionSockets();
+                evolveButtonUI.UpdateUI();
+            }
         }
     }
 }

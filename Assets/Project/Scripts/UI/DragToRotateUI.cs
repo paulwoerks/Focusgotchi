@@ -5,6 +5,8 @@ namespace Game.UI
 {
     public class DragToRotateUI : MonoBehaviour, IPointerDownHandler, IDragHandler
     {
+        [SerializeField] bool debug;
+
         [Header("Rotation Settings")]
         [SerializeField] private float rotationRate = 5.0f;
         [SerializeField] private bool allowXRotation = true;
@@ -35,6 +37,7 @@ namespace Game.UI
 
         public void OnDrag(PointerEventData eventData)
         {
+            if (debug) Debug.Log("OnDrag");
             // Calculate delta input from the drag
             Vector2 deltaInput = eventData.position - previousInputPosition;
 

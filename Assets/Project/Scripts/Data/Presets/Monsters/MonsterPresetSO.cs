@@ -27,6 +27,6 @@ namespace Game.Data
         public void SetRarity(RaritySO rarity) => this.rarity = rarity;
         public void SetStage(int stage) => this.stage = stage;
 
-        public void SetPedigree(MonsterFamilySO pedigree) => this.family = pedigree;
+        public void SetFamily(MonsterFamilySO family) => this.family = family;
     }
 }

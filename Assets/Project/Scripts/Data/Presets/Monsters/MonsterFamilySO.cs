@@ -15,7 +15,7 @@ namespace Game.Data
         {
             for (int i = 0; i < monsters.Length; i++)
             {
-                monsters[i].SetPedigree(this);
+                monsters[i].SetFamily(this);
                 monsters[i].SetStage(i);
                 monsters[i].SetRarity(rarity);
             }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Family_Snakes
   m_EditorClassIdentifier: 
   familyName: Snakes
-  rarity: {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
+  rarity: {fileID: 11400000, guid: 9f455bb56f1f041e7894725fe3eb5a19, type: 2}
   monsters:
   - {fileID: 11400000, guid: c4d7d3af7b2704316be885ebaea9c1f5, type: 2}
   - {fileID: 11400000, guid: 83ccd1b58b75c4598b0caec68ad1b6c6, type: 2}

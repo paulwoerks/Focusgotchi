@@ -12,14 +12,11 @@ namespace Game.Data
         public int Count => count;
         public bool IsUnlocked => isUnlocked;
 
-        public MonsterData(string monsterName, int count)
+        public MonsterData(string monsterName, int count, bool isUnlocked)
         {
             this.monsterName = monsterName;
             this.count = count;
+            this.isUnlocked = isUnlocked;
         }
-        public void SetUnlocked(bool isUnlocked) => this.isUnlocked = isUnlocked;
-        public void SetCount(int count) => this.count = count;
-        public void AddCount(int count) => this.count += count;
-        public void RemoveCount(int count) => this.count -= count;
     }
 }
