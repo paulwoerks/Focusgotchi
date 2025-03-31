@@ -11,7 +11,7 @@ namespace Game
 
         public string Value => value;
 
-        public event Action<String> OnInvoke; // calls listeners when triggered.
+        public event Action<string> OnInvoke; // calls listeners when triggered.
 
         ///<summary>Trigger the event</summary>
         public void Invoke(string value)

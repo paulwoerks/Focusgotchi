@@ -12,7 +12,7 @@ namespace Game.Data
         [SerializeField] private bool isUnlocked;
         public bool IsUnlocked => isUnlocked;
         public int Count => count;
-        public bool CanEvolve => Count > 9;
+        public bool CanEvolve => Count >= 9;
         [Header("Info")]
         [SerializeField] private MonsterPresetSO preset;
         public string Name => preset.Name;

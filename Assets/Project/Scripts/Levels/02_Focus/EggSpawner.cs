@@ -1,6 +1,8 @@
 using UnityEngine;
 using Game.Management;
 using UnityEngine.Events;
+using System;
+using Game.Data;
 
 namespace Game.Levels
 {
@@ -12,6 +14,7 @@ namespace Game.Levels
         GameObject spawnedPrefab;
 
         [Header("References")]
+        [SerializeField] SessionSO session;
         [SerializeField] Transform prefabParent;
 
         [Header("Listening to ...")]
@@ -19,11 +22,6 @@ namespace Game.Levels
 
         [Header("Broadcasting on ...")]
         [SerializeField] UnityEvent<GameObject> OnPrefabSpawned;
-
-        private void Start()
-        {
-            SpawnPrefab();
-        }
 
         private void OnEnable()
         {
@@ -35,15 +33,22 @@ namespace Game.Levels
             OnEggRaritySet.Unsubscribe(SpawnPrefab, this);
         }
 
+        private void Start()
+        {
+            SpawnPrefab();
+        }
+
         void SpawnPrefab(string _ = default)
         {
-            if (Singleton.Database.Session.Egg.Prefab == null) return;
-            bool isFirstTimeSpawning = spawnedPrefab == null;
+            GameObject oldPrefab = spawnedPrefab;
+            GameObject newPrefab = session.Egg.Prefab;
+            if (newPrefab == null) return;
+            spawnedPrefab = Singleton.Pooler.Spawn(newPrefab, prefabParent.position, transform.rotation, prefabParent);
 
-            if (!isFirstTimeSpawning) Singleton.Pooler.Despawn(spawnedPrefab);
-
-            spawnedPrefab = Singleton.Pooler.Spawn(Singleton.Database.Session.Egg.Prefab, prefabParent.position, transform.rotation, prefabParent);
-            if (isFirstTimeSpawning) OnPrefabSpawned.Invoke(spawnedPrefab); // only called the first time, otherwise the color changer will change again when rarity is upgraded.
+            if (oldPrefab == null)
+                OnPrefabSpawned.Invoke(spawnedPrefab);
+            else
+                Singleton.Pooler.Despawn(oldPrefab);
         }
     }
 }

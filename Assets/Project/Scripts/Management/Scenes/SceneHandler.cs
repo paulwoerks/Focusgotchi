@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-namespace Game.Management
+namespace Game.Management.Scenes
 {
     public class SceneHandler : MonoBehaviour
     {
@@ -19,11 +19,30 @@ namespace Game.Management
         public event Action OnTransitionStart;
         public event Action OnTransitionEnd;
 
+        [Header("Listening to ...")]
+        [SerializeField] SceneTransitionEventSO[] OnSceneTransitions;
+
         private void Awake()
         {
             canvasGroup = GetComponent<CanvasGroup>();
             if (!canvasGroup || !image)
                 Debug.LogError("SceneHandler: Missing required components!");
+        }
+
+        void OnEnable()
+        {
+            foreach (SceneTransitionEventSO transition in OnSceneTransitions)
+            {
+                transition.Subscribe(StartTransition, this);
+            }
+        }
+
+        void OnDisable()
+        {
+            foreach (SceneTransitionEventSO transition in OnSceneTransitions)
+            {
+                transition.Unsubscribe(StartTransition, this);
+            }
         }
 
         public void StartTransition(SceneTransition transition)

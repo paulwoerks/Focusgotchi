@@ -21,7 +21,7 @@ namespace Game.Data
         public MonsterFamilySO[] Families => families;
         public List<Monster> EvolvableMonsters => evolvableMonsters;
 
-        public Action<bool> OnEvolvableMonsterChanged;
+        [SerializeField] IntEventSO OnEvolvableMonsterChanged;
 
         void OnValidate()
         {
@@ -135,7 +135,7 @@ namespace Game.Data
             }
             if (hadEvolvableMonsters != hasEvolvableMonsters)
             {
-                OnEvolvableMonsterChanged?.Invoke(hasEvolvableMonsters);
+                OnEvolvableMonsterChanged?.Invoke(evolvableMonsters.Count);
             }
         }
     }

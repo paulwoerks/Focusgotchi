@@ -1,46 +1,52 @@
 using UnityEngine;
 using Game.Management.Pooling;
-using Game.Management.Audio;
-using Game.Management.Input;
-using Game.Data;
+using UnityEngine.Scripting;
 
 namespace Game.Management
 {
+    [Preserve] // Prevents Unity from stripping this class in IL2CPP builds
     public class Singleton : MonoBehaviour
     {
-        public static Singleton Instance { get; private set; }
+        private static Singleton instance;
+        public static Singleton Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    instance = FindObjectOfType<Singleton>();
+                    if (instance == null)
+                    {
+                        Debug.LogError("No Singleton instance found in the scene!");
+                    }
+                }
+                return instance;
+            }
+        }
 
-        Pooler pooler;
-        AudioPooler audioPooler;
-        SceneHandler sceneHandler;
-        InputReader inputReader;
-        PresetsDB presetsDB;
-        public static AudioPooler Audio => Instance.audioPooler;
-        public static Pooler Pooler => Instance.pooler;
-        public static SceneHandler SceneHandler => Instance.sceneHandler;
-        public static InputReader InputReader => Instance.inputReader;
-
-        public static PresetsDB Database => Instance.presetsDB;
+        private Pooler pooler;
+        public static Pooler Pooler => Instance?.pooler;
         void Awake()
         {
-            if (Instance != null && Instance != this)
+            if (instance != null && instance != this)
             {
+                Debug.LogWarning("Duplicate Singleton detected. Destroying this instance.");
                 Destroy(gameObject);
                 return;
             }
-            Instance = this;
+
+            instance = this;
             DontDestroyOnLoad(gameObject);
 
             SetReferences();
         }
 
-        void SetReferences()
+        private void SetReferences()
         {
             pooler = GetComponentInChildren<Pooler>();
-            audioPooler = GetComponentInChildren<AudioPooler>();
-            sceneHandler = GetComponentInChildren<SceneHandler>();
-            inputReader = GetComponentInChildren<InputReader>();
-            presetsDB = GetComponentInChildren<PresetsDB>();
+
+            // Log warnings if components are missing
+            if (pooler == null) Debug.LogWarning("Pooler component is missing in Singleton.");
         }
     }
 }

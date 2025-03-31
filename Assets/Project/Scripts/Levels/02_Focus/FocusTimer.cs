@@ -1,4 +1,7 @@
+using System;
 using System.Collections;
+using Game.Data;
+using Game.Events;
 using Game.Management;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -8,90 +11,101 @@ namespace Game.Levels.Focus
     public class FocusTimer : MonoBehaviour
     {
         [SerializeField] bool debug;
-        [SerializeField] int startTimeInSeconds;
-        [SerializeField] int timeLeftInSeconds;
-        public float TimerProgress => 1f - (float)timeLeftInSeconds / (float)startTimeInSeconds;
+        [SerializeField] long initialTicks;
+        [SerializeField] long ticksLeft;
 
+        const int TICKS_PER_SECOND = 10000000;
+        public int SecondsLeft => (int)(ticksLeft / TICKS_PER_SECOND);
+        public int TotalSeconds => (int)(initialTicks / TICKS_PER_SECOND);
+        public float TimerProgress => 1f - (float)SecondsLeft / (float)TotalSeconds;
+
+        public bool HasTimeLeft => ticksLeft > 0;
+
+        [SerializeField] SessionSO session;
 
         [Header("Listening to ...")]
         [SerializeField] BoolEventSO OnTimerPause;
+        [SerializeField] TimeSpanEventSO OnIdleTimeChanged;
         [Header("Broadcasting on ...")]
         [SerializeField] StringEventSO OnTimeUpdated;
         [SerializeField] FloatEventSO OnProgressUpdated;
         [SerializeField] VoidEventSO OnTimerEnd;
-
         Coroutine timer;
 
         #region Life Cycle
         void OnEnable()
         {
-            OnTimerPause.Subscribe(Pause, gameObject);
+            OnTimerPause.Subscribe(SetTimerPaused, gameObject);
+            OnIdleTimeChanged.Subscribe(AddIdleTime, this);
         }
 
         void OnDisable()
         {
-            OnTimerPause.Unsubscribe(Pause, gameObject);
-            if (timer != null) StopCoroutine(UpdateTimer());
+            OnTimerPause.Unsubscribe(SetTimerPaused, gameObject);
+            OnIdleTimeChanged.Unsubscribe(AddIdleTime, this);
+            SetTimerPaused(true);
         }
+
+        void OnApplicationFocus(bool hasFocus) => SetTimerPaused(!hasFocus);
 
         void Start()
         {
-            Pause(false);
-            startTimeInSeconds = Singleton.Database.Session.Duration * 60;
-            timeLeftInSeconds = startTimeInSeconds;
+            int sessionDurationInSeconds = session.Duration * 60;
+            initialTicks = (long)sessionDurationInSeconds * TICKS_PER_SECOND;
+            ticksLeft = initialTicks;
 
-            if (timeLeftInSeconds > 0) ReduceTime();
-            timer ??= StartCoroutine(UpdateTimer());
+            ReduceTime();
+            SetTimerPaused(false);
         }
 
-        void Update()
+        void AddIdleTime(TimeSpan idleTime)
         {
-            if (Input.GetKeyDown(KeyCode.Space)) DebugReduce();
+            bool isTimerPaused = OnTimerPause.Value;
+            if (isTimerPaused) return;
+            ReduceTime((int)idleTime.Ticks);
         }
 
         [Title("Debug Actions")]
         [Button("Reduce 5 Minutes")]
         public void DebugReduce()
         {
-            ReduceTime(60 * 5);
+            long ticksToReduce = (long)60 * 5 * TICKS_PER_SECOND;
+            ReduceTime(ticksToReduce);
         }
         #endregion
 
-        void ReduceTime(int seconds = 1)
+        void ReduceTime(long ticks = TICKS_PER_SECOND)
         {
-            if (timeLeftInSeconds == 0) return;
-            timeLeftInSeconds -= seconds;
+            if (!HasTimeLeft) return;
+            ticksLeft -= ticks;
 
-            timeLeftInSeconds = Mathf.Clamp(timeLeftInSeconds, 0, startTimeInSeconds);
+            if (ticksLeft < 0) ticksLeft = 0;
 
-            if (debug) Debug.Log("TimeLeft: " + timeLeftInSeconds);
+            if (debug) Debug.Log("TimeLeft: " + SecondsLeft);
 
-            OnTimeUpdated?.Invoke(GetTimeToString(timeLeftInSeconds));
+            OnTimeUpdated?.Invoke(GetTimeToString(SecondsLeft));
             OnProgressUpdated?.Invoke(TimerProgress);
 
-            if (timeLeftInSeconds == 0) OnTimerEnd?.Invoke();
+            if (!HasTimeLeft) OnTimerEnd?.Invoke();
         }
-
-        [Button("Pause")]
-        void Pause(bool isPause)
+        void SetTimerPaused(bool isPaused)
         {
-            if (debug) Debug.Log($"{isPause}");
-
-            if (isPause)
+            if (debug) Debug.Log($"Timer paused = {isPaused}");
+            if (!isPaused)
+            {
+                timer ??= StartCoroutine(UpdateTimer());
+            }
+            else
             {
                 if (timer == null) return;
                 StopCoroutine(timer);
                 timer = null;
             }
-            else
-            {
-                timer ??= StartCoroutine(UpdateTimer());
-            }
         }
 
         IEnumerator UpdateTimer()
         {
-            while (timeLeftInSeconds > 0)
+            while (ticksLeft > 0)
             {
                 yield return new WaitForSecondsRealtime(1);
                 ReduceTime();

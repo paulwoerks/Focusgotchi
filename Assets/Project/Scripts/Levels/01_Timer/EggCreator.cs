@@ -1,5 +1,4 @@
 using Game.Data;
-using Game.Management;
 using UnityEngine;
 
 namespace Game.Levels.Timer
@@ -12,14 +11,18 @@ namespace Game.Levels.Timer
         [SerializeField] int baseSlots = 1;
         [SerializeField] int slotIntervalInMinutes = 5;
 
+        [Header("References")]
+        [SerializeField] PresetsDB presetsDB;
+        [SerializeField] SessionSO session;
+
         public void OnStartTimeChanged(int minutes)
         {
             if (debug) Debug.Log("Start Time set to " + minutes + " minutes");
-            EggPresetSO newEggType = Singleton.Database.Eggs.GetEgg(minutes);
-            Singleton.Database.Session.SetPreset(newEggType);
-            Singleton.Database.Session.SetDuration(minutes);
-            int upgradeSlots = baseSlots + (minutes - Singleton.Database.Session.Egg.MinTime) / slotIntervalInMinutes;
-            Singleton.Database.Session.SetUpgradeSlots(upgradeSlots);
+            EggPresetSO newEggType = presetsDB.Eggs.GetEgg(minutes);
+            session.SetPreset(newEggType);
+            session.SetDuration(minutes);
+            int upgradeSlots = baseSlots + (minutes - session.Egg.MinTime) / slotIntervalInMinutes;
+            session.SetUpgradeSlots(upgradeSlots);
         }
     }
 

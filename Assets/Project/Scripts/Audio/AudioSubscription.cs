@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Management.Audio
+namespace Game.Audio
 {
     /// <summary>
     /// Continues to play one audio file as long as at least 1 Subscriber is active.

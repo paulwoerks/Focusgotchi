@@ -6,6 +6,7 @@ namespace Game.Levels
 {
     public class EggBackgroundApplier : MonoBehaviour
     {
+        [SerializeField] SessionSO session;
         [Header("Listening to ...")]
         [SerializeField] VoidEventSO OnFinishBreeding;
 
@@ -24,7 +25,7 @@ namespace Game.Levels
 
         void SetBackground()
         {
-            OnBackgroundSetTransition?.Invoke(Singleton.Database.Session.Egg.Rarity.Name);
+            OnBackgroundSetTransition?.Invoke(session.Egg.Rarity.Name);
         }
     }
 }

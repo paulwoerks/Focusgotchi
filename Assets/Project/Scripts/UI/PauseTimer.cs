@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
+using Game.Events;
+using System;
 
 namespace Game.UI
 {
@@ -10,6 +12,9 @@ namespace Game.UI
         int secondsPaused = 0;
         Coroutine timer;
 
+        [Header("Listening to ...")]
+        [SerializeField] TimeSpanEventSO OnIdleTimeChanged;
+
         void Awake()
         {
             textMesh = GetComponent<TextMeshProUGUI>();
@@ -18,11 +23,18 @@ namespace Game.UI
         void OnEnable()
         {
             timer = StartCoroutine(UpdateTimer());
+            OnIdleTimeChanged?.Subscribe(AddIdleTime, this);
         }
 
         void OnDisable()
         {
+            OnIdleTimeChanged?.Unsubscribe(AddIdleTime, this);
             StopCoroutine(timer);
+        }
+
+        void AddIdleTime(TimeSpan idleTime)
+        {
+            secondsPaused += (int)idleTime.TotalSeconds;
         }
 
         IEnumerator UpdateTimer()

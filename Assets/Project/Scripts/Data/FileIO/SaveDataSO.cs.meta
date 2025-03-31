@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 81c057a9286fb4a31a7bd6c5200a2824
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - monstersDB: {fileID: 11400000, guid: 1a432b44251974706bff33c3f790d7a6, type: 2}
+  - session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  - OnIdleTimeChanged: {fileID: 11400000, guid: a2d2c30a6aba24eb8b7b9246db5ab6c6,
+      type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

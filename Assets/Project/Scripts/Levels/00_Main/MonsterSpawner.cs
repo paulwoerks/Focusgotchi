@@ -9,6 +9,7 @@ namespace Game.Levels.Main
 {
     public class MonsterSpawner : MonoBehaviour
     {
+        [SerializeField] PresetsDB presetsDB;
         [SerializeField] Vector2 mapSize = new Vector2(20, 10);
         [SerializeField] float spawnHeight = 4.5f;
         [SerializeField] List<GameObject> activeInstances;
@@ -23,14 +24,14 @@ namespace Game.Levels.Main
 
         void OnEnable()
         {
-            Singleton.Database.Monsters.OnReset.AddListener(Reset);
+            presetsDB.Monsters.OnReset.AddListener(Reset);
         }
 
         void OnDisable()
         {
             StopAllCoroutines();
             Reset();
-            Singleton.Database.Monsters.OnReset.RemoveListener(Reset);
+            presetsDB.Monsters.OnReset.RemoveListener(Reset);
         }
 
         void Reset()
@@ -45,9 +46,9 @@ namespace Game.Levels.Main
         void SpawnMonsters()
         {
             List<Monster> monstersToSpawn = new();
-            foreach (MonsterFamilySO family in Singleton.Database.Monsters.Families)
+            foreach (MonsterFamilySO family in presetsDB.Monsters.Families)
             {
-                Monster highestMonsterOfFamily = Singleton.Database.Monsters.GetHighestMonsterUnlocked(family);
+                Monster highestMonsterOfFamily = presetsDB.Monsters.GetHighestMonsterUnlocked(family);
                 if (highestMonsterOfFamily == null) continue;
                 StartCoroutine(Spawn(highestMonsterOfFamily.Prefab));
             }

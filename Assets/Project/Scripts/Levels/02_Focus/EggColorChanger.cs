@@ -33,12 +33,12 @@ namespace Game.Levels.Focus
             {
                 originalColor = targetRenderer.material.GetColor("_BaseColor");
             }
-            targetRenderer.material.SetColor("_BaseColor", color);
+            targetRenderer?.material.SetColor("_BaseColor", color);
         }
 
         public void SetOriginalColor()
         {
-            targetRenderer.material.DOColor(originalColor, 1.5f);
+            targetRenderer?.material.DOColor(originalColor, 1.5f);
         }
     }
 }

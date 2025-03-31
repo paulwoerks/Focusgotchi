@@ -1,4 +1,4 @@
-namespace Game.Management.Audio
+namespace Game.Audio
 {
     public enum AudioJobAction { Play, Loop, Stop }
 }

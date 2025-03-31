@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Management
+namespace Game.Management.Scenes
 {
     [System.Serializable]
     public class SceneTransition

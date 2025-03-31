@@ -17,17 +17,14 @@ namespace Game.Levels.Main
         [SerializeField] EvolveButtonUI evolveButtonUI;
         [SerializeField] Transform monsterHolder;
         [SerializeField] Transform socketParent;
-
         [SerializeField] GameObject[] switchMonsterButtons;
-
+        [SerializeField] PresetsDB presetsDB;
         private GameObject monsterModel;
 #if UNITY_EDITOR
         [SerializeField] private GameObject mockupMonsters;
 #endif
         private Monster activeMonster;
-
         MonsterPresetSO[] familyMembers;
-
         Vector3 defaultMonsterHolderRotation = new Vector3(0f, 45f, 0f);
 
         void OnEnable()
@@ -37,7 +34,7 @@ namespace Game.Levels.Main
 
         public void SetUI(string monsterName)
         {
-            activeMonster = Singleton.Database.Monsters.GetMonster(monsterName);
+            activeMonster = presetsDB.Monsters.GetMonster(monsterName);
             nameText.SetText(activeMonster.Name);
             rarityUI.SetRarity(activeMonster.Rarity.Name);
             SpawnModel();
@@ -69,7 +66,7 @@ namespace Game.Levels.Main
 
             for (int i = 0; i < 3; i++)
             {
-                Monster monster = Singleton.Database.Monsters.GetMonster(familyMembers[i].Name);
+                Monster monster = presetsDB.Monsters.GetMonster(familyMembers[i].Name);
                 sockets[i].SetMonster(monster);
                 bool isActiveMonster = monster.Name == activeMonster.Name;
                 sockets[i].Select(isActiveMonster);
@@ -99,8 +96,11 @@ namespace Game.Levels.Main
         public void SetNextMonter()
         {
             if (familyMembers == null) return;
+
             int nextStage = activeMonster.Stage + 1;
+
             if (nextStage >= familyMembers.Length) return;
+
             string nextName = familyMembers[activeMonster.Stage + 1].Name;
             SetUI(nextName);
         }
@@ -109,17 +109,17 @@ namespace Game.Levels.Main
         {
             if (activeMonster.Count < 9) { throw new Exception("Count < 9"); }
             activeMonster.ReduceCount(9);
-            Monster nextStageMonster = Singleton.Database.Monsters.GetMonster(familyMembers[activeMonster.Stage + 1].Name);
-            Singleton.Database.Monsters.AddMonsterCount(nextStageMonster.Name, 1);
+            Monster nextStageMonster = presetsDB.Monsters.GetMonster(familyMembers[activeMonster.Stage + 1].Name);
+            presetsDB.Monsters.AddMonsterCount(nextStageMonster.Name, 1);
 
-            if (!nextStageMonster.IsUnlocked)
-            {
-                SetUI(nextStageMonster.Name);
-            }
-            else
+            if (nextStageMonster.IsUnlocked)
             {
                 SpawnEvolutionSockets();
                 evolveButtonUI.UpdateUI();
+            }
+            else
+            {
+                SetUI(nextStageMonster.Name);
             }
         }
     }

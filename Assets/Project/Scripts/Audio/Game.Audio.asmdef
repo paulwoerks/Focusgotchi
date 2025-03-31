@@ -1,11 +1,7 @@
 {
-    "name": "Game.SaveLoad",
-    "rootNamespace": "",
-    "references": [
-        "GUID:d412a96d6747945df9ca4ae6e5d2cc6a",
-        "GUID:418e58800b2644b209cefc81c680632e",
-        "GUID:3cb6ec03b28af4189b5709a760cc4d31"
-    ],
+    "name": "Game.Audio",
+    "rootNamespace": "Game.Audio",
+    "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

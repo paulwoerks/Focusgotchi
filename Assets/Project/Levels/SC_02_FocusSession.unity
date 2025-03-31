@@ -6077,7 +6077,7 @@ PrefabInstance:
     - target: {fileID: 7437066414993737207, guid: ef4317edd08c444bca48a0025a7313a4,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 174.01
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7437066414993737207, guid: ef4317edd08c444bca48a0025a7313a4,
         type: 3}
@@ -6368,7 +6368,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 2147483711
+    m_Bits: 55
 --- !u!114 &106305798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12101,10 +12101,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e000a2aef5d684c23a3d8cfaa409a856, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  debug: 0
-  startTimeInSeconds: 0
-  timeLeftInSeconds: 0
+  debug: 1
+  initialTicks: 10000000
+  ticksLeft: 10000000
+  session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   OnTimerPause: {fileID: 11400000, guid: 4b6741c92e5ac47ea8fba47a4758456d, type: 2}
+  OnIdleTimeChanged: {fileID: 11400000, guid: a2d2c30a6aba24eb8b7b9246db5ab6c6, type: 2}
   OnTimeUpdated: {fileID: 11400000, guid: 8f17abe0062e3440486140f3f013904b, type: 2}
   OnProgressUpdated: {fileID: 11400000, guid: a07d6e429090f4e5ba52bc5ecec3568a, type: 2}
   OnTimerEnd: {fileID: 11400000, guid: f9a287cc4721241bbae822702470bc2b, type: 2}
@@ -13401,6 +13403,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   debug: 0
   transitionTime: 7
+  presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
   material: {fileID: 2100000, guid: 84a7d98a7a46e4f9bab64a094479f2d1, type: 2}
   topProperty: _TopColor
   bottomProperty: _BottomColor
@@ -13419,6 +13422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c5637d6da4f14b75bc69ca01c7e32c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   OnFinishBreeding: {fileID: 11400000, guid: d14a03e6de366450586dfd527a54b625, type: 2}
   OnBackgroundSetTransition: {fileID: 11400000, guid: dea8d753924e6497a9d05d69be975e2e,
     type: 2}
@@ -13541,7 +13545,7 @@ GameObject:
   m_Component:
   - component: {fileID: 442084937}
   - component: {fileID: 442084939}
-  - component: {fileID: 442084938}
+  - component: {fileID: 442084940}
   m_Layer: 5
   m_Name: EventSystem
   m_TagString: Untagged
@@ -13564,26 +13568,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1642871374}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &442084938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 442084936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_SendPointerHoverToParent: 1
-  m_HorizontalAxis: Horizontal
-  m_VerticalAxis: Vertical
-  m_SubmitButton: Submit
-  m_CancelButton: Cancel
-  m_InputActionsPerSecond: 10
-  m_RepeatDelay: 0.5
-  m_ForceModuleActive: 0
 --- !u!114 &442084939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13599,6 +13583,48 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
+--- !u!114 &442084940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442084936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
 --- !u!1 &445372079
 GameObject:
   m_ObjectHideFlags: 0
@@ -14038,7 +14064,7 @@ MonoBehaviour:
   value:
     scene:
       sceneAsset: {fileID: 102900000, guid: a78a7ce29e18147f4af237697d45ba5c, type: 3}
-      scenePath: Assets/Project/Levels/SC_00_Main.unity
+      scenePath: Assets/Project/Levels/SC_00_MainMenu.unity
     time: 0.25
     color: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &513030067
@@ -27318,7 +27344,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 2147483711
+    m_Bits: 55
 --- !u!114 &956004772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33759,6 +33785,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
+  session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   prefabParent: {fileID: 811719699}
   OnEggRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
   OnPrefabSpawned:
@@ -39816,7 +39843,7 @@ MonoBehaviour:
   value:
     scene:
       sceneAsset: {fileID: 102900000, guid: a78a7ce29e18147f4af237697d45ba5c, type: 3}
-      scenePath: Assets/Project/Levels/SC_00_Main.unity
+      scenePath: Assets/Project/Levels/SC_00_MainMenu.unity
     time: 0.25
     color: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &1531706972
@@ -40219,6 +40246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48fd08a60a87d4503bc36aa4608e7551, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   rarityText: {fileID: 2015412129}
   sizeText: {fileID: 1680216182}
   upgradeText: {fileID: 1882703476}
@@ -45873,6 +45901,9 @@ MonoBehaviour:
     successRate: 10
   countUpgrade:
     successRate: 50
+  inputData: {fileID: 11400000, guid: 4b7fff5b409d94ff0a8daed6dc256058, type: 2}
+  presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
+  session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   eggSizeUpgrader: {fileID: 646635205}
   OnUpgrade: {fileID: 11400000, guid: b94ade3b34daa4eb9bb4740f2594b945, type: 2}
   OnUpgradeEnd: {fileID: 11400000, guid: 3d03bc99301ed4330978b9bba8222c4c, type: 2}
@@ -51520,6 +51551,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5a9771744295415886644a1b529dfc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
   text: {fileID: 1913590133}
 --- !u!114 &1913590136
 MonoBehaviour:
@@ -52274,6 +52306,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cea6ca09f9208482eacb4ad60295c8ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnIdleTimeChanged: {fileID: 0}
 --- !u!1 &1986841177
 GameObject:
   m_ObjectHideFlags: 0
@@ -63110,7 +63143,7 @@ MonoBehaviour:
   value:
     scene:
       sceneAsset: {fileID: 102900000, guid: a78a7ce29e18147f4af237697d45ba5c, type: 3}
-      scenePath: Assets/Project/Levels/SC_00_Main.unity
+      scenePath: Assets/Project/Levels/SC_00_MainMenu.unity
     time: 0.5
     color: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &2015412127

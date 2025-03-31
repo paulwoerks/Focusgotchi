@@ -2,12 +2,12 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using Game.Data;
-using Game.Management;
 
 namespace Game.Levels.Focus
 {
     public class EggUpgradeUI : MonoBehaviour
     {
+        [SerializeField] SessionSO session;
         [SerializeField] TextMeshProUGUI rarityText;
         [SerializeField] TextMeshProUGUI sizeText;
         [SerializeField] TextMeshProUGUI upgradeText;
@@ -30,8 +30,8 @@ namespace Game.Levels.Focus
 
         void UpdateUI()
         {
-            SetRarity(Singleton.Database.Session.Egg.Rarity);
-            SetSize(Singleton.Database.Session.Egg.Size);
+            SetRarity(session.Egg.Rarity);
+            SetSize(session.Egg.Size);
         }
 
         void SetSize(int monsterStage)

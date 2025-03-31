@@ -36,10 +36,12 @@ MonoBehaviour:
     - EasySave3
     - External
     - Game
+    - Game.Audio
     - Game.Camera
     - Game.Characters
     - Game.Data
     - Game.Data.Anchors
+    - Game.Data.FileIO
     - Game.Data.Settings
     - Game.Events
     - Game.FX
@@ -50,9 +52,9 @@ MonoBehaviour:
     - Game.Levels.Timer
     - Game.Management
     - Game.Management.Input
+    - Game.Management.Scenes
     - Game.Plugins.GradientSkybox
     - Game.Plugins.Vibration
-    - Game.SaveLoad
     - Game.UI
     - Sirenix.OdinInspector.Modules.Unity.Addressables
     - Sirenix.OdinInspector.Modules.UnityLocalization

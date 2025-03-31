@@ -16,5 +16,5 @@ MonoBehaviour:
   rarity: {fileID: 11400000, guid: f97f0ee7cf8df416796744eda5136911, type: 2}
   family: {fileID: 11400000, guid: 9c287cca419714e728c84e974026e97a, type: 2}
   visual: {fileID: 3001690759673371947, guid: 846d156e51c0d4d07b13fbd5da638ee6, type: 3}
-  icon: {fileID: 21300000, guid: 0358e94906c704657ab9ca0a8ce5a588, type: 3}
+  icon: {fileID: 21300000, guid: 77b1f39decbb449f5b319d1300f97dfc, type: 3}
   backgroundSprite: {fileID: 0}

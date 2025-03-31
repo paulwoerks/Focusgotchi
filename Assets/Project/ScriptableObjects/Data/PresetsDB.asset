@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b97fa98b7d5524c088252fa2d0da58ca, type: 3}
+  m_Name: PresetsDB
+  m_EditorClassIdentifier: 
+  raritiesDB: {fileID: 11400000, guid: 08e401d7e6f474c61b7359cbbd46364c, type: 2}
+  eggsDB: {fileID: 11400000, guid: 91677c45f5a4c4c2bbeb18e2e236f724, type: 2}
+  monstersDB: {fileID: 11400000, guid: 1a432b44251974706bff33c3f790d7a6, type: 2}
+  gradientsDB: {fileID: 11400000, guid: 611f741ff29674b728503da59d96a4f2, type: 2}
+  session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}

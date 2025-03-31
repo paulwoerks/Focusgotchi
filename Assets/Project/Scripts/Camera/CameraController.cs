@@ -1,11 +1,12 @@
 using UnityEngine;
-using Game.Management;
 using Cinemachine;
+using Game.Management.Input;
 
 namespace Game.Camera
 {
     public class CameraController : MonoBehaviour
     {
+        [SerializeField] InputDataSO inputData;
         [SerializeField] private bool debug = false;
         [SerializeField] private float zoomStrength = 0.15f;
         [SerializeField] private float zoomSpeed = 0.15f;
@@ -43,14 +44,14 @@ namespace Game.Camera
 
         private void OnEnable()
         {
-            Singleton.InputReader.OnDrag += HandleDrag;
-            Singleton.InputReader.OnZoom += HandleZoom;
+            inputData.OnDrag += HandleDrag;
+            inputData.OnZoom += HandleZoom;
         }
 
         private void OnDisable()
         {
-            Singleton.InputReader.OnDrag -= HandleDrag;
-            Singleton.InputReader.OnZoom -= HandleZoom;
+            inputData.OnDrag -= HandleDrag;
+            inputData.OnZoom -= HandleZoom;
         }
 
         private void Update()
@@ -113,7 +114,7 @@ namespace Game.Camera
 
         private Vector3 GetDragDelta(Vector2 primaryPosition)
         {
-            rayBefore = mainCamera.ScreenPointToRay(Singleton.InputReader.PrimaryDelta);
+            rayBefore = mainCamera.ScreenPointToRay(inputData.PrimaryDelta);
             rayNow = mainCamera.ScreenPointToRay(primaryPosition);
 
             if (dragPlane.Raycast(rayBefore, out float enterBefore) && dragPlane.Raycast(rayNow, out float enterNow))

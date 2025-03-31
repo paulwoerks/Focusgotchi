@@ -2,18 +2,17 @@ using UnityEngine;
 
 namespace Game.Data
 {
-    public class PresetsDB : MonoBehaviour
+    [CreateAssetMenu(menuName = "Data/Presets DB")]
+    public class PresetsDB : ScriptableObject
     {
-        [SerializeField] RaritiesDB rarityDB;
-        [SerializeField] EggsDB eggDB;
-        [SerializeField] MonstersDB monsterDB;
+        [SerializeField] RaritiesDB raritiesDB;
+        [SerializeField] EggsDB eggsDB;
+        [SerializeField] MonstersDB monstersDB;
         [SerializeField] GradientsDB gradientsDB;
-        [SerializeField] SessionSO session;
 
-        public RaritiesDB Rarities => rarityDB;
-        public EggsDB Eggs => eggDB;
-        public MonstersDB Monsters => monsterDB;
+        public RaritiesDB Rarities => raritiesDB;
+        public EggsDB Eggs => eggsDB;
+        public MonstersDB Monsters => monstersDB;
         public GradientsDB Gradients => gradientsDB;
-        public SessionSO Session => session;
     }
 }

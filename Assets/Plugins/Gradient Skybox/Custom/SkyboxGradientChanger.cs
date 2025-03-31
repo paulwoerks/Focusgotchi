@@ -11,6 +11,7 @@ namespace Game.Plugins.GradientSkybox
         [SerializeField] float transitionTime = 7f;
 
         [Header("References")]
+        [SerializeField] PresetsDB presetsDB;
         [SerializeField] Material material;
         [SerializeField] string topProperty = "_TopColor", bottomProperty = "_BottomColor";
 
@@ -46,7 +47,7 @@ namespace Game.Plugins.GradientSkybox
         public void StartTransition(string gradientName)
         {
             if (debug) Debug.Log(gradientName);
-            activeGradient = Singleton.Database.Gradients.GetGradient(gradientName);
+            activeGradient = presetsDB.Gradients.GetGradient(gradientName);
             timePassed = 0;
         }
 
@@ -69,7 +70,7 @@ namespace Game.Plugins.GradientSkybox
         public void SetGradient(string gradientName)
         {
             if (debug) Debug.Log(gradientName);
-            activeGradient = Singleton.Database.Gradients.GetGradient(gradientName);
+            activeGradient = presetsDB.Gradients.GetGradient(gradientName);
             material.SetColor(topProperty, activeGradient.Top);
             material.SetColor(bottomProperty, activeGradient.Bottom);
         }

@@ -108,3 +108,5 @@ MonoBehaviour:
   OnReset:
     m_PersistentCalls:
       m_Calls: []
+  OnEvolvableMonsterChanged: {fileID: 11400000, guid: 1e429df55baab4f62b5f5a82a9beea34,
+    type: 2}

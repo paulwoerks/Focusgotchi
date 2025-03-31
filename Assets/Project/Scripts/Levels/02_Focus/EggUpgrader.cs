@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
 using Sirenix.OdinInspector;
-using Game.Management;
 using Game.Data;
+using Game.Management.Input;
 
 namespace Game.Levels.Focus
 {
@@ -18,6 +18,9 @@ namespace Game.Levels.Focus
         [SerializeField] SuccessChanceCalculator countUpgrade;
 
         [Title("References")]
+        [SerializeField] InputDataSO inputData;
+        [SerializeField] PresetsDB presetsDB;
+        [SerializeField] SessionSO session;
         [SerializeField] EggSizeUpgrader eggSizeUpgrader;
 
         [Header("Broadcasting on ...")]
@@ -32,20 +35,20 @@ namespace Game.Levels.Focus
 
         void Awake()
         {
-            Singleton.Database.Session.Egg.SetMonsterAmount(1);
-            Singleton.Database.Session.Egg.SetSize(0);
+            session.Egg.SetMonsterAmount(1);
+            session.Egg.SetSize(0);
             ResetLuck();
             tapsPerformed = 0;
         }
 
         void OnEnable()
         {
-            Singleton.InputReader.OnPrimaryUp += OnTap;
+            inputData.OnPrimaryUp += OnTap;
         }
 
         void OnDisable()
         {
-            Singleton.InputReader.OnPrimaryUp -= OnTap;
+            inputData.OnPrimaryUp -= OnTap;
         }
         [Title("Debug Actions")]
         [Button("Reset Luck")]
@@ -57,7 +60,7 @@ namespace Game.Levels.Focus
 
         void OnTap()
         {
-            int tapsLeft = Singleton.Database.Session.Egg.UpgradeSlots - tapsPerformed;
+            int tapsLeft = session.Egg.UpgradeSlots - tapsPerformed;
             tapsPerformed++;
 
             switch (tapsLeft)
@@ -81,14 +84,14 @@ namespace Game.Levels.Focus
         [Button("Upgrade Random")]
         void Upgrade()
         {
-            bool isHighestRarity = Singleton.Database.Rarities.IsHighestRarity(Singleton.Database.Session.Egg.Rarity);
+            bool isHighestRarity = presetsDB.Rarities.IsHighestRarity(session.Egg.Rarity);
 
             if (!isHighestRarity && rarityUpgrade.IsSuccess(currentLuck))
             {
                 UpgradeRarity();
                 if (debug) Debug.Log("Upgrade Rarity!");
             }
-            else if (Singleton.Database.Session.Egg.Size < 2 && stageUpgrade.IsSuccess(currentLuck))
+            else if (session.Egg.Size < 2 && stageUpgrade.IsSuccess(currentLuck))
             {
                 UpgradeSize();
                 if (debug) Debug.Log("Upgrade Size!");
@@ -108,22 +111,22 @@ namespace Game.Levels.Focus
         [Button("Upgrade Rarity")]
         void UpgradeRarity()
         {
-            RaritySO upgradedRarity = Singleton.Database.Rarities.GetHigherRarity(Singleton.Database.Session.Egg.Rarity);
-            EggPresetSO upgradedEggType = Singleton.Database.Eggs.GetEgg(upgradedRarity);
-            Singleton.Database.Session.SetPreset(upgradedEggType);
+            RaritySO upgradedRarity = presetsDB.Rarities.GetHigherRarity(session.Egg.Rarity);
+            EggPresetSO upgradedEggType = presetsDB.Eggs.GetEgg(upgradedRarity);
+            session.SetPreset(upgradedEggType);
             ResetLuck();
         }
         [Button("Upgrade Size")]
         void UpgradeSize()
         {
-            Singleton.Database.Session.Egg.AddSize();
-            eggSizeUpgrader.UpgradeEggSize(Singleton.Database.Session.Egg.Size);
+            session.Egg.AddSize();
+            eggSizeUpgrader.UpgradeEggSize(session.Egg.Size);
         }
 
         [Button("Upgrade Monster Count")]
         void UpgradeMonsterCount(int addAmount)
         {
-            Singleton.Database.Session.Egg.AddMonsterCount(addAmount);
+            session.Egg.AddMonsterCount(addAmount);
         }
 
         [Button("Upgrade Luck")]

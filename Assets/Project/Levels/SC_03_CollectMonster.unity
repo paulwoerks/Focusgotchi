@@ -1113,6 +1113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   debug: 0
   transitionTime: 7
+  presetsDB: {fileID: 0}
   material: {fileID: 2100000, guid: 84a7d98a7a46e4f9bab64a094479f2d1, type: 2}
   topProperty: _TopColor
   bottomProperty: _BottomColor
@@ -1141,7 +1142,7 @@ GameObject:
   m_Component:
   - component: {fileID: 442084937}
   - component: {fileID: 442084939}
-  - component: {fileID: 442084938}
+  - component: {fileID: 442084940}
   m_Layer: 5
   m_Name: EventSystem
   m_TagString: Untagged
@@ -1164,26 +1165,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1642871374}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &442084938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 442084936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_SendPointerHoverToParent: 1
-  m_HorizontalAxis: Horizontal
-  m_VerticalAxis: Vertical
-  m_SubmitButton: Submit
-  m_CancelButton: Cancel
-  m_InputActionsPerSecond: 10
-  m_RepeatDelay: 0.5
-  m_ForceModuleActive: 0
 --- !u!114 &442084939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1199,6 +1180,48 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
+--- !u!114 &442084940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442084936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
 --- !u!1 &456008390
 GameObject:
   m_ObjectHideFlags: 0
@@ -1691,7 +1714,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
-  egg: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
+  presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
   monsterParent: {fileID: 108180563}
   OnMonsterNameSet: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711, type: 2}
   OnMonsterRaritySet: {fileID: 11400000, guid: 3a46ed8d91b2c4accb27bd68bfeed26c, type: 2}
@@ -3171,7 +3195,7 @@ MonoBehaviour:
   value:
     scene:
       sceneAsset: {fileID: 102900000, guid: a78a7ce29e18147f4af237697d45ba5c, type: 3}
-      scenePath: Assets/Project/Levels/SC_00_Main.unity
+      scenePath: Assets/Project/Levels/SC_00_MainMenu.unity
     time: 0.25
     color: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &963194225
@@ -4069,6 +4093,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ddcfe0e38aa8496bb7da0e3462a1666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  debug: 0
   rotationRate: 20
   allowXRotation: 0
   allowYRotation: 1
@@ -5474,7 +5499,7 @@ MonoBehaviour:
   value:
     scene:
       sceneAsset: {fileID: 102900000, guid: a78a7ce29e18147f4af237697d45ba5c, type: 3}
-      scenePath: Assets/Project/Levels/SC_00_Main.unity
+      scenePath: Assets/Project/Levels/SC_00_MainMenu.unity
     time: 0.25
     color: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &2052015337

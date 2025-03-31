@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Game.Management;
-using System.Collections;
 using Game.Data;
 using TMPro;
 using Game.Levels.Main;
@@ -11,6 +10,7 @@ namespace Game.UI
     public class MonsterCardsUI : MonoBehaviour
     {
         [Header("References")]
+        [SerializeField] PresetsDB presetsDB;
         [SerializeField] TextMeshProUGUI monstersUnlockedText;
         [SerializeField] GameObject cardPrefab;
         [SerializeField] GameObject cardLockedPrefab;
@@ -38,10 +38,10 @@ namespace Game.UI
         {
             List<Monster> monstersToSpawn = new();
 
-            foreach (MonsterFamilySO family in Singleton.Database.Monsters.Families)
+            foreach (MonsterFamilySO family in presetsDB.Monsters.Families)
             {
-                Monster highestMonster = Singleton.Database.Monsters.GetHighestMonsterUnlocked(family);
-                if (highestMonster == null) highestMonster = Singleton.Database.Monsters.GetMonster(family.Monsters[0].Name);
+                Monster highestMonster = presetsDB.Monsters.GetHighestMonsterUnlocked(family);
+                if (highestMonster == null) highestMonster = presetsDB.Monsters.GetMonster(family.Monsters[0].Name);
                 monstersToSpawn.Add(highestMonster);
             }
 
@@ -70,8 +70,8 @@ namespace Game.UI
 
         void SetMonstersUnlockedText()
         {
-            int totalMonsters = Singleton.Database.Monsters.GetAllMonsters().Count;
-            int monstersUnlocked = Singleton.Database.Monsters.GetMonstersUnlocked().Count;
+            int totalMonsters = presetsDB.Monsters.GetAllMonsters().Count;
+            int monstersUnlocked = presetsDB.Monsters.GetMonstersUnlocked().Count;
             monstersUnlockedText.SetText($"{monstersUnlocked}/{totalMonsters}");
         }
 
