@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Management.Pooling
+namespace Game.Services.Pooling
 {
     /// <summary>
     /// Feeds pooled object back into pooler after fixed amount of time
@@ -22,7 +22,7 @@ namespace Game.Management.Pooling
 
         void Despawn()
         {
-            Singleton.Pooler.Despawn(gameObject);
+            ServiceLocator.Instance.Get<Pooler>().Despawn(gameObject);
         }
     }
 }

@@ -50,12 +50,6 @@ namespace Game.Data.Settings
         {
             string savedLanguage = PlayerPrefs.GetString(KEY, LocalizationSettings.SelectedLocale.ToString());
 
-            if (string.IsNullOrEmpty(savedLanguage))
-            {
-                Debug.LogWarning("Language was null or empty");
-                return;
-            }
-
             List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
             Locale locale = locales.Find(l => l.Identifier.Code == savedLanguage);
             if (locale == null)

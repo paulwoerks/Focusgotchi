@@ -1,5 +1,5 @@
 using UnityEngine;
-using Game.Management;
+using Game.Services;
 
 namespace Game.Characters
 {
@@ -25,13 +25,13 @@ namespace Game.Characters
             {
                 animator.Play(enterAnimation.name);
 
-                if (fxPrefab != null) fx = Singleton.Pooler.Spawn(fxPrefab, transform.position, Quaternion.identity);
+                if (fxPrefab != null) fx = ServiceRegistry.Pooler.Spawn(fxPrefab, transform.position, Quaternion.identity);
             }
             else
             {
                 if (fx != null)
                 {
-                    Singleton.Pooler.Despawn(fx);
+                    ServiceRegistry.Pooler.Despawn(fx);
                 }
             }
         }

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Game.Management.Input
+namespace Game.Services.Input
 {
     [CreateAssetMenu(menuName = "Data/Input Data")]
     public class InputDataSO : ScriptableObject

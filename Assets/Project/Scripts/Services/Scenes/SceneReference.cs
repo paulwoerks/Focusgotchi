@@ -8,7 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEditor.VersionControl;
 #endif
 
-namespace Game.Management
+namespace Game.Services
 {
 
     // Author: JohannesMP (2018-08-12), 2019 S. Tarık Çetin, Tymski, MIT license

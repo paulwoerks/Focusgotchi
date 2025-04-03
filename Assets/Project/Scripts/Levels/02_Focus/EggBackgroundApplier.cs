@@ -1,6 +1,6 @@
 using UnityEngine;
 using Game.Data;
-using Game.Management;
+using Game.Services;
 
 namespace Game.Levels
 {

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Game.Management.Input
+namespace Game.Services.Input
 {
     public class InputReader : MonoBehaviour
     {

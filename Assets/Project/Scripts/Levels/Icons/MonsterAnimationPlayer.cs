@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Game.Data;
-using Game.Management;
+using Game.Services;
 
 namespace Game.Levels.Icons
 {
@@ -41,9 +41,9 @@ namespace Game.Levels.Icons
         {
             if (activeMonster != null)
             {
-                Singleton.Pooler.Despawn(activeMonster);
+                ServiceRegistry.Pooler.Despawn(activeMonster);
             }
-            activeMonster = Singleton.Pooler.Spawn(monstersDB.GetAllMonsters()[index].Prefab, transform.position, transform.rotation, transform);
+            activeMonster = ServiceRegistry.Pooler.Spawn(monstersDB.GetAllMonsters()[index].Prefab, transform.position, transform.rotation, transform);
             GetMonsterAnimations();
         }
 

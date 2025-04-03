@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace Game.Audio
+namespace Game.Services.Audio
 {
     /// <summary>
     /// Pools AudioFiles to Save Memory
@@ -22,7 +22,16 @@ namespace Game.Audio
 
         enum PoolBehaviour { Ignore, Expand, Prioritize }
 
-        void Awake() => CreateTracks();
+        void Awake()
+        {
+            ServiceLocator.Instance.Register(this);
+            CreateTracks();
+        }
+
+        void OnDestroy()
+        {
+            ServiceLocator.Instance.Unregister<AudioPooler>();
+        }
 
         void OnDisable() => StopAllCoroutines();
 

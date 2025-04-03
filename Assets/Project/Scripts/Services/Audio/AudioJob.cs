@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Audio
+namespace Game.Services.Audio
 {
     public class AudioJob
     {

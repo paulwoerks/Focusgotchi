@@ -1,6 +1,6 @@
 using UnityEngine;
 using Cinemachine;
-using Game.Management.Input;
+using Game.Services.Input;
 
 namespace Game.Camera
 {

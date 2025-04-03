@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Game.Audio;
+using Game.Services;
+using Game.Services.Audio;
 
 namespace Game.UI
 {
@@ -99,7 +100,7 @@ namespace Game.UI
             if (playSound)
             {
                 PoolableAudio sound = nextMinute > currentMinute ? sfx_timer_up : sfx_timer_down;
-                sound.Play();
+                ServiceRegistry.Audio.Play(sound);
                 currentMinute = nextMinute;
 
                 if (debug) Debug.Log("Minute: " + nextMinute);

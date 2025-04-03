@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Management.Pooling
+namespace Game.Services.Pooling
 {
     ///<summary>
     ///Pools Objects dynamically
@@ -18,8 +18,13 @@ namespace Game.Management.Pooling
         #region LifeCycle
         void Awake()
         {
-            CreateHierarchyStructure();
-            PreloadPoolObjects();
+            ServiceLocator.Instance.Register(this);
+            Initiate();
+        }
+
+        void OnDestroy()
+        {
+            ServiceLocator.Instance.Unregister<Pooler>();
         }
         #endregion
 
@@ -76,7 +81,11 @@ namespace Game.Management.Pooling
         #endregion
 
         #region Private
-
+        void Initiate()
+        {
+            CreateHierarchyStructure();
+            PreloadPoolObjects();
+        }
         void CreateHierarchyStructure()
         {
             if (inactiveHolder == null)

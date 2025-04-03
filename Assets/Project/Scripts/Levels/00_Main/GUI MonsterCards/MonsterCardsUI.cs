@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Game.Management;
+using Game.Services;
 using Game.Data;
 using TMPro;
 using Game.Levels.Main;
@@ -55,12 +55,12 @@ namespace Game.UI
                 GameObject card = null;
                 if (monster.IsUnlocked)
                 {
-                    card = Singleton.Pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
+                    card = ServiceRegistry.Pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
                     card.GetComponent<IMonsterSettable>().SetMonster(monster);
                 }
                 else
                 {
-                    card = Singleton.Pooler.Spawn(cardLockedPrefab, transform.position, Quaternion.identity, parent);
+                    card = ServiceRegistry.Pooler.Spawn(cardLockedPrefab, transform.position, Quaternion.identity, parent);
                 }
 
                 card.transform.localScale = Vector3.one;
@@ -77,7 +77,7 @@ namespace Game.UI
 
         void DespawnCards()
         {
-            Singleton.Pooler.Despawn(cards);
+            ServiceRegistry.Pooler.Despawn(cards);
             cards.Clear();
         }
     }

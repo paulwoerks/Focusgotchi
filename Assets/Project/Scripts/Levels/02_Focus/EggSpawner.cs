@@ -1,8 +1,8 @@
 using UnityEngine;
-using Game.Management;
+using Game.Services.Pooling;
 using UnityEngine.Events;
-using System;
 using Game.Data;
+using Game.Services;
 
 namespace Game.Levels
 {
@@ -43,12 +43,12 @@ namespace Game.Levels
             GameObject oldPrefab = spawnedPrefab;
             GameObject newPrefab = session.Egg.Prefab;
             if (newPrefab == null) return;
-            spawnedPrefab = Singleton.Pooler.Spawn(newPrefab, prefabParent.position, transform.rotation, prefabParent);
+            spawnedPrefab = ServiceRegistry.Pooler.Spawn(newPrefab, prefabParent.position, transform.rotation, prefabParent);
 
             if (oldPrefab == null)
                 OnPrefabSpawned.Invoke(spawnedPrefab);
             else
-                Singleton.Pooler.Despawn(oldPrefab);
+                ServiceRegistry.Pooler.Despawn(oldPrefab);
         }
     }
 }

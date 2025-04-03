@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using Sirenix.OdinInspector;
 
-namespace Game.Audio
+namespace Game.Services.Audio
 {
     /// <summary>
     /// Audio File including settings that can be played by pooling it.
@@ -136,9 +136,6 @@ namespace Game.Audio
         #endregion
 
         #region Public
-        public void Play() => throw new System.Exception("Calling pooler not implemented yet.");
-
-        public void Stop() => throw new System.Exception("Calling pooler not implemented yet.");
 
         public void SetParent(Transform parent)
         {

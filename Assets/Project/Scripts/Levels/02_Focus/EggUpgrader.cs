@@ -3,7 +3,7 @@ using UnityEngine.Events;
 using System.Collections;
 using Sirenix.OdinInspector;
 using Game.Data;
-using Game.Management.Input;
+using Game.Services.Input;
 
 namespace Game.Levels.Focus
 {

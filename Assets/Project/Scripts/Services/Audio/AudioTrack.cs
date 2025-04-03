@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace Game.Audio
+namespace Game.Services.Audio
 {
     /// <summary>
     /// A Track hoding an Audio Source, playing a Poolable AudioFile

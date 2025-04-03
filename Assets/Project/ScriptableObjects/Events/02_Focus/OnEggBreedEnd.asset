@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd13689d015a64f08b28971c82098036, type: 3}
   m_Name: OnEggBreedEnd
   m_EditorClassIdentifier: 
+  debug: 1
   subscribers:
-    GameObjects: []
+    GameObjects:
+    - {fileID: 0}
+    - {fileID: 0}
     ScriptableObjects: []

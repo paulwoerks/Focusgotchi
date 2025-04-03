@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9a2017c8ba7f4c42a853596d954d077, type: 3}
   m_Name: OnTimerPause
   m_EditorClassIdentifier: 
-  debug: 0
+  debug: 1
   subscribers:
-    GameObjects: []
+    GameObjects:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     ScriptableObjects: []
   value: 0

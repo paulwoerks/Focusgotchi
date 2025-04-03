@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Game.Management;
+using Game.Services;
 using Game.Data;
 using Game.Characters;
 using System.Collections;
@@ -38,14 +38,13 @@ namespace Game.Levels.Main
         {
             foreach (GameObject monster in activeInstances)
             {
-                if (monster != null) Singleton.Pooler?.Despawn(monster);
+                if (monster != null) ServiceRegistry.Pooler?.Despawn(monster);
             }
             activeInstances.Clear();
         }
 
         void SpawnMonsters()
         {
-            List<Monster> monstersToSpawn = new();
             foreach (MonsterFamilySO family in presetsDB.Monsters.Families)
             {
                 Monster highestMonsterOfFamily = presetsDB.Monsters.GetHighestMonsterUnlocked(family);
@@ -71,11 +70,11 @@ namespace Game.Levels.Main
             float spawnDelay = 0.7f;
             Vector3 position = GetRandomPosition();
             Quaternion rotation = GetRandomRotation();
-            Singleton.Pooler.Spawn(spawnFX, position, rotation);
+            ServiceRegistry.Pooler.Spawn(spawnFX, position, rotation);
 
             yield return new WaitForSeconds(spawnDelay);
 
-            GameObject monster = Singleton.Pooler.Spawn(prefab, position, rotation, monsterHolder);
+            GameObject monster = ServiceRegistry.Pooler.Spawn(prefab, position, rotation, monsterHolder);
             activeInstances.Add(monster);
             monster.GetComponent<Patroller>().SetPatrolling(true);
         }

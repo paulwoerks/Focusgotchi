@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Game.Data;
-using Game.Management;
+using Game.Services;
 using UnityEngine;
 
 namespace Game.Levels.Main
@@ -21,7 +21,7 @@ namespace Game.Levels.Main
         {
             foreach (GameObject sessionObject in sessionObjects)
             {
-                Singleton.Pooler.Despawn(sessionObject);
+                ServiceRegistry.Pooler.Despawn(sessionObject);
             }
             sessionObjects.Clear();
         }
@@ -30,7 +30,7 @@ namespace Game.Levels.Main
         {
             foreach (SessionData session in session.SessionHistory)
             {
-                GameObject sessionObject = Singleton.Pooler.Spawn(prefab, parent.position, Quaternion.identity, parent);
+                GameObject sessionObject = ServiceRegistry.Pooler.Spawn(prefab, parent.position, Quaternion.identity, parent);
                 sessionObject.GetComponent<SessionUI>().SetUI(session);
                 sessionObject.transform.localScale = Vector3.one;
                 sessionObjects.Add(sessionObject);

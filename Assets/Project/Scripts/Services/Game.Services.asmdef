@@ -1,0 +1,18 @@
+{
+    "name": "Game.Services",
+    "rootNamespace": "Game.Services",
+    "references": [
+        "GUID:1627dddce87fb4225abf4f5587dd6cd8",
+        "GUID:418e58800b2644b209cefc81c680632e",
+        "GUID:fd5709d71d787404eb81c15f7ebfc0ec"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

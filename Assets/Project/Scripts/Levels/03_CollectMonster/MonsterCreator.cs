@@ -1,5 +1,5 @@
 using UnityEngine;
-using Game.Management;
+using Game.Services;
 using Game.Data;
 using Game.Characters;
 using UnityEngine.Events;
@@ -28,7 +28,7 @@ namespace Game.Levels.CollectMonster
         {
             Egg egg = session.Egg;
             Monster monster = PickMonster(egg.Rarity, egg.Size);
-            GameObject spawnedPrefab = Singleton.Pooler.Spawn(monster.Prefab, monsterParent.position, monsterParent.rotation, monsterParent);
+            GameObject spawnedPrefab = ServiceRegistry.Pooler.Spawn(monster.Prefab, monsterParent.position, monsterParent.rotation, monsterParent);
             spawnedPrefab.GetComponent<Poser>().SetPosing(true);
 
             OnMonsterNameSet?.Invoke(monster.Name);

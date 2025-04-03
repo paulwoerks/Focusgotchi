@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Management.Pooling
+namespace Game.Services.Pooling
 {
     [System.Serializable]
     ///<summary>

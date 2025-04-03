@@ -1,7 +1,7 @@
 using System;
 using Game.Characters;
 using Game.Data;
-using Game.Management;
+using Game.Services;
 using Game.UI;
 using TMPro;
 using UnityEngine;
@@ -56,8 +56,8 @@ namespace Game.Levels.Main
 #if UNITY_EDITOR
             mockupMonsters.SetActive(false);
 #endif
-            if (monsterModel != null) Singleton.Pooler.Despawn(monsterModel);
-            monsterModel = Singleton.Pooler.Spawn(activeMonster.Prefab, monsterHolder.position, monsterHolder.rotation, monsterHolder);
+            if (monsterModel != null) ServiceRegistry.Pooler.Despawn(monsterModel);
+            monsterModel = ServiceRegistry.Pooler.Spawn(activeMonster.Prefab, monsterHolder.position, monsterHolder.rotation, monsterHolder);
         }
 
         void SpawnEvolutionSockets()

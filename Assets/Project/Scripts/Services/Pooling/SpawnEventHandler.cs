@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Game.Management.Pooling
+namespace Game.Services.Pooling
 {
     public class SpawnEventHandler : MonoBehaviour, ISpawnable, IDespawnable
     {
