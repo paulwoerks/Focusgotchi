@@ -22,11 +22,6 @@ namespace Game.Services.FileIO
             saveData.SaveGame();
         }
 
-        void OnDestroy()
-        {
-            ServiceLocator.Instance.Unregister<SaveSystem>();
-        }
-
         void OnApplicationFocus(bool focus)
         {
             Action action = focus ? saveData.LoadTimeStamp : saveData.SaveTimeStamp;

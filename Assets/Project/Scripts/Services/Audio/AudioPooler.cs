@@ -28,11 +28,6 @@ namespace Game.Services.Audio
             CreateTracks();
         }
 
-        void OnDestroy()
-        {
-            ServiceLocator.Instance.Unregister<AudioPooler>();
-        }
-
         void OnDisable() => StopAllCoroutines();
 
         /// <summary>

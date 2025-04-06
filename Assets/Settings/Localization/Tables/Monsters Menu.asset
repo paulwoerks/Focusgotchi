@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
-  m_Name: StringsTable
+  m_Name: Monsters Menu
   m_EditorClassIdentifier: 
-  m_SharedTableData: {fileID: 11400000, guid: d050ba881941744b39fc6dee417e937a, type: 2}
+  m_SharedTableData: {fileID: 11400000, guid: a78ec31efb3804b038ec718a09fa64ee, type: 2}
   m_Tables:
-  - {fileID: 11400000, guid: 4b0d0a463f09e425bb1dfe1622c99f68, type: 2}
-  - {fileID: 11400000, guid: 6e4b7e4af72324546b89bc256ee090eb, type: 2}
+  - {fileID: 11400000, guid: b7045a2849d754f1e83ad072545d071e, type: 2}
+  - {fileID: 11400000, guid: 05265ffb7ee4840819a16ac8b4d69f69, type: 2}
   m_Extensions: []
   m_Group: String Table
   references:

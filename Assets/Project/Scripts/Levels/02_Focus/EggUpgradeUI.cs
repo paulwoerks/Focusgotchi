@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using Game.Data;
+using Game.Events;
 
 namespace Game.Levels.Focus
 {

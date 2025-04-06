@@ -2,6 +2,7 @@ using UnityEngine;
 using Game.Services;
 using Game.Data;
 using Game.Characters;
+using Game.Events;
 using UnityEngine.Events;
 using System.Collections.Generic;
 

@@ -17,13 +17,43 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 013e4997dceeb42238425d0553decebd
   m_SerializeEntries:
+  - m_GUID: 1364a9da667834634a817d877fdca213
+    m_Address: Assets/Settings/Localization/Tables/Set Timer Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fcdc971dce9c460082081dc2dd90e83
+    m_Address: Assets/Settings/Localization/Tables/GUI Settings Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6749a94be7df84c3283bc334438bf01d
     m_Address: Assets/Settings/Localization/AssetTable Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d050ba881941744b39fc6dee417e937a
-    m_Address: Assets/Settings/Localization/StringsTable Shared Data.asset
+  - m_GUID: 6bbdba851e27742b899d4085fc11d103
+    m_Address: Assets/Settings/Localization/Tables/Session Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a78ec31efb3804b038ec718a09fa64ee
+    m_Address: Assets/Settings/Localization/Tables/Monsters Menu Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a85b5e79ec02247448413f716aacc7d3
+    m_Address: Assets/Settings/Localization/Tables/Button Actions Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9fd35c14dbf64101a838e9ff47755ad
+    m_Address: Assets/Settings/Localization/Tables/Main Menu Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9278d116a849459ab7fbd8a8ab19354
+    m_Address: Assets/Settings/Localization/Tables/App Info Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

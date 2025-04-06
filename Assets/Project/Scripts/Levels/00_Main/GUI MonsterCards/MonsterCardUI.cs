@@ -2,6 +2,7 @@ using Game.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Game.Events;
 
 namespace Game.Levels.Main
 {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game
+namespace Game.Events
 {
     public class EventAnimator : MonoBehaviour
     {

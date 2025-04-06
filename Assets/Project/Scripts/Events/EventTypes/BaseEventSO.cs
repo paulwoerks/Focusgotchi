@@ -1,58 +1,49 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Base Class of SO Channels. Functions like a Radio. Objects can Subscribe / Unsubscribe to channels and send stuff</summary>
 public abstract class BaseEventSO : ScriptableObject
 {
     public bool debug = false;
-    public Subscribers subscribers = new();
+    private readonly List<object> subscribers = new();
 
-    void OnDisable()
+#if UNITY_EDITOR
+    private void OnDisable()
     {
-        subscribers.Clear();
+        ClearSubscribers();
     }
+#endif
 
     public virtual void Subscribe(object subscriber)
     {
-        if (subscriber == null)
-            return;
-
-        if (subscriber.GetType().Equals(typeof(GameObject)))
-        {
-            subscribers.GameObjects.Add((GameObject)subscriber);
-        }
-
-        else if (subscriber.GetType().Equals(typeof(ScriptableObject)))
-        {
-            subscribers.ScriptableObjects.Add((ScriptableObject)subscriber);
-        }
+        if (subscriber == null || subscribers.Contains(subscriber)) return;
+        subscribers.Add(subscriber);
     }
+
     public virtual void Unsubscribe(object subscriber)
     {
-        if (subscriber == null)
-            return;
-
-        if (subscriber.GetType().Equals(typeof(GameObject)))
-        {
-            subscribers.GameObjects.Remove((GameObject)subscriber);
-        }
-
-        else if (subscriber.GetType().Equals(typeof(ScriptableObject)))
-        {
-            subscribers.ScriptableObjects.Remove((ScriptableObject)subscriber);
-        }
+        if (subscriber == null) return;
+        subscribers.Remove(subscriber);
     }
 
-    [System.Serializable]
-    public class Subscribers
+    protected void RaiseEvent()
     {
-        public List<GameObject> GameObjects = new();
-        public List<ScriptableObject> ScriptableObjects = new();
-
-        public void Clear()
+        for (int i = subscribers.Count - 1; i >= 0; i--)
         {
-            GameObjects.Clear();
-            ScriptableObjects.Clear();
+            if (subscribers[i] == null)
+            {
+                subscribers.RemoveAt(i);
+                continue;
+            }
+
+            // hier kannst du zb per Interface Cast oder UnityEvent aufrufen
         }
+
+        if (debug)
+            Debug.Log($"{name} Event Raised with {subscribers.Count} subscribers.");
+    }
+
+    private void ClearSubscribers()
+    {
+        subscribers.Clear();
     }
 }

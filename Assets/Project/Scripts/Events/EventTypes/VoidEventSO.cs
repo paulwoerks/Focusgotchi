@@ -1,19 +1,18 @@
 using System;
 using UnityEngine;
 
-namespace Game
+namespace Game.Events
 {
-    /// <summary>Event with no value</summary>
     [CreateAssetMenu(fileName = "VoidEvent", menuName = "Events/Void Event")]
     public class VoidEventSO : BaseEventSO
     {
-        public event Action OnInvoke; // calls listeners when triggered.
+        public event Action OnInvoke;
 
-        ///<summary>Trigger the event</summary>
         public void Invoke()
         {
-            if (debug) Debug.Log($"{name}.Invoke()");
-            if (OnInvoke != null) OnInvoke();
+            if (OnInvoke == null) return;
+            OnInvoke();
+            RaiseEvent();
         }
 
         public void Subscribe(Action call, object subscriber)

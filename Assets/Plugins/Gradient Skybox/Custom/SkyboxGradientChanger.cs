@@ -1,6 +1,6 @@
 using UnityEngine;
 using Game.Data;
-using Game.Services;
+using Game.Events;
 
 namespace Game.Plugins.GradientSkybox
 {

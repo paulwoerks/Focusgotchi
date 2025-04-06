@@ -3,7 +3,8 @@
     "rootNamespace": "Game.Data.Settings",
     "references": [
         "GUID:eec0964c48f6f4e40bc3ec2257ccf8c5",
-        "GUID:6055be8ebefd69e48b49212b09b47b2f"
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:64940477a79f449d993eafe8e4b4fc8a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

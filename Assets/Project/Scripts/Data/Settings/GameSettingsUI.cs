@@ -1,24 +1,31 @@
 using UnityEngine;
-using UnityEngine.UI;
+using Game.UI;
 
 namespace Game.Data.Settings
 {
     public class GameSettingsUI : MonoBehaviour
     {
         [SerializeField] GameSettingsSO settings;
-        [SerializeField] Slider musicSlider;
-        [SerializeField] Slider sfxSlider;
-        [SerializeField] ToggleGroup graphicsQualityToggles;
-        [SerializeField] ToggleGroup frameRateToggles;
-        [SerializeField] Toggle haptics;
+        [SerializeField] ButtonUI frameRateButton;
+        [SerializeField] ButtonUI graphicsQualityButton;
+        [SerializeField] ButtonUI musicToggle;
+        [SerializeField] ButtonUI sfxToggle;
+        [SerializeField] ButtonUI languageButton;
+        [SerializeField] ButtonUI hapticsToggle;
 
         void OnEnable()
         {
-            SetMusicUI();
-            SetSFXUI();
-            SetGraphicsQualityUI();
-            SetFrameRateUI();
-            SetHapticsUI();
+            musicToggle.SetActive(settings.Music.IsOn);
+            musicToggle.SetText(settings.Music.IsOn ? "ON" : "OFF");
+
+            sfxToggle.SetActive(settings.SFX.IsOn);
+            sfxToggle.SetText(settings.SFX.IsOn ? "ON" : "OFF");
+
+            UpdateGraphicsQualityButton();
+            UpdateFrameRateButton();
+            UpdateHapticsToggle();
+            UpdateHapticsToggle();
+            UpdateLanguageButton();
         }
 
         public void Save()
@@ -28,29 +35,66 @@ namespace Game.Data.Settings
         public void SetNextLanguage()
         {
             settings.Language.SetNext();
+            UpdateLanguageButton();
         }
-        public void SetLanguage(string language) => settings.Language.Set(language);
-        public void SetMusic(float volume) => settings.Music.Set(volume);
-        public void SetSFX(float volume) => settings.SFX.Set(volume);
-        public void SetQualityLevel(int level) => settings.GraphicsQuality.Set(level);
-        public void SetFrameRate(int frameRate) => settings.FrameRate.Set(frameRate);
-        public void SetHapticsEnabled(bool isEnabled) => settings.Haptics.Set(isEnabled);
-
-        void SetMusicUI() => musicSlider.value = settings.Music.Get();
-        void SetSFXUI() => sfxSlider.value = settings.SFX.Get();
-
-        void SetGraphicsQualityUI()
+        public void SetMusic()
         {
-            int activeIndex = settings.GraphicsQuality.Get();
-            Toggle toggle = graphicsQualityToggles.transform.GetChild(activeIndex).GetComponent<Toggle>();
-            toggle.isOn = true;
+            settings.Music.Toggle();
+            musicToggle.SetActive(settings.Music.IsOn);
+            musicToggle.SetText(settings.Music.IsOn ? "ON" : "OFF");
         }
-        void SetFrameRateUI()
+
+        public void SetSFX()
         {
-            int activeIndex = settings.FrameRate.Get() == 60 ? 1 : 0;
-            Toggle toggle = frameRateToggles.transform.GetChild(activeIndex).GetComponent<Toggle>();
-            toggle.isOn = true;
+            settings.SFX.Toggle();
+            sfxToggle.SetActive(settings.SFX.IsOn);
+            sfxToggle.SetText(settings.SFX.IsOn ? "ON" : "OFF");
         }
-        void SetHapticsUI() => haptics.isOn = settings.Haptics.IsEnabled;
+        public void SetNextQualityLevel()
+        {
+            settings.GraphicsQuality.Set((settings.GraphicsQuality.Get() + 1) % 3);
+            UpdateGraphicsQualityButton();
+        }
+        public void SetNextFrameRate()
+        {
+            settings.FrameRate.Set(settings.FrameRate.Get() == 60 ? 30 : 60);
+            UpdateFrameRateButton();
+        }
+        public void SetHaptics()
+        {
+            settings.Haptics.Set(!settings.Haptics.IsEnabled);
+            UpdateHapticsToggle();
+        }
+
+        void UpdateGraphicsQualityButton()
+        {
+            string qualityLevel = "";
+            switch (settings.GraphicsQuality.Get())
+            {
+                case 0:
+                    qualityLevel = "Low";
+                    break;
+                case 1:
+                    qualityLevel = "Balanced";
+                    break;
+                case 2:
+                    qualityLevel = "High";
+                    break;
+            }
+            graphicsQualityButton.SetText(qualityLevel);
+        }
+        void UpdateFrameRateButton()
+        {
+            frameRateButton.SetText(settings.FrameRate.Get().ToString());
+        }
+        void UpdateLanguageButton()
+        {
+            languageButton.SetText(settings.Language.Get().ToString());
+        }
+        void UpdateHapticsToggle()
+        {
+            hapticsToggle.SetActive(settings.Haptics.IsEnabled);
+            hapticsToggle.SetText(settings.Haptics.IsEnabled ? "ON" : "OFF");
+        }
     }
 }

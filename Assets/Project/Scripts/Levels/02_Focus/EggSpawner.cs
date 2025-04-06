@@ -1,5 +1,5 @@
 using UnityEngine;
-using Game.Services.Pooling;
+using Game.Events;
 using UnityEngine.Events;
 using Game.Data;
 using Game.Services;

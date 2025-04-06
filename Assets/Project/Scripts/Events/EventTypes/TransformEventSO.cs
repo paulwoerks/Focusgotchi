@@ -1,27 +1,35 @@
 using System;
 using UnityEngine;
 
-/// <summary>Channel with an Integer value</summary>
-[CreateAssetMenu(fileName = "TransformEvent", menuName = "Events/Transform Event")]
-public class TransformEventSO : BaseEventSO
+namespace Game.Events
 {
-    event Action<Transform> Event; // calls listeners when triggered.
-
-    ///<summary>Trigger the event</summary>
-    public void Invoke(Transform value)
+    [CreateAssetMenu(fileName = "TransformEvent", menuName = "Events/Transform Event")]
+    public class TransformEventSO : BaseEventSO
     {
-        Event?.Invoke(value);
-    }
+        [SerializeField] private Transform value;
 
-    public void Subscribe(Action<Transform> action, object subscriber)
-    {
-        Event += action;
-        base.Subscribe(subscriber);
-    }
+        public Transform Value => value;
 
-    public void Unsubscribe(Action<Transform> action, object subscriber)
-    {
-        Event -= action;
-        base.Unsubscribe(subscriber);
+        public event Action<Transform> OnInvoke;
+
+        public void Invoke(Transform value)
+        {
+            if (OnInvoke == null) return;
+            this.value = value;
+            OnInvoke(value);
+            RaiseEvent();
+        }
+
+        public void Subscribe(Action<Transform> call, object subscriber)
+        {
+            OnInvoke += call;
+            base.Subscribe(subscriber);
+        }
+
+        public void Unsubscribe(Action<Transform> call, object subscriber)
+        {
+            OnInvoke -= call;
+            base.Unsubscribe(subscriber);
+        }
     }
 }

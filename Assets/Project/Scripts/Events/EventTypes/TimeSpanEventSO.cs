@@ -3,22 +3,21 @@ using UnityEngine;
 
 namespace Game.Events
 {
-    /// <summary>Event with a string value</summary>
     [CreateAssetMenu(fileName = "TimeSpanEvent", menuName = "Events/TimeSpan Event")]
     public class TimeSpanEventSO : BaseEventSO
     {
-        [SerializeField] TimeSpan value;
+        [SerializeField] private TimeSpan value;
 
         public TimeSpan Value => value;
 
-        public event Action<TimeSpan> OnInvoke; // calls listeners when triggered.
+        public event Action<TimeSpan> OnInvoke;
 
-        ///<summary>Trigger the event</summary>
         public void Invoke(TimeSpan value)
         {
             if (OnInvoke == null) return;
             this.value = value;
             OnInvoke(value);
+            RaiseEvent();
         }
 
         public void Subscribe(Action<TimeSpan> call, object subscriber)

@@ -1,24 +1,23 @@
 using System;
 using UnityEngine;
 
-namespace Game
+namespace Game.Events
 {
-    /// <summary>Event with a string value</summary>
     [CreateAssetMenu(fileName = "StringEvent", menuName = "Events/String Event")]
     public class StringEventSO : BaseEventSO
     {
-        [SerializeField] string value;
+        [SerializeField] private string value;
 
         public string Value => value;
 
-        public event Action<string> OnInvoke; // calls listeners when triggered.
+        public event Action<string> OnInvoke;
 
-        ///<summary>Trigger the event</summary>
         public void Invoke(string value)
         {
             if (OnInvoke == null) return;
             this.value = value;
             OnInvoke(value);
+            RaiseEvent();
         }
 
         public void Subscribe(Action<string> call, object subscriber)

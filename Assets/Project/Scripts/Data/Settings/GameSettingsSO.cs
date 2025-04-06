@@ -94,51 +94,65 @@ namespace Game.Data.Settings
     [System.Serializable]
     public class MusicSetting
     {
-        [SerializeField, Range(0f, 1f)] float volume = 1f;
+        bool isOn = true;
         [SerializeField] AudioMixer channel;
         private const string KEY = "MusicVolume";
-        public float Get() => volume;
+        public bool IsOn => isOn;
         public void Load()
         {
-            volume = PlayerPrefs.GetFloat(KEY, 1f);
-            Set(volume);
+            isOn = PlayerPrefs.GetInt(KEY, 1) == 0 ? false : true;
+            Set();
         }
 
         public void Save()
         {
-            PlayerPrefs.SetFloat(KEY, volume);
+            int volume = isOn ? 1 : 0;
+            PlayerPrefs.SetInt(KEY, volume);
         }
 
-        public void Set(float volume)
+        public void Set()
         {
-            this.volume = volume;
+            int volume = isOn ? 1 : 0;
             float db = Mathf.Lerp(-80, 0, volume);
             channel.SetFloat(KEY, db);
+        }
+
+        public void Toggle()
+        {
+            isOn = !isOn;
+            Set();
         }
     }
     [System.Serializable]
     public class SFXSetting
     {
-        [SerializeField, Range(0f, 1f)] float volume = 1f;
+        bool isOn = true;
         [SerializeField] AudioMixer channel;
         private const string KEY = "SFXVolume";
-        public float Get() => volume;
+        public bool IsOn => isOn;
         public void Load()
         {
-            volume = PlayerPrefs.GetFloat(KEY, 1f);
-            Set(volume);
+            isOn = PlayerPrefs.GetInt(KEY, 1) == 0 ? false : true;
+            Set();
         }
 
         public void Save()
         {
-            PlayerPrefs.SetFloat(KEY, volume);
+            int volume = isOn ? 1 : 0;
+            PlayerPrefs.SetInt(KEY, volume);
         }
 
-        public void Set(float volume)
+        public void Set()
         {
-            this.volume = volume;
+            int volume = isOn ? 1 : 0;
             float db = Mathf.Lerp(-80, 0, volume);
             channel.SetFloat(KEY, db);
+        }
+
+        public void Toggle()
+        {
+            isOn = !isOn;
+            Set();
         }
     }
 

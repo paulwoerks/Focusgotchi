@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Game
+namespace Game.Events
 {
     public class VoidEventAction : MonoBehaviour
     {

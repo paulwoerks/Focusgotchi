@@ -21,11 +21,6 @@ namespace Game.Services.Pooling
             ServiceLocator.Instance.Register(this);
             Initiate();
         }
-
-        void OnDestroy()
-        {
-            ServiceLocator.Instance.Unregister<Pooler>();
-        }
         #endregion
 
         #region Public

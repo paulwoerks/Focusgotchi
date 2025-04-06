@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Game.Services;
 using Game.Services.Audio;
+using Game.Events;
 
 namespace Game.UI
 {

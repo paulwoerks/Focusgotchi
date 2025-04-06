@@ -27,11 +27,6 @@ namespace Game.Services.SceneManagement
                 Debug.LogError("SceneHandler: Missing required components!");
         }
 
-        void OnDestroy()
-        {
-            ServiceLocator.Instance.Unregister<SceneTransitionHandler>();
-        }
-
         public void StartTransition(SceneTransition transition)
         {
             if (currentTransition != null) return;

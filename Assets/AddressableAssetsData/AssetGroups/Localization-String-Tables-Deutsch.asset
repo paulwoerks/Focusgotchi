@@ -17,8 +17,44 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: c92563e776ea34e8aaba96f37adccbdb
   m_SerializeEntries:
-  - m_GUID: 4b0d0a463f09e425bb1dfe1622c99f68
-    m_Address: StringsTable_de
+  - m_GUID: 05265ffb7ee4840819a16ac8b4d69f69
+    m_Address: Monsters Menu_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 06c80057670c8430d92978119403b18f
+    m_Address: Session_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d2c2d74407e544659ee1bf7eef6f395
+    m_Address: Button Actions_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 353123b0e469144b090d79648c70f4f2
+    m_Address: Timer_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5cac70786f1644b0c8f0e398de0e56b9
+    m_Address: GUI Settings_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 657793f5ccb1c4965a96234d38720904
+    m_Address: App Info_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6cebb1abd7d4a44c2a94846be66a9183
+    m_Address: Main Menu_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de

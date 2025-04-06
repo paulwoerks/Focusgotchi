@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Sirenix.OdinInspector;
 
-namespace Game
+namespace Game.UI
 {
     public class ButtonStyleUI : MonoBehaviour
     {

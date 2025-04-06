@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Game
+namespace Game.Events
 {
     /// <summary>Event with a bool value</summary>
     [CreateAssetMenu(fileName = "BoolEvent", menuName = "Events/Bool Event")]
@@ -19,6 +19,7 @@ namespace Game
             if (OnInvoke == null) return;
             this.value = value;
             OnInvoke(value);
+            RaiseEvent();  // Aufruf der Base-Event-Raise-Methode
         }
 
         public void Subscribe(Action<bool> call, object subscriber)
