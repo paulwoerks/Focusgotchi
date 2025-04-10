@@ -46,7 +46,7 @@ namespace Game.Services.FileIO
         /// <summary>
         /// Loads an Object locally by fileName. Example Use: 'PlayerHealth health = (PlayerHealth)Load(health, "healthOfPlayer")'
         /// </summary>
-        public T Load<T>(string key, T data, bool debug = false)
+        public T Load<T>(string key, T defaultValue, bool debug = false)
         {
             string path = $"{Application.persistentDataPath}/{subfolder}/{key}.{fileExtention}";
 
@@ -55,16 +55,16 @@ namespace Game.Services.FileIO
             if (!hasSavedFile)
             {
                 if (debug) Debug.LogWarning($"[!]Load '{key}': no file found at: '{path}'. Returning input value");
-                return data;
+                return defaultValue;
             }
 
             FileStream stream = new(path, FileMode.Open);
-            data = (T)GetBinaryFormatter().Deserialize(stream);
+            T storedValue = (T)GetBinaryFormatter().Deserialize(stream);
             stream.Close();
 
             if (debug) Debug.Log($"Load '{key}' from: '{path}'");
 
-            return data;
+            return storedValue;
         }
         #endregion
 

@@ -4,6 +4,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using System.Collections.Generic;
 using UnityEngine.Events;
+using Game.Services;
 
 namespace Game.Data.Settings
 {
@@ -17,7 +18,7 @@ namespace Game.Data.Settings
         public FrameRateSetting FrameRate;
         public HapticsSetting Haptics;
 
-        private void OnEnable() => Load();
+        //private void OnEnable() => Load();
 
         public void Load()
         {
@@ -48,7 +49,7 @@ namespace Game.Data.Settings
 
         public void Load()
         {
-            string savedLanguage = PlayerPrefs.GetString(KEY, LocalizationSettings.SelectedLocale.ToString());
+            string savedLanguage = ServiceRegistry.FileIO.Load(KEY, LocalizationSettings.SelectedLocale.ToString());
 
             List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
             Locale locale = locales.Find(l => l.Identifier.Code == savedLanguage);
@@ -62,7 +63,7 @@ namespace Game.Data.Settings
 
         public void Save()
         {
-            PlayerPrefs.SetString(KEY, LocalizationSettings.SelectedLocale.Identifier.Code.ToString());
+            ServiceRegistry.FileIO.Save(KEY, LocalizationSettings.SelectedLocale.Identifier.Code.ToString());
         }
         public Locale Get() => currentLanguage;
 
@@ -100,14 +101,14 @@ namespace Game.Data.Settings
         public bool IsOn => isOn;
         public void Load()
         {
-            isOn = PlayerPrefs.GetInt(KEY, 1) == 0 ? false : true;
+            isOn = ServiceRegistry.FileIO.Load(KEY, 1) == 0 ? false : true;
             Set();
         }
 
         public void Save()
         {
             int volume = isOn ? 1 : 0;
-            PlayerPrefs.SetInt(KEY, volume);
+            ServiceRegistry.FileIO.Save(KEY, volume);
         }
 
         public void Set()
@@ -132,14 +133,14 @@ namespace Game.Data.Settings
         public bool IsOn => isOn;
         public void Load()
         {
-            isOn = PlayerPrefs.GetInt(KEY, 1) == 0 ? false : true;
+            isOn = ServiceRegistry.FileIO.Load(KEY, 1) == 0 ? false : true;
             Set();
         }
 
         public void Save()
         {
             int volume = isOn ? 1 : 0;
-            PlayerPrefs.SetInt(KEY, volume);
+            ServiceRegistry.FileIO.Save(KEY, volume);
         }
 
         public void Set()
@@ -167,12 +168,12 @@ namespace Game.Data.Settings
 
         public void Load()
         {
-            Set(PlayerPrefs.GetInt(KEY, 2));
+            Set(ServiceRegistry.FileIO.Load(KEY, 2));
         }
 
         public void Save()
         {
-            PlayerPrefs.SetInt(KEY, level);
+            ServiceRegistry.FileIO.Save(KEY, level);
         }
 
         public void Set(int level)
@@ -192,11 +193,11 @@ namespace Game.Data.Settings
         public int Get() => frameRate;
         public void Load()
         {
-            Set(PlayerPrefs.GetInt(KEY, 60));
+            Set(ServiceRegistry.FileIO.Load(KEY, 60));
         }
         public void Save()
         {
-            PlayerPrefs.SetInt(KEY, frameRate);
+            ServiceRegistry.FileIO.Save(KEY, frameRate);
         }
         public void Set(int frameRate)
         {
@@ -216,12 +217,12 @@ namespace Game.Data.Settings
 
         public void Load()
         {
-            Set(PlayerPrefs.GetInt(KEY, 1) == 1 ? true : false);
+            Set(ServiceRegistry.FileIO.Load(KEY, 1) == 1 ? true : false);
         }
 
         public void Save()
         {
-            PlayerPrefs.SetInt(KEY, isEnabled == true ? 1 : 0);
+            ServiceRegistry.FileIO.Save(KEY, isEnabled == true ? 1 : 0);
         }
         public void Set(bool enable)
         {

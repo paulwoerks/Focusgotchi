@@ -5,7 +5,7 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - saveData: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
-  executionOrder: 0
+  executionOrder: -50
   icon: {instanceID: 0}
   userData: 
   assetBundleName: 
