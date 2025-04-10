@@ -6,6 +6,7 @@ namespace Game.Services
 {
     public class ServiceLocator
     {
+        [SerializeField] bool debug;
         private static ServiceLocator instance;
         public static ServiceLocator Instance => instance ??= new ServiceLocator();
 
@@ -16,7 +17,7 @@ namespace Game.Services
             var type = typeof(T);
             if (services.ContainsKey(type))
             {
-                Debug.LogWarning($"Service {type.Name} ist bereits registriert!");
+                if (debug) Debug.LogWarning($"Service {type.Name} ist bereits registriert!");
                 return;
             }
             services[type] = service;

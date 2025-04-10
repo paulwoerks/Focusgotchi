@@ -3,11 +3,16 @@ using UnityEngine;
 namespace Game.Data
 {
     [CreateAssetMenu(menuName = "Data/Rarities/Database")]
-    public class RaritiesDB : ScriptableObject
+    public class RaritiesDB : ScriptableObject, IInitializable
     {
         [SerializeField] public RaritySO[] rarities;
 
         private void OnValidate()
+        {
+            Initialize();
+        }
+
+        public void Initialize()
         {
             for (int i = 0; i < rarities.Length; i++)
             {

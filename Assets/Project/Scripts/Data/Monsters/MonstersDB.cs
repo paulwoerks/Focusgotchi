@@ -7,7 +7,7 @@ using Game.Events;
 namespace Game.Data
 {
     [CreateAssetMenu(menuName = "Data/Monsters/Database")]
-    public class MonstersDB : ScriptableObject
+    public class MonstersDB : ScriptableObject, IInitializable
     {
         [SerializeField] MonsterFamilySO[] families;
         [SerializeField] protected List<Monster> allMonsters = new();
@@ -25,6 +25,11 @@ namespace Game.Data
 
         void OnValidate()
         {
+            Initialize();
+        }
+
+        public void Initialize()
+        {
             for (int i = 0; i < 3; i++)
             {
                 monstersAtStages[i] = new();
@@ -34,6 +39,7 @@ namespace Game.Data
 
             foreach (MonsterFamilySO pedigree in families)
             {
+                pedigree.Initialize();
                 foreach (MonsterPresetSO preset in pedigree.Monsters)
                 {
                     Monster monster = new Monster(preset, 0, false);
@@ -43,6 +49,8 @@ namespace Game.Data
                 }
             }
         }
+
+
 
         #region Getters
         public Monster GetMonster(string Name) => nameDictionary[Name];

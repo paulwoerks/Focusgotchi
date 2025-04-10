@@ -49,7 +49,7 @@ namespace Game.Data.Settings
 
         public void Load()
         {
-            string savedLanguage = ServiceRegistry.FileIO.Load(KEY, LocalizationSettings.SelectedLocale.ToString());
+            string savedLanguage = ServiceRegistry.FileIO.Load(KEY, LocalizationSettings.SelectedLocale.Identifier.ToString());
 
             List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
             Locale locale = locales.Find(l => l.Identifier.Code == savedLanguage);

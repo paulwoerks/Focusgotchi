@@ -41,7 +41,7 @@ namespace Game.Levels
         void SpawnPrefab(string _ = default)
         {
             GameObject oldPrefab = spawnedPrefab;
-            GameObject newPrefab = session.Egg.Prefab;
+            GameObject newPrefab = session?.Egg.Prefab ?? null;
             if (newPrefab == null) return;
             spawnedPrefab = ServiceRegistry.Pooler.Spawn(newPrefab, prefabParent.position, transform.rotation, prefabParent);
 
