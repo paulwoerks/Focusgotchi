@@ -2,7 +2,8 @@
     "name": "Game.Data",
     "rootNamespace": "Game.Data",
     "references": [
-        "GUID:fd5709d71d787404eb81c15f7ebfc0ec"
+        "GUID:fd5709d71d787404eb81c15f7ebfc0ec",
+        "GUID:eec0964c48f6f4e40bc3ec2257ccf8c5"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

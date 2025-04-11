@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f604e83d5ccb4027a97f64a6f1ff228, type: 3}
   m_Name: MonstersDB
   m_EditorClassIdentifier: 
+  debug: 1
   families:
   - {fileID: 11400000, guid: 9fbcd579d9cbf4105b1521d09df0a21b, type: 2}
   - {fileID: 11400000, guid: 94a6a2e34db66491abd9264f766612d3, type: 2}

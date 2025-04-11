@@ -9,6 +9,7 @@ namespace Game.Data
     [CreateAssetMenu(menuName = "Data/Monsters/Database")]
     public class MonstersDB : ScriptableObject, IInitializable
     {
+        [SerializeField] bool debug;
         [SerializeField] MonsterFamilySO[] families;
         [SerializeField] protected List<Monster> allMonsters = new();
         private List<Monster>[] monstersAtStages = new List<Monster>[3];
@@ -100,6 +101,7 @@ namespace Game.Data
         [Button("Reset All Monsters")]
         public void ResetAllMonsters()
         {
+            if (debug) Debug.Log("ResetAllMonsters() invoked.");
             List<Monster> monsters = new List<Monster>(nameDictionary.Values);
             foreach (Monster monster in monsters)
             {
@@ -110,6 +112,7 @@ namespace Game.Data
         }
         public void SetMonsterCount(string monsterName, int count)
         {
+            if (debug) Debug.Log($"SetMonsterCount({monsterName}, {count}) invoked.");
             Monster monster = nameDictionary[monsterName];
             monster.SetCount(count);
             if (monster.Count > 0 && !monster.IsUnlocked)
@@ -120,6 +123,7 @@ namespace Game.Data
         }
         public void AddMonsterCount(string monsterName, int count)
         {
+            if (debug) Debug.Log($"AddMonsterCount({monsterName}, {count}) invoked.");
             Monster monster = nameDictionary[monsterName];
             monster.AddCount(count);
             if (monster.Count > 0 && !monster.IsUnlocked)

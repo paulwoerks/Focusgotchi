@@ -3,7 +3,9 @@ guid: 1f604e83d5ccb4027a97f64a6f1ff228
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - OnEvolvableMonsterChanged: {fileID: 11400000, guid: 4db76a792a0b946f7b61eb6f5dfb36ed,
+      type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

@@ -1,6 +1,5 @@
 using Game.Services;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace Game
 {

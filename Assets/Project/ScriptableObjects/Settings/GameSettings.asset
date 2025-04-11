@@ -12,18 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67ae8dccdf4ae47b2b1cedf801bd24e4, type: 3}
   m_Name: GameSettings
   m_EditorClassIdentifier: 
+  debug: 1
   Language:
     currentLanguage: {fileID: 11400000, guid: f259cb0a4534b478faa83e6cfc213bd7, type: 2}
   Music:
-    volume: 0.6102423
     channel: {fileID: 24100000, guid: e364d23b1f6644d01aef4715630ba97f, type: 2}
-  SFX:
-    volume: 0.45557657
+  Sound:
     channel: {fileID: 24100000, guid: e364d23b1f6644d01aef4715630ba97f, type: 2}
   GraphicsQuality:
-    level: 2
+    level: 0
   FrameRate:
-    frameRate: 60
+    frameRate: 0
   Haptics:
     isEnabled: 1
     OnSetHaptics:

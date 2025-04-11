@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   debug: 0
   inputData: {fileID: 11400000, guid: 4b7fff5b409d94ff0a8daed6dc256058, type: 2}
---- !u!1 &2132523724397868691
+--- !u!1 &1885991202309103354
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -54,22 +54,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8537169850453330433}
-  - component: {fileID: 7417351308886303048}
+  - component: {fileID: 1105287821697616413}
+  - component: {fileID: 449946613417349026}
   m_Layer: 0
-  m_Name: Settings
+  m_Name: GameManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8537169850453330433
+--- !u!4 &1105287821697616413
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132523724397868691}
+  m_GameObject: {fileID: 1885991202309103354}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -78,19 +78,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6687432951226311921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7417351308886303048
+--- !u!114 &449946613417349026
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132523724397868691}
+  m_GameObject: {fileID: 1885991202309103354}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a6e7540b1c1a4e659cf01fb70e87492, type: 3}
+  m_Script: {fileID: 11500000, guid: b2dd7401681324ae6aa3bc622501044d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameSettings: {fileID: 11400000, guid: 5a1095035c12b401a8ea2ee2ab595681, type: 2}
+  monstersDB: {fileID: 11400000, guid: 1a432b44251974706bff33c3f790d7a6, type: 2}
+  raritiesDB: {fileID: 11400000, guid: 08e401d7e6f474c61b7359cbbd46364c, type: 2}
+  gradientsDB: {fileID: 11400000, guid: 611f741ff29674b728503da59d96a4f2, type: 2}
+  saveGame: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
 --- !u!1 &3204823881214291466
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,15 +239,13 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1105287821697616413}
   - {fileID: 3591929457075678039}
-  - {fileID: 6711734423060805581}
-  - {fileID: 8537169850453330433}
   - {fileID: 2969564512551833484}
   - {fileID: 5724859718585904619}
   - {fileID: 647903375795541475}
   - {fileID: 2778327678550209959}
   - {fileID: 4752428100223885975}
-  - {fileID: 940448195502407260}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9173320177288994062
@@ -259,51 +260,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d95826b001232467a906e64017536ca4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &4623767099619914244
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6711734423060805581}
-  - component: {fileID: 421676544206294269}
-  m_Layer: 0
-  m_Name: FileManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
---- !u!4 &6711734423060805581
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4623767099619914244}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6687432951226311921}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &421676544206294269
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4623767099619914244}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b649ce58664146b4bd0a3a03aa9a46e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  saveData: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
 --- !u!1 &6494640490318156754
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,53 +335,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &7720844619266463399
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 940448195502407260}
-  - component: {fileID: 5985383255376439232}
-  m_Layer: 0
-  m_Name: Initializer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &940448195502407260
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7720844619266463399}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6687432951226311921}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5985383255376439232
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7720844619266463399}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b757fae20c94b4ef495c50444e7704ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  monstersDB: {fileID: 11400000, guid: 1a432b44251974706bff33c3f790d7a6, type: 2}
-  raritiesDB: {fileID: 11400000, guid: 08e401d7e6f474c61b7359cbbd46364c, type: 2}
-  gradientsDB: {fileID: 11400000, guid: 611f741ff29674b728503da59d96a4f2, type: 2}
 --- !u!1001 &1310397381271718080
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -23,6 +23,11 @@ namespace Game.Services
             services[type] = service;
         }
 
+        public bool HasRegistered<T>()
+        {
+            return services.ContainsKey(typeof(T));
+        }
+
         public T Get<T>()
         {
             if (services.TryGetValue(typeof(T), out var service))
