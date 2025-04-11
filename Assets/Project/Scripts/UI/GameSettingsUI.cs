@@ -1,13 +1,11 @@
 using UnityEngine;
 using Game.Data;
-using Game.Services.FileIO;
 
 namespace Game.UI
 {
     public class GameSettingsUI : MonoBehaviour
     {
         [SerializeField] GameSettingsSO settings;
-        [SerializeField] SaveGameSO saveGame;
         [SerializeField] ButtonUI frameRateButton;
         [SerializeField] ButtonUI graphicsQualityButton;
         [SerializeField] ButtonUI musicToggle;
@@ -17,11 +15,11 @@ namespace Game.UI
 
         void OnEnable()
         {
-            musicToggle.SetActive(settings.Music.Get());
-            musicToggle.SetText(settings.Music.Get() ? "ON" : "OFF");
+            musicToggle.SetActive(settings.IsMusicOn);
+            musicToggle.SetText(settings.IsMusicOn ? "ON" : "OFF");
 
-            sfxToggle.SetActive(settings.Sound.Get());
-            sfxToggle.SetText(settings.Sound.Get() ? "ON" : "OFF");
+            sfxToggle.SetActive(settings.IsSoundOn);
+            sfxToggle.SetText(settings.IsSoundOn ? "ON" : "OFF");
 
             UpdateGraphicsQualityButton();
             UpdateFrameRateButton();
@@ -30,48 +28,44 @@ namespace Game.UI
             UpdateLanguageButton();
         }
 
-        public void Save()
-        {
-            saveGame.Save();
-        }
         public void SetNextLanguage()
         {
-            settings.Language.SetNext();
+            settings.SelectNextLanguage();
             UpdateLanguageButton();
         }
         public void SetMusic()
         {
-            settings.Music.Toggle();
-            musicToggle.SetActive(settings.Music.Get());
-            musicToggle.SetText(settings.Music.Get() ? "ON" : "OFF");
+            settings.ToggleMusic();
+            musicToggle.SetActive(settings.IsMusicOn);
+            musicToggle.SetText(settings.IsMusicOn ? "ON" : "OFF");
         }
 
         public void SetSFX()
         {
-            settings.Sound.Toggle();
-            sfxToggle.SetActive(settings.Sound.Get());
-            sfxToggle.SetText(settings.Sound.Get() ? "ON" : "OFF");
+            settings.ToggleSound();
+            sfxToggle.SetActive(settings.IsSoundOn);
+            sfxToggle.SetText(settings.IsSoundOn ? "ON" : "OFF");
         }
         public void SetNextQualityLevel()
         {
-            settings.GraphicsQuality.Set((settings.GraphicsQuality.Get() + 1) % 3);
+            settings.SetGraphicsLevel((settings.GraphicsLevel + 1) % 3);
             UpdateGraphicsQualityButton();
         }
         public void SetNextFrameRate()
         {
-            settings.FrameRate.Set(settings.FrameRate.Get() == 60 ? 30 : 60);
+            settings.SetFramerate(settings.Framerate == 60 ? 30 : 60);
             UpdateFrameRateButton();
         }
         public void SetHaptics()
         {
-            settings.Haptics.Set(!settings.Haptics.Get());
+            settings.ToggleHaptics();
             UpdateHapticsToggle();
         }
 
         void UpdateGraphicsQualityButton()
         {
             string qualityLevel = "";
-            switch (settings.GraphicsQuality.Get())
+            switch (settings.GraphicsLevel)
             {
                 case 0:
                     qualityLevel = "Low";
@@ -87,16 +81,16 @@ namespace Game.UI
         }
         void UpdateFrameRateButton()
         {
-            frameRateButton.SetText(settings.FrameRate.Get().ToString());
+            frameRateButton.SetText(settings.Framerate.ToString());
         }
         void UpdateLanguageButton()
         {
-            languageButton.SetText(settings.Language.Get().ToString());
+            languageButton.SetText(settings.Language.ToString());
         }
         void UpdateHapticsToggle()
         {
-            hapticsToggle.SetActive(settings.Haptics.Get());
-            hapticsToggle.SetText(settings.Haptics.Get() ? "ON" : "OFF");
+            hapticsToggle.SetActive(settings.HasHaptics);
+            hapticsToggle.SetText(settings.HasHaptics ? "ON" : "OFF");
         }
     }
 }

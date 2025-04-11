@@ -17,20 +17,19 @@ namespace Game.Services
         void Awake()
         {
             Init();
-            Load();
         }
 
         void OnApplicationPause(bool pause)
         {
             if (!pause)
-                Load();
+                saveGame.Load();
             else
-                Save();
+                saveGame.Save();
         }
 
         void OnApplicationQuit()
         {
-            Save();
+            saveGame.Save();
         }
 
 
@@ -42,16 +41,6 @@ namespace Game.Services
             monstersDB.Initialize();
             raritiesDB.Initialize();
             gradientsDB.Initialize();
-        }
-
-        void Load()
-        {
-            saveGame.Load();
-        }
-
-        void Save()
-        {
-            saveGame.Save();
         }
     }
 }

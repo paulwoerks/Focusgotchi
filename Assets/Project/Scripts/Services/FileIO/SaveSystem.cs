@@ -9,6 +9,16 @@ namespace Game.Services.FileIO
         static readonly string subfolder = "fileio";
         static readonly string fileExtension = "json";
 
+        [Serializable]
+        private class PrimitiveWrapper<T>
+        {
+            public T value;
+            public PrimitiveWrapper(T value)
+            {
+                this.value = value;
+            }
+        }
+
         public void Save<T>(string key, T data, bool debug = false)
         {
             string path = $"{Application.persistentDataPath}/{subfolder}";
@@ -20,41 +30,55 @@ namespace Game.Services.FileIO
 
             try
             {
-                string json = JsonUtility.ToJson(data, true);
+                // Prüfen ob primitiver Datentyp
+                object dataToSave = data;
+
+                if (typeof(T).IsPrimitive || data is string)
+                {
+                    dataToSave = new PrimitiveWrapper<T>(data);
+                }
+
+                string json = JsonUtility.ToJson(dataToSave, true);
                 File.WriteAllText(fullPath, json);
 
-                if (debug) Debug.Log($"[S] {data} to {fullPath}");
+                if (debug)
+                    Debug.Log($"[SaveSystem] Saved '{key}' to {fullPath}\n{json}");
             }
             catch (Exception e)
             {
-                Debug.LogError($"[S] failed: {e.Message}");
+                Debug.LogError($"[SaveSystem] Failed to save '{key}' at {fullPath}\n{e}");
             }
         }
 
-        public T Load<T>(string key, T defaultValue, bool debug = false)
+        public T Load<T>(string key, T defaultData, bool debug = false)
         {
             string path = $"{Application.persistentDataPath}/{subfolder}/{key}.{fileExtension}";
 
             if (!File.Exists(path))
             {
-                if (debug) Debug.LogWarning($"[L] failed. File not found at {path}");
-                return defaultValue;
+                if (debug)
+                    Debug.LogWarning($"No save found for {key}, returning default data.");
+                return defaultData;
             }
 
-            try
+            string json = File.ReadAllText(path);
+
+            if (debug)
+                Debug.Log($"Loaded: {path}\n{json}");
+
+            if (IsPrimitiveOrString(typeof(T)))
             {
-                string json = File.ReadAllText(path);
-                T data = JsonUtility.FromJson<T>(json);
-
-                if (debug) Debug.Log($"[L] {data} from {path}");
-
-                return data;
+                PrimitiveWrapper<T> wrapper = JsonUtility.FromJson<PrimitiveWrapper<T>>(json);
+                return wrapper.value;
             }
-            catch (Exception e)
+            else
             {
-                Debug.LogError($"[L] failed: {e.Message}");
-                return defaultValue;
+                return JsonUtility.FromJson<T>(json);
             }
+        }
+        private bool IsPrimitiveOrString(Type type)
+        {
+            return type.IsPrimitive || type == typeof(string);
         }
     }
 }

@@ -13003,9 +13003,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Game.Data.Settings.GameSettingsUI, Game.Data.Settings
-        m_MethodName: Save
+      - m_Target: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
+        m_TargetAssemblyTypeName: Game.Services.FileIO.SaveGameSO, Game.Services
+        m_MethodName: LoadSettings
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22174,7 +22174,8 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1972091544}
+      objectReference: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6,
+        type: 2}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
@@ -22193,7 +22194,7 @@ PrefabInstance:
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Save
+      value: SaveSettings
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
@@ -22203,7 +22204,7 @@ PrefabInstance:
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Game.Data.Settings.GameSettingsUI, Game.Data.Settings
+      value: Game.Services.FileIO.SaveGameSO, Game.Services
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}

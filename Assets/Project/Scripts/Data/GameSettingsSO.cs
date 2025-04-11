@@ -11,142 +11,111 @@ namespace Game.Data
     public class GameSettingsSO : ScriptableObject
     {
         [SerializeField] bool debug;
-        public LanguageSetting Language;
-        public MusicSetting Music;
-        public SoundSetting Sound;
-        public QualitySetting GraphicsQuality;
-        public FrameRateSetting FrameRate;
-        public HapticsSetting Haptics;
 
-    }
-    [System.Serializable]
-    public class LanguageSetting
-    {
-        [SerializeField] Locale currentLanguage;
-        public string Get() => LocalizationSettings.SelectedLocale.Identifier.Code;
+        #region Language
+        [SerializeField] Locale language;
+        public string Language => LocalizationSettings.SelectedLocale.Identifier.Code;
 
-        public void Set(string language)
+        public void SetLanguage(string language)
         {
             if (string.IsNullOrEmpty(language))
-            {
-                language = Get();
-            }
+                language = Language;
 
             List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
             Locale locale = locales.Find(l => l.Identifier.Code == language);
-            if (locale != null) SetLocale(locale);
-        }
-        public void SetLocale(Locale language)
-        {
-            currentLanguage = language;
-            LocalizationSettings.SelectedLocale = currentLanguage;
+            if (locale == null) return;
+            this.language = locale;
+            LocalizationSettings.SelectedLocale = this.language;
         }
 
-        public void SetNext()
+        public void SelectNextLanguage()
         {
             var availableLocales = LocalizationSettings.AvailableLocales.Locales;
             int currentIndex = availableLocales.IndexOf(LocalizationSettings.SelectedLocale);
 
-            // Get the next index, looping back to the start if necessary
             int nextIndex = (currentIndex + 1) % availableLocales.Count;
-
-            SetLocale(availableLocales[nextIndex]);
+            language = availableLocales[nextIndex];
+            LocalizationSettings.SelectedLocale = this.language;
         }
-    }
-    [System.Serializable]
-    public class MusicSetting
-    {
-        bool isOn = true;
-        [SerializeField] AudioMixer channel;
-        private const string KEY = "MusicVolume";
-        public void Set(bool isOn)
-        {
-            this.isOn = isOn;
-            Apply();
-        }
+        #endregion
 
-        public bool Get() => isOn;
+        #region Music
+        [SerializeField] bool isMusicOn = true;
+        public bool IsMusicOn => isMusicOn;
 
-        void Apply()
+        public void SetMusic(bool isOn)
         {
+            isMusicOn = isOn;
             int volume = isOn ? 1 : 0;
             float db = Mathf.Lerp(-80, 0, volume);
-            channel.SetFloat(KEY, db);
+            channel.SetFloat("MusicVolume", db);
         }
 
-        public void Toggle() => Set(!isOn);
-    }
-    [System.Serializable]
-    public class SoundSetting
-    {
-        bool isOn = true;
-        [SerializeField] AudioMixer channel;
-        private const string KEY = "SFXVolume";
-        public void Set(bool isOn)
+        public void ToggleMusic()
         {
-            this.isOn = isOn;
-            Apply();
+            SetMusic(!isMusicOn);
         }
-        public bool Get() => isOn;
+        #endregion
 
-        void Apply()
+        #region Sound
+        [SerializeField] bool isSoundOn = true;
+        public bool IsSoundOn => isSoundOn;
+
+        public void SetSound(bool isOn)
         {
+            isSoundOn = isOn;
             int volume = isOn ? 1 : 0;
             float db = Mathf.Lerp(-80, 0, volume);
-            channel.SetFloat(KEY, db);
+            channel.SetFloat("SFXVolume", db);
         }
 
-        public void Toggle() => Set(!isOn);
-    }
-
-    [System.Serializable]
-    public class QualitySetting
-    {
-        [SerializeField] int level = 2;
-
-        private const string KEY = "QualityLevel";
-
-        public int Get() => level;
-        public void Set(int level)
+        public void ToggleSound()
         {
-            this.level = level;
-            Apply();
+            SetSound(!isSoundOn);
         }
+        #endregion
 
-        void Apply() => QualitySettings.SetQualityLevel(level);
-    }
+        #region Graphics
+        [SerializeField] int graphicsLevel = 2;
+        public int GraphicsLevel => graphicsLevel;
 
-    [System.Serializable]
-    public class FrameRateSetting
-    {
-        [SerializeField] int frameRate = 60;
-        private const string KEY = "FameRate";
-
-        public int Get() => frameRate;
-        public void Set(int frameRate)
+        public void SetGraphicsLevel(int level)
         {
-            this.frameRate = frameRate;
-            Apply();
+            this.graphicsLevel = level;
+            QualitySettings.SetQualityLevel(level);
         }
+        #endregion
 
-        void Apply()
+        #region Framerate
+        [SerializeField] int framerate = 60;
+        public int Framerate => framerate;
+
+        public void SetFramerate(int framerate)
         {
-            Application.targetFrameRate = this.frameRate;
+            this.framerate = framerate;
+            Application.targetFrameRate = this.framerate;
         }
-    }
+        #endregion
 
-    [System.Serializable]
-    public class HapticsSetting
-    {
-        [SerializeField] bool isEnabled = true;
-        private const string KEY = "isHapticsEnabled";
+        #region Haptics
+        [SerializeField] bool hasHaptics = true;
+        public bool HasHaptics => hasHaptics;
+        public void SetHaptics(bool hasHaptics)
+        {
+            this.hasHaptics = hasHaptics;
+            OnSetHaptics?.Invoke(this.hasHaptics);
+        }
 
+        public void ToggleHaptics()
+        {
+            SetHaptics(!hasHaptics);
+        }
         public UnityEvent<bool> OnSetHaptics;
-        public void Set(bool enable)
-        {
-            isEnabled = enable;
-            OnSetHaptics?.Invoke(isEnabled);
-        }
-        public bool Get() => isEnabled;
+        #endregion
+
+        [Header("References")]
+        [SerializeField] AudioMixer channel;
+
+
     }
 }
