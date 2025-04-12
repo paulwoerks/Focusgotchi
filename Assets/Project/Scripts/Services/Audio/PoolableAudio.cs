@@ -69,6 +69,7 @@ namespace Game.Services.Audio
         [SerializeField] float volume = 1f;
         [Range(0.1f, 2f)]
         [SerializeField] float pitch = 1f;
+        public float Pitch => pitch;
 
         [SerializeField] bool playRandomVolume;
         [ShowIf("@playRandomVolume == true")]
@@ -137,6 +138,8 @@ namespace Game.Services.Audio
 
         #region Public
 
+        public void SetPitch(float pitch) => this.pitch = pitch;
+
         public void SetParent(Transform parent)
         {
             this.parent = parent;
@@ -152,7 +155,7 @@ namespace Game.Services.Audio
             audioSource.clip = Clip;
             audioSource.outputAudioMixerGroup = MixerGroup;
             audioSource.volume = playRandomVolume ? Random.Range(volumeRange.x, volumeRange.y) : volume;
-            audioSource.pitch = playRandomPitch ? Random.Range(pitchRange.x, pitchRange.y) : pitch;
+            audioSource.pitch = playRandomPitch ? Random.Range(pitchRange.x * pitch, pitchRange.y * pitch) : pitch;
             audioSource.loop = loop;
             audioSource.priority = Priority;
             audioSource.panStereo = panStereo;

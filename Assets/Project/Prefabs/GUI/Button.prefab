@@ -61,12 +61,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db2c87f7f030949d28f2d49b825c62be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonText: 30
+  buttonText:
+    m_TableReference:
+      m_TableCollectionName: GUID:a85b5e79ec02247448413f716aacc7d3
+    m_TableEntryReference:
+      m_KeyId: 2404086119915520
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   isActive: 1
   hasTextureScroller: 0
   style: {fileID: 11400000, guid: 64278d52a1f1a4cb89937e11cc6efde6, type: 2}
-  textMesh: {fileID: 2607403306912080783}
+  textmesh: {fileID: 2607403306912080783}
+  localizeStringEvent: {fileID: 2589633195368420391}
+  image: {fileID: 8852736384454097112}
   textureScroller: {fileID: 4040074452683869357}
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &8852736384454097112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,7 +100,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d39209b8712c74db7a09bf0470f42c53, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f371dfbceef9d4ccd853ea301964e811, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -207,7 +220,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 30
+  m_text: Button
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ad5569965d2734880a004e3e3d7d1358, type: 2}
   m_sharedMaterial: {fileID: 3074828514974314926, guid: ad5569965d2734880a004e3e3d7d1358,
@@ -291,9 +304,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:a85b5e79ec02247448413f716aacc7d3
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 2404086119915520
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

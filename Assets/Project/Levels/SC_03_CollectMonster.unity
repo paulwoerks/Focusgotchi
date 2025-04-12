@@ -167,6 +167,8 @@ GameObject:
   - component: {fileID: 105189990}
   - component: {fileID: 105189989}
   - component: {fileID: 105189988}
+  - component: {fileID: 105189992}
+  - component: {fileID: 105189991}
   m_Layer: 5
   m_Name: Rarity
   m_TagString: Untagged
@@ -237,9 +239,9 @@ MonoBehaviour:
   OnString:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 105189989}
-        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
-        m_MethodName: set_text
+      - m_Target: {fileID: 105189992}
+        m_TargetAssemblyTypeName: Game.UI.RarityTextUI, Game.UI
+        m_MethodName: SetRarity
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -281,8 +283,8 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
+  m_enableVertexGradient: 1
+  m_colorMode: 2
   m_fontColorGradient:
     topLeft: {r: 1, g: 1, b: 1, a: 1}
     topRight: {r: 1, g: 1, b: 1, a: 1}
@@ -347,6 +349,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 105189986}
   m_CullTransparentMesh: 1
+--- !u!114 &105189991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105189986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 105189989}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &105189992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105189986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a9771744295415886644a1b529dfc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
+  text: {fileID: 105189989}
+  localizationEvent: {fileID: 105189991}
+  changeColor: 0
 --- !u!1 &108180562
 GameObject:
   m_ObjectHideFlags: 0
@@ -1481,10 +1539,20 @@ PrefabInstance:
       propertyPath: hasTextureScroller
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2165419422656538011, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: buttonText.m_TableEntryReference.m_KeyId
+      value: 39732837867520
+      objectReference: {fileID: 0}
     - target: {fileID: 2538037403269150436, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_Name
       value: Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 2607403306912080783, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_text
+      value: Weiter
       objectReference: {fileID: 0}
     - target: {fileID: 4040074452683869357, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}

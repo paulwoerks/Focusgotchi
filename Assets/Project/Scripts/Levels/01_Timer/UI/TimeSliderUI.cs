@@ -31,6 +31,8 @@ namespace Game.UI
         RectTransform contentPanel;
         HorizontalLayoutGroup horizontalLayoutGroup;
 
+        float currentPitch = 0.8f;
+
         int currentMinute;
         int currentIndex = -1;
         float currentSnapSpeed;
@@ -100,7 +102,10 @@ namespace Game.UI
 
             if (playSound)
             {
-                PoolableAudio sound = nextMinute > currentMinute ? sfx_timer_up : sfx_timer_down;
+                PoolableAudio sound = Random.Range(0, 2) == 1 ? sfx_timer_up : sfx_timer_down;
+                float pitchMod = nextMinute > currentMinute ? 0.05f : -0.05f;
+                currentPitch += pitchMod;
+                sound.SetPitch(currentPitch);
                 ServiceRegistry.Audio.Play(sound);
                 currentMinute = nextMinute;
 

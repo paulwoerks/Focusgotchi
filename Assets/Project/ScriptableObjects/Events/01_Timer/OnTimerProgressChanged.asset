@@ -12,8 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72dcec5e3bc5e444ba13773dc17fbff2, type: 3}
   m_Name: OnTimerProgressChanged
   m_EditorClassIdentifier: 
-  debug: 1
-  subscribers:
-    GameObjects: []
-    ScriptableObjects: []
+  debug: 0
   value: 0

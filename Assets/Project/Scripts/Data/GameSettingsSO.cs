@@ -14,12 +14,13 @@ namespace Game.Data
 
         #region Language
         [SerializeField] Locale language;
-        public string Language => LocalizationSettings.SelectedLocale.Identifier.Code;
+        public string Language => LocalizationSettings.SelectedLocale.Identifier.ToString();
+        public string LanguageCode => LocalizationSettings.SelectedLocale.Identifier.Code;
 
         public void SetLanguage(string language)
         {
             if (string.IsNullOrEmpty(language))
-                language = Language;
+                language = LanguageCode;
 
             List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
             Locale locale = locales.Find(l => l.Identifier.Code == language);

@@ -17,7 +17,7 @@ namespace Game.Levels.Main
         [SerializeField] Transform monsterHolder;
         [SerializeField] GameObject spawnFX;
 
-        private void Awake()
+        private void Start()
         {
             SpawnMonsters();
         }

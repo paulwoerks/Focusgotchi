@@ -14,3 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0.68235296, b: 0, a: 1}
   gradient: {fileID: 11400000, guid: 93da21b952a9c497c96fb7966f84d9bb, type: 2}
+  localizedString:
+    m_TableReference:
+      m_TableCollectionName: GUID:38ca8ac4d03274ebeb2c2bb50bc14fef
+    m_TableEntryReference:
+      m_KeyId: 108857909248
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

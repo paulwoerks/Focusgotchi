@@ -7392,6 +7392,8 @@ GameObject:
   - component: {fileID: 526343098}
   - component: {fileID: 526343096}
   - component: {fileID: 526343099}
+  - component: {fileID: 526343101}
+  - component: {fileID: 526343100}
   m_Layer: 5
   m_Name: Rarity
   m_TagString: Untagged
@@ -7438,7 +7440,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rare
+  m_text: rare
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4995422ffdb954b70a642f73eb1442ea, type: 2}
   m_sharedMaterial: {fileID: 2517202264660172603, guid: 4995422ffdb954b70a642f73eb1442ea,
@@ -7472,7 +7474,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -7560,6 +7562,43 @@ MonoBehaviour:
   OnString:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 526343101}
+        m_TargetAssemblyTypeName: Game.UI.RarityTextUI, Game.UI
+        m_MethodName: SetRarity
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &526343100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526343094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
       - m_Target: {fileID: 526343096}
         m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
         m_MethodName: set_text
@@ -7572,6 +7611,25 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &526343101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526343094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a9771744295415886644a1b529dfc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
+  text: {fileID: 526343096}
+  localizationEvent: {fileID: 526343100}
+  changeColor: 0
 --- !u!1 &557235773
 GameObject:
   m_ObjectHideFlags: 0
@@ -17376,6 +17434,11 @@ PrefabInstance:
       propertyPath: hasTextureScroller
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2165419422656538011, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: buttonText.m_TableEntryReference.m_KeyId
+      value: 297110855680
+      objectReference: {fileID: 0}
     - target: {fileID: 2538037403269150436, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_Name
@@ -17395,6 +17458,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_StringReference.m_TableReference.m_TableCollectionName
       value: GUID:a85b5e79ec02247448413f716aacc7d3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2607403306912080783, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_text
+      value: LET'S GO!
       objectReference: {fileID: 0}
     - target: {fileID: 4040074452683869357, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
@@ -17531,6 +17599,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8852736384454097112, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a79ebab0a9a21420a8ac582bec9c043d,
+        type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

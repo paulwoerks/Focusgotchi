@@ -40,7 +40,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 297110855680
-    m_Key: 'Button: Go!'
+    m_Key: 'Button: Let''s Go!'
     m_Metadata:
       m_Items: []
   - m_Id: 596684824576
@@ -49,6 +49,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39732837867520
     m_Key: 'Button: Continue'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2404086119915520
+    m_Key: 'Button: Default'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2552102546038784
+    m_Key: 'Button: Reset Account'
     m_Metadata:
       m_Items: []
   m_Metadata:

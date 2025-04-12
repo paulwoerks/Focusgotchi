@@ -1,13 +1,15 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Components;
+using TMPro;
 
 namespace Game.UI
 {
     public class ButtonUI : MonoBehaviour
     {
         [Header("Settings")]
-        [SerializeField] string buttonText = "Button";
+        [SerializeField] LocalizedString buttonText;
         [SerializeField] bool isActive = true;
         [SerializeField] bool hasTextureScroller = false;
 
@@ -15,31 +17,38 @@ namespace Game.UI
         [SerializeField] ButtonStyleSO style;
 
         [Header("References")]
-        [SerializeField] TextMeshProUGUI textMesh;
+        [SerializeField] TextMeshProUGUI textmesh;
+        [SerializeField] LocalizeStringEvent localizeStringEvent;
+        [SerializeField] Image image;
         [SerializeField] GameObject textureScroller;
 
-        void OnValidate()
+        private void OnValidate()
         {
+            SetText(buttonText);
             SetActive(isActive);
-            UpdateButtonText();
-            textureScroller.SetActive(hasTextureScroller);
+            textureScroller?.SetActive(hasTextureScroller);
         }
 
         public void SetActive(bool isActive)
         {
             this.isActive = isActive;
-            GetComponent<Image>().sprite = isActive ? style.Default : style.Inactive;
+            if (image != null) image.sprite = isActive ? style.Default : style.Inactive;
         }
 
-        public void SetText(string text)
+        public void SetManualText(string text)
         {
-            buttonText = text;
-            UpdateButtonText();
+            localizeStringEvent.enabled = false;
+            textmesh.SetText(text);
         }
 
-        void UpdateButtonText()
+        public void SetText(LocalizedString localizedText)
         {
-            textMesh.SetText(buttonText);
+            if (localizeStringEvent == null || localizedText == null) return;
+            localizeStringEvent.enabled = true;
+
+            buttonText = localizedText;
+            localizeStringEvent.StringReference = buttonText;
+            localizeStringEvent.RefreshString();
         }
     }
 }

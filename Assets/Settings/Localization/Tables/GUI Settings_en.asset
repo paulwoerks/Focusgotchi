@@ -54,6 +54,22 @@ MonoBehaviour:
     m_Localized: Settings
     m_Metadata:
       m_Items: []
+  - m_Id: 2406281691258880
+    m_Localized: Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2406342672244736
+    m_Localized: Balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2406431134310400
+    m_Localized: High
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2553656351121408
+    m_Localized: for Testers
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

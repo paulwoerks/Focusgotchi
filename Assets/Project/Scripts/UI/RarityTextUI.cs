@@ -1,7 +1,7 @@
 using Game.Data;
-using Game.Services;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 
 namespace Game.UI
 {
@@ -9,12 +9,20 @@ namespace Game.UI
     {
         [SerializeField] PresetsDB presetsDB;
         [SerializeField] TextMeshProUGUI text;
+        [SerializeField] LocalizeStringEvent localizationEvent;
+
+        [SerializeField] bool changeColor;
         public void SetRarity(string rarity)
         {
-            text.SetText(rarity);
+            localizationEvent.StringReference.TableReference = "Rarities";
+            localizationEvent.StringReference.TableEntryReference = rarity;
+            localizationEvent.RefreshString();
 
-            GradientPresetSO gradient = presetsDB.Gradients.GetGradient(rarity);
-            text.colorGradient = new VertexGradient(gradient.Top, gradient.Top, gradient.Bottom, gradient.Bottom);
+            if (changeColor)
+            {
+                GradientPresetSO gradient = presetsDB.Gradients.GetGradient(rarity);
+                text.colorGradient = new VertexGradient(gradient.Top, gradient.Top, gradient.Bottom, gradient.Bottom);
+            }
         }
     }
 }

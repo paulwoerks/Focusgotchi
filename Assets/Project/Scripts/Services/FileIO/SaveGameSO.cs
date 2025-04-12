@@ -61,7 +61,7 @@ namespace Game.Services.FileIO
         public void SaveSettings()
         {
             if (debug) Debug.Log("Saving settings ...");
-            SettingsData settingsToStore = new(settings.IsMusicOn, settings.IsSoundOn, settings.GraphicsLevel, settings.Framerate, settings.Language, settings.HasHaptics);
+            SettingsData settingsToStore = new(settings.IsMusicOn, settings.IsSoundOn, settings.GraphicsLevel, settings.Framerate, settings.LanguageCode, settings.HasHaptics);
             ServiceRegistry.FileIO.Save(SETTINGS_KEY, settingsToStore, debug);
             if (debug) Debug.Log("Settings saved!");
         }
@@ -71,7 +71,10 @@ namespace Game.Services.FileIO
         {
             monstersDB.ResetAllMonsters();
             session.SetSessionHistory(new List<SessionData>());
-            Save();
+            SaveMonsters();
+            SaveSessionHistory();
+            ServiceRegistry.FileIO.Save(SETTINGS_KEY, new SettingsData(true, true, 2, 60, "en", true), debug);
+            if (debug) Debug.Log("Clear saved data");
         }
 
         public void SaveTimeStamp()

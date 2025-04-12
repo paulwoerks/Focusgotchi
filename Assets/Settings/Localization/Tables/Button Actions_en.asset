@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 297110855680
-    m_Localized: Go!
+    m_Localized: Let's Go!
     m_Metadata:
       m_Items: []
   - m_Id: 410977820672
@@ -52,6 +52,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39732837867520
     m_Localized: continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2404086119915520
+    m_Localized: Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2552102546038784
+    m_Localized: Reset Account
     m_Metadata:
       m_Items: []
   references:
