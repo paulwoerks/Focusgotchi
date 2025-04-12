@@ -13,13 +13,15 @@ namespace Game.UI
         [SerializeField] ButtonUI languageButton;
         [SerializeField] ButtonUI hapticsToggle;
 
+        string GetKey(bool isOn) => isOn ? "ON" : "OFF";
+
         void OnEnable()
         {
             musicToggle.SetActive(settings.IsMusicOn);
-            musicToggle.SetText(settings.IsMusicOn ? "ON" : "OFF");
+            musicToggle.SetText(GetKey(settings.IsMusicOn));
 
             sfxToggle.SetActive(settings.IsSoundOn);
-            sfxToggle.SetText(settings.IsSoundOn ? "ON" : "OFF");
+            sfxToggle.SetText(GetKey(settings.IsSoundOn));
 
             UpdateGraphicsQualityButton();
             UpdateFrameRateButton();
@@ -37,14 +39,14 @@ namespace Game.UI
         {
             settings.ToggleMusic();
             musicToggle.SetActive(settings.IsMusicOn);
-            musicToggle.SetText(settings.IsMusicOn ? "ON" : "OFF");
+            musicToggle.SetText(GetKey(settings.IsMusicOn));
         }
 
         public void SetSFX()
         {
             settings.ToggleSound();
             sfxToggle.SetActive(settings.IsSoundOn);
-            sfxToggle.SetText(settings.IsSoundOn ? "ON" : "OFF");
+            sfxToggle.SetText(GetKey(settings.IsSoundOn));
         }
         public void SetNextQualityLevel()
         {
@@ -90,7 +92,7 @@ namespace Game.UI
         void UpdateHapticsToggle()
         {
             hapticsToggle.SetActive(settings.HasHaptics);
-            hapticsToggle.SetText(settings.HasHaptics ? "ON" : "OFF");
+            hapticsToggle.SetText(GetKey(settings.HasHaptics));
         }
     }
 }

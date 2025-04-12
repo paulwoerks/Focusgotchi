@@ -5,6 +5,7 @@ using Game.Characters;
 using Game.Events;
 using UnityEngine.Events;
 using System.Collections.Generic;
+using Game.Services.FileIO;
 
 namespace Game.Levels.CollectMonster
 {
@@ -16,6 +17,7 @@ namespace Game.Levels.CollectMonster
         [SerializeField] Transform monsterParent;
 
         [Header("Broadcasting on ...")]
+        [SerializeField] UnityEvent OnMonsterCreated;
         [SerializeField] StringEventSO OnMonsterNameSet;
         [SerializeField] StringEventSO OnMonsterRaritySet;
         [SerializeField] UnityEvent OnMonsterHasSpawned;
@@ -46,6 +48,7 @@ namespace Game.Levels.CollectMonster
             Camera.main.backgroundColor = monster.Rarity.Color;
             presetsDB.Monsters.AddMonsterCount(monster.Name, egg.MonsterAmount);
             session.AddSessionToHistory(monster.Name);
+            OnMonsterCreated.Invoke(); // Save Session & Monsters
             if (debug) Debug.Log($"{monster.Name} spawned x{monster.Count}");
         }
 

@@ -1955,6 +1955,33 @@ MonoBehaviour:
   session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
   monsterParent: {fileID: 108180563}
+  OnMonsterCreated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
+        m_TargetAssemblyTypeName: Game.Services.FileIO.SaveGameSO, Game.Services
+        m_MethodName: SaveMonsters
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
+        m_TargetAssemblyTypeName: Game.Services.FileIO.SaveGameSO, Game.Services
+        m_MethodName: SaveSessionHistory
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnMonsterNameSet: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711, type: 2}
   OnMonsterRaritySet: {fileID: 11400000, guid: 3a46ed8d91b2c4accb27bd68bfeed26c, type: 2}
   OnMonsterHasSpawned:

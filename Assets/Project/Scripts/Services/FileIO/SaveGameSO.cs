@@ -15,10 +15,10 @@ namespace Game.Services.FileIO
         const string MONSTERS_KEY = "MONSTERS";
         [SerializeField] SessionSO session;
         const string SESSION_HISTORY_KEY = "SESSION_HISTORY";
-        [SerializeField] const string TIMESTAMP_KEY = "PAUSE_STAMP";
 
         [SerializeField] GameSettingsSO settings;
         public const string SETTINGS_KEY = "SETTINGS";
+        [SerializeField] const string TIMESTAMP_KEY = "PAUSE_STAMP";
         [Header("Broadcasting on ...")]
         [SerializeField] TimeSpanEventSO OnIdleTimeChanged;
 
@@ -26,12 +26,9 @@ namespace Game.Services.FileIO
         [Button("Load")]
         public void Load()
         {
-            LoadSettings();
             if (debug) Debug.Log("Loading Game ... ");
-
-            SaveSystem localData = ServiceRegistry.FileIO;
-
-            SetMonstersFromData(localData.Load(MONSTERS_KEY, new List<MonsterData>(), debug));
+            LoadSettings();
+            LoadMonsters();
             LoadSessionHistory();
 
             if (debug) Debug.Log("Game loaded!");
@@ -41,12 +38,8 @@ namespace Game.Services.FileIO
         public void Save()
         {
             if (debug) Debug.Log("Saving Game ... ");
-
-            SaveSystem localData = ServiceRegistry.FileIO;
-
-            localData.Save(MONSTERS_KEY, ConvertMonstersToMonstersSaveData(monstersDB.GetAllMonsters()), debug);
-            localData.Save(SESSION_HISTORY_KEY, session.SessionHistory, debug);
-
+            SaveMonsters();
+            SaveSessionHistory();
             if (debug) Debug.Log("Game saved!");
         }
 
@@ -54,9 +47,7 @@ namespace Game.Services.FileIO
         {
             if (debug) Debug.Log("loading settings ...");
 
-            Settings storedSettings = new();
-            storedSettings.Initialize(true, true, 2, 60, "en", true);
-            storedSettings = ServiceRegistry.FileIO.Load(SETTINGS_KEY, storedSettings, debug);
+            SettingsData storedSettings = ServiceRegistry.FileIO.Load(SETTINGS_KEY, new SettingsData(true, true, 2, 60, "en", true), debug);
             settings.SetMusic(storedSettings.IsMusicOn);
             settings.SetSound(storedSettings.IsSoundOn);
             settings.SetGraphicsLevel(storedSettings.QualityLevel);
@@ -70,8 +61,7 @@ namespace Game.Services.FileIO
         public void SaveSettings()
         {
             if (debug) Debug.Log("Saving settings ...");
-            Settings settingsToStore = new();
-            settingsToStore.Initialize(settings.IsMusicOn, settings.IsSoundOn, settings.GraphicsLevel, settings.Framerate, settings.Language, settings.HasHaptics);
+            SettingsData settingsToStore = new(settings.IsMusicOn, settings.IsSoundOn, settings.GraphicsLevel, settings.Framerate, settings.Language, settings.HasHaptics);
             ServiceRegistry.FileIO.Save(SETTINGS_KEY, settingsToStore, debug);
             if (debug) Debug.Log("Settings saved!");
         }
@@ -111,9 +101,15 @@ namespace Game.Services.FileIO
             }
         }
 
-        void SetMonstersFromData(List<MonsterData> monstersSaveData)
+        public void SaveSessionHistory()
         {
-            foreach (MonsterData data in monstersSaveData)
+            ServiceRegistry.FileIO.Save(SESSION_HISTORY_KEY, session.SessionHistory, debug);
+        }
+
+        void LoadMonsters()
+        {
+            List<MonsterData> savedMonsterData = ServiceRegistry.FileIO.Load(MONSTERS_KEY, new List<MonsterData>(), debug);
+            foreach (MonsterData data in savedMonsterData)
             {
                 Monster monster = monstersDB.GetMonster(data.Name);
                 monster.SetUnlocked(data.IsUnlocked);
@@ -122,36 +118,15 @@ namespace Game.Services.FileIO
             }
         }
 
-        List<MonsterData> ConvertMonstersToMonstersSaveData(List<Monster> monsters)
+        public void SaveMonsters()
         {
-            List<MonsterData> monsterDataList = new();
-            foreach (Monster monster in monsters)
+            List<MonsterData> currentMonsterData = new();
+            foreach (Monster monster in monstersDB.GetAllMonsters())
             {
-                monsterDataList.Add(new MonsterData(monster.Name, monster.Count, monster.IsUnlocked));
+                MonsterData data = new(monster.Name, monster.Count, monster.IsUnlocked);
+                currentMonsterData.Add(data);
             }
-            return monsterDataList;
-        }
-    }
-
-    [Serializable]
-    public class Settings
-    {
-        public bool IsMusicOn;
-        public bool IsSoundOn;
-        public int Framerate;
-        public int QualityLevel;
-        public string Language;
-        public bool HasHaptics;
-
-        // Optional: Eine Methode, um die Werte nach der Deserialisierung zu setzen.
-        public void Initialize(bool isMusicOn, bool isSoundOn, int qualityLevel, int framerate, string language, bool hasHaptics)
-        {
-            IsMusicOn = isMusicOn;
-            IsSoundOn = isSoundOn;
-            Framerate = framerate;
-            QualityLevel = qualityLevel;
-            Language = language;
-            HasHaptics = hasHaptics;
+            ServiceRegistry.FileIO.Save(MONSTERS_KEY, currentMonsterData, debug);
         }
     }
 }

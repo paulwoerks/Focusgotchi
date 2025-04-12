@@ -17,19 +17,20 @@ namespace Game.Services
         void Awake()
         {
             Init();
+            saveGame.Load();
         }
 
         void OnApplicationPause(bool pause)
         {
             if (!pause)
-                saveGame.Load();
+                saveGame.LoadTimeStamp();
             else
-                saveGame.Save();
+                saveGame.SaveTimeStamp();
         }
 
         void OnApplicationQuit()
         {
-            saveGame.Save();
+            saveGame.SaveTimeStamp();
         }
 
 

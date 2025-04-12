@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.IO;
 using System;
+using Newtonsoft.Json;
 
 namespace Game.Services.FileIO
 {
@@ -30,15 +31,14 @@ namespace Game.Services.FileIO
 
             try
             {
-                // Prüfen ob primitiver Datentyp
                 object dataToSave = data;
 
-                if (typeof(T).IsPrimitive || data is string)
+                if (IsPrimitiveOrString(typeof(T)))
                 {
                     dataToSave = new PrimitiveWrapper<T>(data);
                 }
 
-                string json = JsonUtility.ToJson(dataToSave, true);
+                string json = JsonConvert.SerializeObject(dataToSave, Formatting.Indented);
                 File.WriteAllText(fullPath, json);
 
                 if (debug)
@@ -52,30 +52,39 @@ namespace Game.Services.FileIO
 
         public T Load<T>(string key, T defaultData, bool debug = false)
         {
-            string path = $"{Application.persistentDataPath}/{subfolder}/{key}.{fileExtension}";
+            string fullPath = $"{Application.persistentDataPath}/{subfolder}/{key}.{fileExtension}";
 
-            if (!File.Exists(path))
+            if (!File.Exists(fullPath))
             {
                 if (debug)
                     Debug.LogWarning($"No save found for {key}, returning default data.");
                 return defaultData;
             }
 
-            string json = File.ReadAllText(path);
-
-            if (debug)
-                Debug.Log($"Loaded: {path}\n{json}");
-
-            if (IsPrimitiveOrString(typeof(T)))
+            try
             {
-                PrimitiveWrapper<T> wrapper = JsonUtility.FromJson<PrimitiveWrapper<T>>(json);
-                return wrapper.value;
+                string json = File.ReadAllText(fullPath);
+
+                if (debug)
+                    Debug.Log($"Loaded: {fullPath}\n{json}");
+
+                if (IsPrimitiveOrString(typeof(T)))
+                {
+                    PrimitiveWrapper<T> wrapper = JsonConvert.DeserializeObject<PrimitiveWrapper<T>>(json);
+                    return wrapper.value;
+                }
+                else
+                {
+                    return JsonConvert.DeserializeObject<T>(json);
+                }
             }
-            else
+            catch (Exception e)
             {
-                return JsonUtility.FromJson<T>(json);
+                Debug.LogError($"[SaveSystem] Failed to load '{key}' at {fullPath}\n{e}");
+                return defaultData;
             }
         }
+
         private bool IsPrimitiveOrString(Type type)
         {
             return type.IsPrimitive || type == typeof(string);
