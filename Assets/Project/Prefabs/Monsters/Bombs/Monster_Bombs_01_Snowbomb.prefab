@@ -90,6 +90,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: -8016309528756371496}
+    - targetCorrespondingSourceObject: {fileID: 8152143534247419584, guid: aec6508fa525fb64685457c2724bead3,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2458979446256021569}
   m_SourcePrefab: {fileID: 100100000, guid: aec6508fa525fb64685457c2724bead3, type: 3}
 --- !u!1 &5976883152438576885 stripped
 GameObject:
@@ -123,3 +127,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7116b435fd02e46808bfc3872ae022c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2458979446256021569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5976883152438576885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55939c62f8f0a453eb0e4400b76b51f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetRenderer: {fileID: 5976883152450145169}
+--- !u!137 &5976883152450145169 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8152143534233752484, guid: aec6508fa525fb64685457c2724bead3,
+    type: 3}
+  m_PrefabInstance: {fileID: 2580594289009416245}
+  m_PrefabAsset: {fileID: 0}

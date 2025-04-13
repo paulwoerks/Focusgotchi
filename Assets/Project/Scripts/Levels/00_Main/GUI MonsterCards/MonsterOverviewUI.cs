@@ -45,7 +45,7 @@ namespace Game.Levels.Main
                 colorChanger.SetTexture(null);
             }
             monsterModel.GetComponent<Poser>().SetPosing(true);
-            SpawnEvolutionSockets();
+            UpdateEvolutionSockets();
             evolveButtonUI.SetMonster(activeMonster);
 
             SetFamilyMemberButtons();
@@ -60,7 +60,7 @@ namespace Game.Levels.Main
             monsterModel = ServiceRegistry.Pooler.Spawn(activeMonster.Prefab, monsterHolder.position, monsterHolder.rotation, monsterHolder);
         }
 
-        void SpawnEvolutionSockets()
+        void UpdateEvolutionSockets()
         {
             familyMembers = activeMonster.Family.Monsters;
 
@@ -93,6 +93,13 @@ namespace Game.Levels.Main
             SetUI(previousName);
         }
 
+        public void SetMonster(int stage)
+        {
+            if (stage == activeMonster.Stage) return;
+            string name = familyMembers[stage].Name;
+            SetUI(name);
+        }
+
         public void SetNextMonter()
         {
             if (familyMembers == null) return;
@@ -114,7 +121,7 @@ namespace Game.Levels.Main
 
             if (nextStageMonster.IsUnlocked)
             {
-                SpawnEvolutionSockets();
+                UpdateEvolutionSockets();
                 evolveButtonUI.UpdateUI();
             }
             else

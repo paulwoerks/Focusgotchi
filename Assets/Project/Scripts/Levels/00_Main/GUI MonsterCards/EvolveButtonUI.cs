@@ -9,7 +9,9 @@ namespace Game.Levels.Main
     {
         [SerializeField] float speed = 2f;
         [SerializeField] Slider slider;
-        [SerializeField] TextMeshProUGUI buttonText;
+        [SerializeField] TextMeshProUGUI amountText;
+        [SerializeField] GameObject lockedText;
+        [SerializeField] GameObject evolveText;
         [SerializeField] Button button;
 
         [SerializeField] Image[] rarityColors;
@@ -46,18 +48,17 @@ namespace Game.Levels.Main
 
         void SetButtonText()
         {
-            if (!monster.IsUnlocked)
-            {
-                buttonText.SetText("Locked");
-                return;
-            }
+            amountText.gameObject.SetActive(monster.IsUnlocked && !monster.CanEvolve);
+            lockedText.gameObject.SetActive(!monster.IsUnlocked);
+            evolveText.SetActive(monster.CanEvolve);
+
             if (!monster.CanEvolve)
             {
-                buttonText.SetText($"{monster.Count}/9");
+                amountText.SetText($"{monster.Count}/9");
             }
             else
             {
-                buttonText.SetText("Evolve");
+                amountText.SetText("Evolve");
             }
         }
     }

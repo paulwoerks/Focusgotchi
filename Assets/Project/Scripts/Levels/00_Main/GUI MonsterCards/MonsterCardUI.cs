@@ -3,18 +3,20 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Game.Events;
+using Game.UI;
 
 namespace Game.Levels.Main
 {
     public class MonsterCardUI : MonoBehaviour, IMonsterSettable
     {
-        [SerializeField] Image monsterImage;
-        [SerializeField] Image[] gradients;
-        [SerializeField] Image background;
-        [SerializeField] Image levelIcon;
+        [SerializeField] Image icon;
         [SerializeField] TextMeshProUGUI nameText;
         [SerializeField] TextMeshProUGUI countText;
+        [SerializeField] Slider slider;
+        [SerializeField] RarityTextUI rarityTextUI;
         [SerializeField] TextMeshProUGUI stageText;
+        [SerializeField] GameObject lockedObj;
+        [SerializeField] GameObject unlockedObj;
         [SerializeField] StringEventSO OnSetMonsterOverviewUI;
 
         Monster monster;
@@ -22,16 +24,20 @@ namespace Game.Levels.Main
         public void SetMonster(Monster monster)
         {
             this.monster = monster;
-            monsterImage.sprite = monster.Icon;
-            foreach (Image gradient in gradients)
-            {
-                gradient.color = monster.Rarity.Gradient.Bottom;
-            }
-            levelIcon.color = monster.Rarity.Gradient.Top;
-            background.color = monster.Rarity.Gradient.Top;
+            icon.sprite = monster.Icon;
             nameText.SetText(monster.Name);
-            countText.SetText(monster.Count.ToString());
+            countText.SetText($"{monster.Count}/9");
+            slider.value = (float)monster.Count / 9f % 1f;
+            //slider.fillRect.gameObject.GetComponent<Image>().color = 
             stageText.SetText((monster.Stage + 1).ToString());
+            rarityTextUI.SetRarity(monster.Rarity.Name);
+        }
+
+        public void SetUnlocked(bool isUnlocked)
+        {
+            lockedObj.SetActive(!isUnlocked);
+            unlockedObj.SetActive(isUnlocked);
+            icon.color = isUnlocked ? Color.white : new Color(0, 0, 0, 0.9f);
         }
 
         public void SetMonsterOverviewUI()

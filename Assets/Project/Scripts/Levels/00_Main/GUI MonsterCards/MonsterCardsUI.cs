@@ -13,7 +13,6 @@ namespace Game.UI
         [SerializeField] PresetsDB presetsDB;
         [SerializeField] TextMeshProUGUI monstersUnlockedText;
         [SerializeField] GameObject cardPrefab;
-        [SerializeField] GameObject cardLockedPrefab;
         List<GameObject> cards = new();
         [SerializeField] Transform parent;
         Coroutine spawnRoutine;
@@ -53,15 +52,9 @@ namespace Game.UI
             foreach (Monster monster in monstersToSpawn)
             {
                 GameObject card = null;
-                if (monster.IsUnlocked)
-                {
-                    card = ServiceRegistry.Pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
-                    card.GetComponent<IMonsterSettable>().SetMonster(monster);
-                }
-                else
-                {
-                    card = ServiceRegistry.Pooler.Spawn(cardLockedPrefab, transform.position, Quaternion.identity, parent);
-                }
+                card = ServiceRegistry.Pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
+                card.GetComponent<IMonsterSettable>().SetMonster(monster);
+                card.GetComponent<MonsterCardUI>().SetUnlocked(monster.IsUnlocked);
 
                 card.transform.localScale = Vector3.one;
                 cards.Add(card);

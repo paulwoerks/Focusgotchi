@@ -97,12 +97,14 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7037138832937157945, guid: ee962d11fdfd95a47840ec0e79ba2482,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: -8872012369663611300}
-    - targetCorrespondingSourceObject: {fileID: 7037138832937157945, guid: ee962d11fdfd95a47840ec0e79ba2482,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: -3513331767194474199}
+      addedObject: {fileID: 3144333886708325031}
   m_SourcePrefab: {fileID: 100100000, guid: ee962d11fdfd95a47840ec0e79ba2482, type: 3}
+--- !u!137 &3001690759661867051 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7037138832940271673, guid: ee962d11fdfd95a47840ec0e79ba2482,
+    type: 3}
+  m_PrefabInstance: {fileID: 5188381707248916498}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3001690759673371947 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7037138832937157945, guid: ee962d11fdfd95a47840ec0e79ba2482,
@@ -158,7 +160,7 @@ CapsuleCollider:
   m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-8872012369663611300
+--- !u!114 &3144333886708325031
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -167,20 +169,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3001690759673371947}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a61fe87c23fcb400b988df2d999d7b11, type: 3}
+  m_Script: {fileID: 11500000, guid: 55939c62f8f0a453eb0e4400b76b51f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enterAnimation: {fileID: 0}
-  fxPrefab: {fileID: 0}
---- !u!114 &-3513331767194474199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3001690759673371947}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7116b435fd02e46808bfc3872ae022c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  targetRenderer: {fileID: 3001690759661867051}

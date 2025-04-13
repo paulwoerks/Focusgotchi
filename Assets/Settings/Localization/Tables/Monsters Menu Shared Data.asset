@@ -27,6 +27,10 @@ MonoBehaviour:
     m_Key: 'Monsters Menu: Evolve'
     m_Metadata:
       m_Items: []
+  - m_Id: 2938356865425408
+    m_Key: 'Monsters Menu: Locked'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -30,6 +30,10 @@ MonoBehaviour:
     m_Localized: entwickeln
     m_Metadata:
       m_Items: []
+  - m_Id: 2938356865425408
+    m_Localized: gesperrt
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
