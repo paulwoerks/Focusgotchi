@@ -15,7 +15,7 @@ namespace Game.Data
         private List<Monster>[] monstersAtStages = new List<Monster>[3];
         private Dictionary<string, Monster> nameDictionary = new();
         [HideInInspector] public UnityEvent OnReset;
-
+        [SerializeField] VoidEventSO OnMonstersUpdated;
         private List<Monster> evolvableMonsters = new();
 
         bool hasEvolvableMonsters => evolvableMonsters.Count > 0;
@@ -108,7 +108,8 @@ namespace Game.Data
                 monster.SetCount(0);
                 monster.SetUnlocked(false);
             }
-            OnReset.Invoke();
+            OnReset?.Invoke();
+            OnMonstersUpdated?.Invoke();
         }
         public void SetMonsterCount(string monsterName, int count)
         {
@@ -119,6 +120,7 @@ namespace Game.Data
             {
                 monster.SetUnlocked(true);
             }
+            OnMonstersUpdated?.Invoke();
             UpdateEvolvableMonsters(monster);
         }
         public void AddMonsterCount(string monsterName, int count)
@@ -130,6 +132,7 @@ namespace Game.Data
             {
                 monster.SetUnlocked(true);
             }
+            OnMonstersUpdated?.Invoke();
             UpdateEvolvableMonsters(monster);
         }
 

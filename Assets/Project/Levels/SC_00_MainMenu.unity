@@ -16137,6 +16137,7 @@ MonoBehaviour:
   activeInstances: []
   monsterHolder: {fileID: 72563335}
   spawnFX: {fileID: 5555995267533788984, guid: 0833ee44f13904c118a9db14dd08e98b, type: 3}
+  OnMonstersUpdated: {fileID: 11400000, guid: bfa2fe58066cf45d19ba0d3cbc1e50c0, type: 2}
 --- !u!4 &679199629
 Transform:
   m_ObjectHideFlags: 0
@@ -29502,7 +29503,7 @@ PrefabInstance:
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
@@ -29511,28 +29512,59 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 11400000, guid: 1a432b44251974706bff33c3f790d7a6,
+        type: 2}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6,
         type: 2}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ResetAllMonsters
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: Clear
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Game.Data.MonstersDB, Game.Data
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: Game.Services.FileIO.SaveGameSO, Game.Services
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2165419422656538011, guid: 11ec43867187646a28cd67f9728024c0,
@@ -36454,6 +36486,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6,
@@ -36461,6 +36498,11 @@ PrefabInstance:
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1972091539}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 1972091539}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
@@ -36475,12 +36517,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: SaveSettings
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
       value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
@@ -36495,12 +36547,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 837639711186978932, guid: 11ec43867187646a28cd67f9728024c0,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2165419422656538011, guid: 11ec43867187646a28cd67f9728024c0,

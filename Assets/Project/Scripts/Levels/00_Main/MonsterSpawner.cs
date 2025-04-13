@@ -4,6 +4,7 @@ using Game.Services;
 using Game.Data;
 using Game.Characters;
 using System.Collections;
+using Game.Events;
 
 namespace Game.Levels.Main
 {
@@ -17,6 +18,8 @@ namespace Game.Levels.Main
         [SerializeField] Transform monsterHolder;
         [SerializeField] GameObject spawnFX;
 
+        [SerializeField] VoidEventSO OnMonstersUpdated;
+
         private void Start()
         {
             SpawnMonsters();
@@ -24,18 +27,24 @@ namespace Game.Levels.Main
 
         void OnEnable()
         {
-            presetsDB.Monsters.OnReset.AddListener(Reset);
+            OnMonstersUpdated.Subscribe(Respawn, this);
         }
 
         void OnDisable()
         {
-            StopAllCoroutines();
+            OnMonstersUpdated.Unsubscribe(Respawn, this);
             Reset();
-            presetsDB.Monsters.OnReset.RemoveListener(Reset);
+        }
+
+        void Respawn()
+        {
+            Reset();
+            SpawnMonsters();
         }
 
         void Reset()
         {
+            StopAllCoroutines();
             foreach (GameObject monster in activeInstances)
             {
                 if (monster != null) ServiceRegistry.Pooler?.Despawn(monster);

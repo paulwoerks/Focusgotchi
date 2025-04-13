@@ -78,7 +78,7 @@ namespace Game.Levels.Focus
                     StartCoroutine(Hatch());
                     break;
                 default:
-                    Debug.LogWarning("Unexpected tapsLeft value: " + tapsLeft);
+                    if (debug) Debug.LogWarning("Unexpected tapsLeft value: " + tapsLeft);
                     break;
             }
         }
