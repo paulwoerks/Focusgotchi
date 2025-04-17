@@ -42,6 +42,14 @@ MonoBehaviour:
     m_Localized: "Monster schl\xFCpfen lassen!"
     m_Metadata:
       m_Items: []
+  - m_Id: 4152060063768576
+    m_Localized: "\xFCbrige Zeit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4152209250967552
+    m_Localized: 'Session pausiert seit:'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

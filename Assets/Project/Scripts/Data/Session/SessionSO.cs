@@ -15,7 +15,7 @@ namespace Game.Data
         [SerializeField] private string sessionName;
         [SerializeField] int duration;
         [SerializeField] DateTime timestamp;
-        [SerializeField] private Egg egg = new();
+        [SerializeField] private Egg egg;
         [SerializeField] List<SessionData> sessionHistory = new();
         public Egg Egg => egg;
         public int Duration => duration;

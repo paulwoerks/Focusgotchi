@@ -1,4 +1,5 @@
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Game.Events
@@ -12,6 +13,12 @@ namespace Game.Events
         public bool Value => value;
 
         public event Action<bool> OnInvoke; // calls listeners when triggered.
+
+        [Button("Invoke Current Value")]
+        private void InvokeCurrentValue()
+        {
+            Invoke(value);
+        }
 
         ///<summary>Trigger the event</summary>
         public void Invoke(bool value)

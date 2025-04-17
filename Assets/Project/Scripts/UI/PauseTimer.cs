@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using TMPro;
 using Game.Events;
 using System;
 
@@ -8,17 +7,12 @@ namespace Game.UI
 {
     public class PauseTimer : MonoBehaviour
     {
-        TextMeshProUGUI textMesh;
+        [SerializeField] TimerUI timerUI;
         int secondsPaused = 0;
         Coroutine timer;
 
         [Header("Listening to ...")]
         [SerializeField] TimeSpanEventSO OnIdleTimeChanged;
-
-        void Awake()
-        {
-            textMesh = GetComponent<TextMeshProUGUI>();
-        }
 
         void OnEnable()
         {
@@ -41,7 +35,7 @@ namespace Game.UI
         {
             while (true)
             {
-                textMesh.SetText(GetTimeString(secondsPaused));
+                timerUI.SetTime(GetTimeString(secondsPaused));
                 yield return new WaitForSecondsRealtime(1);
                 secondsPaused += 1;
             }

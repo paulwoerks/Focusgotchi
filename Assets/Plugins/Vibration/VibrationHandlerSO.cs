@@ -4,7 +4,8 @@ using UnityEngine;
 public class VibrationHandlerSO : ScriptableObject
 {
     [SerializeField] bool isActive;
-    [SerializeField] RuntimePlatform runtimePlatform;
+    Coroutine alarmRoutine;
+    RuntimePlatform runtimePlatform;
     void Awake()
     {
         Vibration.Init();
@@ -14,6 +15,11 @@ public class VibrationHandlerSO : ScriptableObject
     public void OnSetHaptics(bool active)
     {
         isActive = active;
+    }
+
+    public void Alarm()
+    {
+        Vibrate();
     }
 
     public void Vibrate()

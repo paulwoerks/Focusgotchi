@@ -13,9 +13,110 @@ MonoBehaviour:
   m_Name: Session
   m_EditorClassIdentifier: 
   debug: 0
-  preset: {fileID: 11400000, guid: fe04f57a98dde4376951342201ae4b18, type: 2}
-  upgradeSlots: 3
-  monsterCount: 1
-  monsterStage: 0
+  sessionName: 
+  duration: 20
+  egg:
+    preset: {fileID: 11400000, guid: fe04f57a98dde4376951342201ae4b18, type: 2}
+    upgradeSlots: 4
+    monsterAmount: 1
+    size: 0
+    fallbackPrefab: {fileID: 4141608602208400258, guid: 5b81f1345637a4cb798b928d669c1a49,
+      type: 3}
+  sessionHistory:
+  - sessionName: 
+    duration: 0
+    timestamp: 4/14/2025 12:54:40 AM
+    monsterName: Howlet
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/14/2025 12:58:28 AM
+    monsterName: Sniggle
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/14/2025 11:13:45 AM
+    monsterName: Bomb
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/14/2025 11:14:40 AM
+    monsterName: Howlet
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 7:57:49 AM
+    monsterName: Howlet
+    count: 2
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 7:58:13 AM
+    monsterName: Bomb
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:00:35 AM
+    monsterName: Howlet
+    count: 2
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:01:04 AM
+    monsterName: Bomb
+    count: 3
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:02:46 AM
+    monsterName: Emberix
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:09:05 AM
+    monsterName: Emberix
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:09:44 AM
+    monsterName: Emberix
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:12:30 AM
+    monsterName: Sniggle
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:13:13 AM
+    monsterName: Sniggle
+    count: 2
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:37:59 AM
+    monsterName: Bomb
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:38:23 AM
+    monsterName: Bomb
+    count: 2
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 8:38:39 AM
+    monsterName: Howlet
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 9:39:04 AM
+    monsterName: Howlet
+    count: 1
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 10:10:18 AM
+    monsterName: Howlet
+    count: 2
+  - sessionName: 
+    duration: 0
+    timestamp: 4/16/2025 10:22:49 AM
+    monsterName: Bomb
+    count: 2
   OnRaritySet: {fileID: 11400000, guid: 67d484ce186314c0d8e94d87512f2ef2, type: 2}
   OnUpgradeSlotsSet: {fileID: 11400000, guid: 880c4ecc3c6e64b24ad044690200c4a9, type: 2}

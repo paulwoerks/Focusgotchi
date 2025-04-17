@@ -19,6 +19,12 @@ namespace Game.Levels.Main
         float currentValue;
         Monster monster;
 
+        void OnEnable()
+        {
+            currentValue = 1f;
+            slider.value = 1f;
+        }
+
         public void SetMonster(Monster monster)
         {
             this.monster = monster;

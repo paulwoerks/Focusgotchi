@@ -12,6 +12,11 @@ namespace Game.Events
 
         public event Action<string> OnInvoke;
 
+        public void InvokeCurrentValue()
+        {
+            Invoke(value);
+        }
+
         public void Invoke(string value)
         {
             if (OnInvoke == null) return;

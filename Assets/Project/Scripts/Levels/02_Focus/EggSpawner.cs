@@ -11,7 +11,7 @@ namespace Game.Levels
         [SerializeField] bool debug;
 
         [Header("Settings")]
-        GameObject spawnedPrefab;
+        GameObject spawnedPrefab = null;
 
         [Header("References")]
         [SerializeField] SessionSO session;
@@ -41,8 +41,8 @@ namespace Game.Levels
         void SpawnPrefab(string _ = default)
         {
             GameObject oldPrefab = spawnedPrefab;
-            GameObject newPrefab = session?.Egg.Prefab ?? null;
-            if (newPrefab == null) return;
+            GameObject newPrefab = session?.Egg?.Prefab;
+
             spawnedPrefab = ServiceRegistry.Pooler.Spawn(newPrefab, prefabParent.position, transform.rotation, prefabParent);
 
             if (oldPrefab == null)

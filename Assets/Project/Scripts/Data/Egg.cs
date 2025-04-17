@@ -16,7 +16,9 @@ namespace Game.Data
         public int Size => size;
         public RaritySO Rarity => preset.Rarity;
         public int MinTime => preset.MinTime;
-        public GameObject Prefab => preset.Prefab;
+        public GameObject Prefab => preset?.Prefab ?? fallbackPrefab;
+
+        [SerializeField] GameObject fallbackPrefab;
 
         public void SetPreset(EggPresetSO preset) => this.preset = preset;
         public void SetUpgradeSlots(int upgradeSlots) => this.upgradeSlots = upgradeSlots;

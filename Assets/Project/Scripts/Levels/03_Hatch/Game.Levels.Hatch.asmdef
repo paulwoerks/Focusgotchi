@@ -1,0 +1,21 @@
+{
+    "name": "Game.Levels.Hatch",
+    "rootNamespace": "Game.Levels.Hatch",
+    "references": [
+        "GUID:418e58800b2644b209cefc81c680632e",
+        "GUID:fd5709d71d787404eb81c15f7ebfc0ec",
+        "GUID:d412a96d6747945df9ca4ae6e5d2cc6a",
+        "GUID:1627dddce87fb4225abf4f5587dd6cd8",
+        "GUID:74468862e815945eeb1aa8d7446d0b58",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

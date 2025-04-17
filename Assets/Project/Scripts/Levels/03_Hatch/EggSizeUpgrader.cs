@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Levels.Focus
+namespace Game.Levels.Hatch
 {
     public class EggSizeUpgrader : MonoBehaviour
     {

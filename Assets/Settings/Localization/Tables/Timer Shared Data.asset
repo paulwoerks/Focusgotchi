@@ -16,11 +16,15 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: 1364a9da667834634a817d877fdca213
   m_Entries:
   - m_Id: 26586636288
-    m_Key: 'Timer: New Session'
+    m_Key: 'Timer: Start new session'
     m_Metadata:
       m_Items: []
   - m_Id: 8516185088000
     m_Key: 'Timer: Enter name ...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3091453734543360
+    m_Key: 'Timer: set the timer'
     m_Metadata:
       m_Items: []
   m_Metadata:

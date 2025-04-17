@@ -19,11 +19,15 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 26586636288
-    m_Localized: 'new session:'
+    m_Localized: Start a new session
     m_Metadata:
       m_Items: []
   - m_Id: 8516185088000
     m_Localized: enter name ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3091453734543360
+    m_Localized: set the timer
     m_Metadata:
       m_Items: []
   references:

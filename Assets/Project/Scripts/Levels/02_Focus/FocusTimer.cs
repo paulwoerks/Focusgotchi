@@ -2,9 +2,9 @@ using System;
 using System.Collections;
 using Game.Data;
 using Game.Events;
-using Game.Services;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Game.Levels.Focus
 {
@@ -29,7 +29,7 @@ namespace Game.Levels.Focus
         [Header("Broadcasting on ...")]
         [SerializeField] StringEventSO OnTimeUpdated;
         [SerializeField] FloatEventSO OnProgressUpdated;
-        [SerializeField] VoidEventSO OnTimerEnd;
+        [SerializeField] UnityEvent OnTimerEnd;
         Coroutine timer;
 
         #region Life Cycle
@@ -51,6 +51,12 @@ namespace Game.Levels.Focus
         void Start()
         {
             int sessionDurationInSeconds = session.Duration * 60;
+#if UNITY_EDITOR
+            if (sessionDurationInSeconds <= 0)
+            {
+                sessionDurationInSeconds = 5 * 60; // For Debugging purposes when testing the scene without setting a timer
+            }
+#endif
             initialTicks = (long)sessionDurationInSeconds * TICKS_PER_SECOND;
             ticksLeft = initialTicks;
 

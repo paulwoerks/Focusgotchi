@@ -13,10 +13,13 @@ namespace Game.Levels.Main
         [SerializeField] TextMeshProUGUI nameText;
         [SerializeField] TextMeshProUGUI countText;
         [SerializeField] Slider slider;
+        [SerializeField] Image sliderFill;
         [SerializeField] RarityTextUI rarityTextUI;
         [SerializeField] TextMeshProUGUI stageText;
+        [SerializeField] Button button;
         [SerializeField] GameObject lockedObj;
         [SerializeField] GameObject unlockedObj;
+        [Header("Broadcasting on ...")]
         [SerializeField] StringEventSO OnSetMonsterOverviewUI;
 
         Monster monster;
@@ -27,14 +30,16 @@ namespace Game.Levels.Main
             icon.sprite = monster.Icon;
             nameText.SetText(monster.Name);
             countText.SetText($"{monster.Count}/9");
-            slider.value = (float)monster.Count / 9f % 1f;
+            slider.value = Mathf.Clamp((float)(monster.Count / 9f), 0f, 1f);
             //slider.fillRect.gameObject.GetComponent<Image>().color = 
             stageText.SetText((monster.Stage + 1).ToString());
             rarityTextUI.SetRarity(monster.Rarity.Name);
+            sliderFill.color = monster.Rarity.Color;
         }
 
         public void SetUnlocked(bool isUnlocked)
         {
+            button.interactable = isUnlocked;
             lockedObj.SetActive(!isUnlocked);
             unlockedObj.SetActive(isUnlocked);
             icon.color = isUnlocked ? Color.white : new Color(0, 0, 0, 0.9f);

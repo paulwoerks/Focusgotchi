@@ -6,7 +6,7 @@ using Game.Data;
 using Game.Events;
 using Game.Services.Input;
 
-namespace Game.Levels.Focus
+namespace Game.Levels.Hatch
 {
     public class EggUpgrader : MonoBehaviour
     {

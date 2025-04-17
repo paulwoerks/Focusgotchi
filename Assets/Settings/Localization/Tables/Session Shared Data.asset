@@ -39,6 +39,14 @@ MonoBehaviour:
     m_Key: 'Session: Hatch!'
     m_Metadata:
       m_Items: []
+  - m_Id: 4152060063768576
+    m_Key: 'Session: Time Left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4152209250967552
+    m_Key: 'Session: Paused for'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

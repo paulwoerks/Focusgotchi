@@ -42,6 +42,14 @@ MonoBehaviour:
     m_Localized: Hatch Monster!
     m_Metadata:
       m_Items: []
+  - m_Id: 4152060063768576
+    m_Localized: time left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4152209250967552
+    m_Localized: 'session paused for:'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -4,6 +4,8 @@ using Game.Services;
 using Game.Data;
 using TMPro;
 using Game.Levels.Main;
+using Game.Events;
+using UnityEngine.PlayerLoop;
 
 namespace Game.UI
 {
@@ -17,20 +19,30 @@ namespace Game.UI
         [SerializeField] Transform parent;
         Coroutine spawnRoutine;
 
+        [Header("Listening to ...")]
+        [SerializeField] VoidEventSO OnMonstersUpdated;
+
         void OnEnable()
         {
-            DespawnCards();
-            SpawnMonstersCards(GetMonstersToSpawn());
-            SetMonstersUnlockedText();
+            UpdateUI();
+            OnMonstersUpdated.Subscribe(UpdateUI, this);
         }
 
         void OnDisable()
         {
+            OnMonstersUpdated.Unsubscribe(UpdateUI, this);
             if (spawnRoutine != null)
             {
                 StopCoroutine(spawnRoutine);
                 spawnRoutine = null;
             }
+        }
+
+        void UpdateUI()
+        {
+            DespawnCards();
+            SpawnMonstersCards(GetMonstersToSpawn());
+            SetMonstersUnlockedText();
         }
 
         List<Monster> GetMonstersToSpawn()

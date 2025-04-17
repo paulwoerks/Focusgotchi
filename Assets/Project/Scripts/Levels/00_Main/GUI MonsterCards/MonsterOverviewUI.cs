@@ -5,6 +5,7 @@ using Game.Services;
 using Game.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Game.Levels.Main
 {
@@ -26,6 +27,8 @@ namespace Game.Levels.Main
         private Monster activeMonster;
         MonsterPresetSO[] familyMembers;
         Vector3 defaultMonsterHolderRotation = new Vector3(0f, 45f, 0f);
+
+        [SerializeField] UnityEvent OnMonsterEvolved;
 
         void OnEnable()
         {
@@ -128,6 +131,8 @@ namespace Game.Levels.Main
             {
                 SetUI(nextStageMonster.Name);
             }
+
+            OnMonsterEvolved.Invoke();
         }
     }
 }

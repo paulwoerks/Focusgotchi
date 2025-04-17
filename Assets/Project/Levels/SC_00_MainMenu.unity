@@ -339,8 +339,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 490, y: -80}
-  m_SizeDelta: {x: 980, y: 100}
+  m_AnchoredPosition: {x: 390, y: -115}
+  m_SizeDelta: {x: 780, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4291059
 MonoBehaviour:
@@ -4494,8 +4494,10 @@ MonoBehaviour:
   nameText: {fileID: 571529843}
   countText: {fileID: 834858482}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 991409627}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -7410,14 +7412,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4291058}
   - {fileID: 1665522827}
-  m_Father: {fileID: 1340174742}
+  - {fileID: 4291058}
+  m_Father: {fileID: 1130430582}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 200}
+  m_SizeDelta: {x: -300, y: 200}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &280155041
 MonoBehaviour:
@@ -7953,11 +7955,11 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 294722329}
   m_FillRect: {fileID: 1995749734}
   m_HandleRect: {fileID: 0}
-  m_Direction: 1
+  m_Direction: 3
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0.458
+  m_Value: 0.313
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -9801,8 +9803,10 @@ MonoBehaviour:
   nameText: {fileID: 0}
   countText: {fileID: 0}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 32351405}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -11733,8 +11737,10 @@ MonoBehaviour:
   nameText: {fileID: 1000979824}
   countText: {fileID: 1936168299}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 1725494296}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -14898,7 +14904,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -5, y: 20}
+  m_AnchoredPosition: {x: -5.000061, y: 20}
   m_SizeDelta: {x: 220, y: 150}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &589263963
@@ -15976,8 +15982,10 @@ MonoBehaviour:
   nameText: {fileID: 1949058888}
   countText: {fileID: 150310155}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 853733362}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -16324,7 +16332,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -250}
-  m_SizeDelta: {x: 0, y: 1080}
+  m_SizeDelta: {x: 0, y: 1500}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &698544740
 MonoBehaviour:
@@ -16342,7 +16350,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -17190,7 +17198,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.6532815, y: 0.27059805, z: -0.27059805, w: 0.6532815}
   m_LocalPosition: {x: -3.05, y: 0, z: -3.05}
-  m_LocalScale: {x: 3, y: 3, z: 1}
+  m_LocalScale: {x: 3, y: 3, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 224974731}
@@ -18214,8 +18222,10 @@ MonoBehaviour:
   nameText: {fileID: 799583833}
   countText: {fileID: 296829991}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 1702919736}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -18547,8 +18557,10 @@ MonoBehaviour:
   nameText: {fileID: 0}
   countText: {fileID: 0}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 1809044645}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -25303,11 +25315,11 @@ MonoBehaviour:
   m_ChildAlignment: 4
   m_Spacing: 20
   m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 0
+  m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 1
-  m_ChildScaleHeight: 0
+  m_ChildScaleHeight: 1
   m_ReverseArrangement: 0
 --- !u!114 &1098661770 stripped
 MonoBehaviour:
@@ -25670,8 +25682,10 @@ MonoBehaviour:
   nameText: {fileID: 0}
   countText: {fileID: 0}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 456553275}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -25824,8 +25838,10 @@ MonoBehaviour:
   nameText: {fileID: 84443538}
   countText: {fileID: 2122580165}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 227490848}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -26068,7 +26084,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 119203013}
-  - {fileID: 2112801865}
+  - {fileID: 280155040}
   - {fileID: 1908686857}
   m_Father: {fileID: 130595926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -27878,7 +27894,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2871fc96317074d36bad91436ecd31e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterLockedColor: {r: 0.14150941, g: 0.12509423, b: 0.08477215, a: 1}
+  monsterLockedColor: {r: 0, g: 0, b: 0, a: 1}
   nameText: {fileID: 4291059}
   rarityUI: {fileID: 1665522832}
   sockets:
@@ -27893,6 +27909,21 @@ MonoBehaviour:
   - {fileID: 1671768869}
   presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
   mockupMonsters: {fileID: 1803915307}
+  OnMonsterEvolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
+        m_TargetAssemblyTypeName: Game.Services.FileIO.SaveGameSO, Game.Services
+        m_MethodName: SaveMonsters
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1205740690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28451,8 +28482,10 @@ MonoBehaviour:
   nameText: {fileID: 2104503216}
   countText: {fileID: 1789682792}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 104521099}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -30512,14 +30545,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 280155040}
   - {fileID: 1098073011}
   m_Father: {fileID: 1415538853}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -350}
-  m_SizeDelta: {x: -100, y: -1600}
+  m_AnchoredPosition: {x: 0, y: -315}
+  m_SizeDelta: {x: -100, y: -1530}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1340174743
 CanvasRenderer:
@@ -33747,8 +33779,10 @@ MonoBehaviour:
   nameText: {fileID: 1890366083}
   countText: {fileID: 1769591780}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 536186395}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -37047,8 +37081,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 490, y: -150}
-  m_SizeDelta: {x: 980, y: 40}
+  m_AnchoredPosition: {x: 390, y: -60}
+  m_SizeDelta: {x: 780, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1665522830
 MonoBehaviour:
@@ -37093,7 +37127,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1609696778
+  m_TextStyleHashCode: 2085476100
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -37388,7 +37422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 4.999756, y: 25.6}
+  m_AnchoredPosition: {x: 4.999817, y: 25.599998}
   m_SizeDelta: {x: 220, y: 150}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1671768871
@@ -41483,8 +41517,10 @@ MonoBehaviour:
   nameText: {fileID: 1715892889}
   countText: {fileID: 1783915321}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 395270981}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -42332,8 +42368,10 @@ MonoBehaviour:
   nameText: {fileID: 1997432636}
   countText: {fileID: 29130953}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 1558606264}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -44293,6 +44331,7 @@ MonoBehaviour:
   cardPrefab: {fileID: 1213351397192028480, guid: 62d7620cbce9e427e9c2fceef81f2d47,
     type: 3}
   parent: {fileID: 1963319849}
+  OnMonstersUpdated: {fileID: 11400000, guid: bfa2fe58066cf45d19ba0d3cbc1e50c0, type: 2}
 --- !u!1001 &1944797530
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45064,7 +45103,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 30.000002
+  field of view: 40
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -45826,14 +45865,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1995749733}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: -0.008726465, w: 0.999962}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 294722327}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.542, y: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -1}
+  m_AnchorMin: {x: 0, y: 0.68700004}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
@@ -46829,8 +46868,10 @@ MonoBehaviour:
   nameText: {fileID: 70260688}
   countText: {fileID: 610473766}
   slider: {fileID: 0}
+  sliderFill: {fileID: 0}
   rarityTextUI: {fileID: 0}
   stageText: {fileID: 1875971868}
+  button: {fileID: 0}
   lockedObj: {fileID: 0}
   unlockedObj: {fileID: 0}
   OnSetMonsterOverviewUI: {fileID: 11400000, guid: fcde957afc8fd4f3cba9465822bcd711,
@@ -46950,17 +46991,17 @@ PrefabInstance:
     - target: {fileID: -4216859302048453862, guid: 347cc434e09ba4f4c8033989848f0dee,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 347cc434e09ba4f4c8033989848f0dee,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 347cc434e09ba4f4c8033989848f0dee,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 16
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 347cc434e09ba4f4c8033989848f0dee,
         type: 3}
@@ -47831,182 +47872,6 @@ MonoBehaviour:
   prefab: {fileID: 8527968771004383518, guid: b89f2292a7f6741b8b1e6be2a026b0a8, type: 3}
   parent: {fileID: 1100163886}
   session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
---- !u!1 &2112801864
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2112801865}
-  - component: {fileID: 2112801868}
-  - component: {fileID: 2112801867}
-  - component: {fileID: 2112801869}
-  m_Layer: 5
-  m_Name: Title
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2112801865
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112801864}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1130430582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -300, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2112801867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112801864}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: Overview
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ad5569965d2734880a004e3e3d7d1358, type: 2}
-  m_sharedMaterial: {fileID: 3074828514974314926, guid: ad5569965d2734880a004e3e3d7d1358,
-    type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 0
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 97690656
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 32
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 1
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &2112801868
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112801864}
-  m_CullTransparentMesh: 1
---- !u!114 &2112801869
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112801864}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_StringReference:
-    m_TableReference:
-      m_TableCollectionName: GUID:a78ec31efb3804b038ec718a09fa64ee
-    m_TableEntryReference:
-      m_KeyId: 101798895616
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  m_FormatArguments: []
-  m_UpdateString:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2112801867}
-        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
-        m_MethodName: set_text
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &2122580163
 GameObject:
   m_ObjectHideFlags: 0
