@@ -95,7 +95,8 @@ namespace Game.UI
         }
         void UpdateLanguageButton()
         {
-            languageButton.SetManualText(settings.Language);
+            string language = settings.Language.ToString();
+            languageButton.SetManualText(language);
         }
         void UpdateHapticsToggle()
         {

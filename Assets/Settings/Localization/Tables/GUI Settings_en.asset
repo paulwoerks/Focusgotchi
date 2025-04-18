@@ -70,6 +70,14 @@ MonoBehaviour:
     m_Localized: for Testers
     m_Metadata:
       m_Items: []
+  - m_Id: 4376714053410816
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4376793195732992
+    m_Localized: Reset Game
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

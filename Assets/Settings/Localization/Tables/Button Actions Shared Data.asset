@@ -59,6 +59,10 @@ MonoBehaviour:
     m_Key: 'Button: Reset Account'
     m_Metadata:
       m_Items: []
+  - m_Id: 4613373533609984
+    m_Key: 'Button: Delete'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

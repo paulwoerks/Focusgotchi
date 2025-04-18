@@ -14,7 +14,7 @@ namespace Game.Data
 
         #region Language
         [SerializeField] Locale language;
-        public string Language => LocalizationSettings.SelectedLocale.Identifier.ToString();
+        public string Language => LocalizationSettings.SelectedLocale.ToString();
         public string LanguageCode => LocalizationSettings.SelectedLocale.Identifier.Code;
 
         public void SetLanguage(string language)
