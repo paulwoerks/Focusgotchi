@@ -78,6 +78,16 @@ MonoBehaviour:
     m_Localized: Reset Game
     m_Metadata:
       m_Items: []
+  - m_Id: 4617969836482560
+    m_Localized: For testing purposes, you can reset your save data here. This will
+      restart the game from the beginning without any monsters. Are you sure you
+      want to reset the game?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4915122588868608
+    m_Localized: Console
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

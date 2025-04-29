@@ -37,13 +37,13 @@ namespace Game.Levels.Focus
         void OnEnable()
         {
             OnTimerPause.Subscribe(SetTimerPaused, gameObject);
-            OnIdleTimeChanged.Subscribe(AddIdleTime, this);
+            //OnIdleTimeChanged.Subscribe(AddIdleTime, this);
         }
 
         void OnDisable()
         {
             OnTimerPause.Unsubscribe(SetTimerPaused, gameObject);
-            OnIdleTimeChanged.Unsubscribe(AddIdleTime, this);
+            //OnIdleTimeChanged.Unsubscribe(AddIdleTime, this);
             SetTimerPaused(true);
         }
 

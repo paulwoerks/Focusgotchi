@@ -16,8 +16,8 @@ MonoBehaviour:
   language: {fileID: 11400000, guid: 94d4b79c1504540b5a0069a9d439cbbe, type: 2}
   isMusicOn: 1
   isSoundOn: 1
-  graphicsLevel: 0
-  framerate: 0
+  graphicsLevel: 2
+  framerate: 60
   hasHaptics: 1
   OnSetHaptics:
     m_PersistentCalls:
@@ -34,4 +34,5 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 1
+  OnShowConsole: {fileID: 11400000, guid: 5880fe42908e14efe91559a905b55507, type: 2}
   channel: {fileID: 24100000, guid: e364d23b1f6644d01aef4715630ba97f, type: 2}

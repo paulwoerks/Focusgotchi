@@ -78,6 +78,16 @@ MonoBehaviour:
     m_Localized: "Spiel zur\xFCcksetzen"
     m_Metadata:
       m_Items: []
+  - m_Id: 4617969836482560
+    m_Localized: "Zu Testzwecken kannst du hier deinen Spielstand zur\xFCcksetzen.
+      Dadurch beginnst du wieder von vorn ohne Monster. Willst du das Spiel wirklichz
+      zur\xFCck setzen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4915122588868608
+    m_Localized: Konsole
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

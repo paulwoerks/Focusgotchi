@@ -47,7 +47,7 @@ namespace Game.Services.FileIO
         {
             if (debug) Debug.Log("loading settings ...");
 
-            SettingsData storedSettings = ServiceRegistry.FileIO.Load(SETTINGS_KEY, new SettingsData(true, true, 2, 60, "en", true), debug);
+            SettingsData storedSettings = ServiceRegistry.FileIO.Load(SETTINGS_KEY, new SettingsData(true, true, 2, 60, "en", true, false), debug);
             settings.SetMusic(storedSettings.IsMusicOn);
             settings.SetSound(storedSettings.IsSoundOn);
             settings.SetGraphicsLevel(storedSettings.QualityLevel);
@@ -61,7 +61,7 @@ namespace Game.Services.FileIO
         public void SaveSettings()
         {
             if (debug) Debug.Log("Saving settings ...");
-            SettingsData settingsToStore = new(settings.IsMusicOn, settings.IsSoundOn, settings.GraphicsLevel, settings.Framerate, settings.LanguageCode, settings.HasHaptics);
+            SettingsData settingsToStore = new(settings.IsMusicOn, settings.IsSoundOn, settings.GraphicsLevel, settings.Framerate, settings.LanguageCode, settings.HasHaptics, settings.ShowConsole);
             ServiceRegistry.FileIO.Save(SETTINGS_KEY, settingsToStore, debug);
             if (debug) Debug.Log("Settings saved!");
         }
@@ -73,7 +73,7 @@ namespace Game.Services.FileIO
             session.SetSessionHistory(new List<SessionData>());
             SaveMonsters();
             SaveSessionHistory();
-            ServiceRegistry.FileIO.Save(SETTINGS_KEY, new SettingsData(true, true, 2, 60, "en", true), debug);
+            ServiceRegistry.FileIO.Save(SETTINGS_KEY, new SettingsData(true, true, 2, 60, "en", true, false), debug);
             if (debug) Debug.Log("Clear saved data");
         }
 

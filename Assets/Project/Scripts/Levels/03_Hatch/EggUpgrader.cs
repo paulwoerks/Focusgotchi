@@ -5,6 +5,7 @@ using Sirenix.OdinInspector;
 using Game.Data;
 using Game.Events;
 using Game.Services.Input;
+using TMPro;
 
 namespace Game.Levels.Hatch
 {
@@ -19,6 +20,7 @@ namespace Game.Levels.Hatch
         [SerializeField] SuccessChanceCalculator countUpgrade;
 
         [Title("References")]
+        [SerializeField] TextMeshProUGUI upgradeText;
         [SerializeField] InputDataSO inputData;
         [SerializeField] PresetsDB presetsDB;
         [SerializeField] SessionSO session;
@@ -115,6 +117,7 @@ namespace Game.Levels.Hatch
             RaritySO upgradedRarity = presetsDB.Rarities.GetHigherRarity(session.Egg.Rarity);
             EggPresetSO upgradedEggType = presetsDB.Eggs.GetEgg(upgradedRarity);
             session.SetPreset(upgradedEggType);
+            upgradeText.SetText("+ Rarity");
             ResetLuck();
         }
         [Button("Upgrade Size")]
@@ -122,22 +125,26 @@ namespace Game.Levels.Hatch
         {
             session.Egg.AddSize();
             eggSizeUpgrader.UpgradeEggSize(session.Egg.Size);
+            upgradeText.SetText("+ Size");
         }
 
         [Button("Upgrade Monster Count")]
         void UpgradeMonsterCount(int addAmount)
         {
             session.Egg.AddMonsterCount(addAmount);
+            upgradeText.SetText($"+ {addAmount}");
         }
 
         [Button("Upgrade Luck")]
         void UpgradeLuck()
         {
             currentLuck += luckUpgradeAmount;
+            upgradeText.SetText($"+ {luckUpgradeAmount}% luck");
         }
 
         IEnumerator Hatch()
         {
+            upgradeText.SetText("");
             OnHatchStart?.Invoke();
             yield return new WaitForSeconds(2.2f);
             OnHatchEnd?.Invoke();

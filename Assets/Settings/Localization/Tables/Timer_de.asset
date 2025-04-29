@@ -30,6 +30,10 @@ MonoBehaviour:
     m_Localized: Timer stellen
     m_Metadata:
       m_Items: []
+  - m_Id: 5451725723918336
+    m_Localized: 'Timer in Minuten:'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1,6 +1,7 @@
 using Game.Data;
 using UnityEngine;
 using Game.Services.FileIO;
+using Game.Events;
 
 namespace Game.Services
 {
@@ -14,6 +15,9 @@ namespace Game.Services
         [Header("Save Data")]
         [SerializeField] SaveGameSO saveGame;
 
+        [Header("Broadcasting on ...")]
+        [SerializeField] BoolEventSO OnGamePaused;
+
         void Awake()
         {
             Init();
@@ -25,7 +29,10 @@ namespace Game.Services
             if (!pause)
                 saveGame.LoadTimeStamp();
             else
+            {
                 saveGame.SaveTimeStamp();
+                OnGamePaused.Invoke(true);
+            }
         }
 
         void OnApplicationQuit()

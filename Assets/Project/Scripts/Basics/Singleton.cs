@@ -16,6 +16,7 @@ namespace Game
             }
             else if (Instance != this)
             {
+                Debug.LogWarning($"Duplicate Singleton detected: {gameObject.name}. Destroying the new one.");
                 Destroy(gameObject);
             }
         }

@@ -13,6 +13,7 @@ namespace Game.UI
         [SerializeField] ButtonUI sfxToggle;
         [SerializeField] ButtonUI languageButton;
         [SerializeField] ButtonUI hapticsToggle;
+        [SerializeField] ButtonUI consoleToggle;
 
         [SerializeField] LocalizedString on;
         [SerializeField] LocalizedString off;
@@ -72,6 +73,12 @@ namespace Game.UI
             UpdateHapticsToggle();
         }
 
+        public void SetConsole()
+        {
+            settings.ToggleShowConsole();
+            UpdateConsoleToggle();
+        }
+
         void UpdateGraphicsQualityButton()
         {
             LocalizedString qualityLevel = Grahpics_Low;
@@ -102,6 +109,12 @@ namespace Game.UI
         {
             hapticsToggle.SetActive(settings.HasHaptics);
             hapticsToggle.SetText(GetLocalizedOnOff(settings.HasHaptics));
+        }
+
+        void UpdateConsoleToggle()
+        {
+            consoleToggle.SetActive(settings.ShowConsole);
+            consoleToggle.SetText(GetLocalizedOnOff(settings.ShowConsole));
         }
     }
 }

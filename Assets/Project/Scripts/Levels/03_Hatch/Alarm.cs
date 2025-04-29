@@ -1,11 +1,16 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using Game.Services;
+using Game.Services.Audio;
 
 namespace Game.Levels.Hatch
 {
     public class Alarm : MonoBehaviour
     {
+        [SerializeField] bool debug;
+        [SerializeField] PoolableAudio SFX_alarm;
+        [Header("Broadcasting on ...")]
         [SerializeField] UnityEvent OnTriggerVibration;
         Coroutine alarmRoutine;
         void Start()
@@ -15,20 +20,17 @@ namespace Game.Levels.Hatch
         void StartAlarm()
         {
             if (alarmRoutine != null) return;
-
+            if (debug) Debug.Log("Start Alarm");
             alarmRoutine = StartCoroutine(AlarmRoutine());
-            // Loop Vibration
-            // Loop Sound
+            ServiceRegistry.Audio.Play(SFX_alarm);
         }
 
         public void StopAlarm()
         {
             if (alarmRoutine == null) return;
-
+            if (debug) Debug.Log("Stop Alarm");
             StopCoroutine(alarmRoutine);
-
-            // Stop Vibration
-            // Stop Sound
+            ServiceRegistry.Audio.Stop(SFX_alarm);
         }
 
         IEnumerator AlarmRoutine()

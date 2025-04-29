@@ -14,6 +14,7 @@ namespace Game.Levels.Main
         [SerializeField] TextMeshProUGUI countText;
         [SerializeField] Slider slider;
         [SerializeField] Image sliderFill;
+        [SerializeField] Image sliderFillGradient;
         [SerializeField] RarityTextUI rarityTextUI;
         [SerializeField] TextMeshProUGUI stageText;
         [SerializeField] Button button;
@@ -31,10 +32,10 @@ namespace Game.Levels.Main
             nameText.SetText(monster.Name);
             countText.SetText($"{monster.Count}/9");
             slider.value = Mathf.Clamp((float)(monster.Count / 9f), 0f, 1f);
-            //slider.fillRect.gameObject.GetComponent<Image>().color = 
             stageText.SetText((monster.Stage + 1).ToString());
             rarityTextUI.SetRarity(monster.Rarity.Name);
-            sliderFill.color = monster.Rarity.Color;
+            sliderFill.color = monster.Rarity.Gradient.Top;
+            sliderFillGradient.color = monster.Rarity.Gradient.Bottom;
         }
 
         public void SetUnlocked(bool isUnlocked)

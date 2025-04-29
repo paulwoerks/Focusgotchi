@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace Game.Services.FileIO
 {
     [System.Serializable]
@@ -9,8 +11,9 @@ namespace Game.Services.FileIO
         public int QualityLevel;
         public string Language;
         public bool HasHaptics;
+        public bool ShowConsole;
 
-        public SettingsData(bool isMusicOn, bool isSoundOn, int qualityLevel, int framerate, string language, bool hasHaptics)
+        public SettingsData(bool isMusicOn, bool isSoundOn, int qualityLevel, int framerate, string language, bool hasHaptics, bool showConsole)
         {
             IsMusicOn = isMusicOn;
             IsSoundOn = isSoundOn;
@@ -18,6 +21,7 @@ namespace Game.Services.FileIO
             QualityLevel = qualityLevel;
             Language = language;
             HasHaptics = hasHaptics;
+            ShowConsole = showConsole;
         }
     }
 }

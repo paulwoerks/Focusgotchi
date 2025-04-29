@@ -94,6 +94,7 @@ MonoBehaviour:
   raritiesDB: {fileID: 11400000, guid: 08e401d7e6f474c61b7359cbbd46364c, type: 2}
   gradientsDB: {fileID: 11400000, guid: 611f741ff29674b728503da59d96a4f2, type: 2}
   saveGame: {fileID: 11400000, guid: 8eb38fcdce95a43fc80232e926add3c6, type: 2}
+  OnGamePaused: {fileID: 11400000, guid: 4b6741c92e5ac47ea8fba47a4758456d, type: 2}
 --- !u!1 &3204823881214291466
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,6 +220,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6687432951226311921}
   - component: {fileID: 9173320177288994062}
+  - component: {fileID: 3218369561438387109}
   m_Layer: 0
   m_Name: '#SERVICES'
   m_TagString: Untagged
@@ -260,6 +262,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d95826b001232467a906e64017536ca4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3218369561438387109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4585791766580513919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96d9d0ac8b3cc4b66937bbe7d32d4261, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  debug: 0
+  updateOnStart: 0
+  inputType: 1
+  voidEvent: {fileID: 0}
+  boolEvent: {fileID: 11400000, guid: 5880fe42908e14efe91559a905b55507, type: 2}
+  intEvent: {fileID: 0}
+  floatEvent: {fileID: 0}
+  stringEvent: {fileID: 0}
+  outputType: 1
+  OnVoid:
+    m_PersistentCalls:
+      m_Calls: []
+  inverse: 0
+  OnBool:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2778327678536276831}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnTrue:
+    m_PersistentCalls:
+      m_Calls: []
+  OnFalse:
+    m_PersistentCalls:
+      m_Calls: []
+  OnInt:
+    m_PersistentCalls:
+      m_Calls: []
+  OnFloat:
+    m_PersistentCalls:
+      m_Calls: []
+  text: '{value}'
+  OnString:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6494640490318156754
 GameObject:
   m_ObjectHideFlags: 0
@@ -420,6 +478,10 @@ PrefabInstance:
     - target: {fileID: 132536, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
       propertyPath: m_Name
       value: IngameDebugConsole
+      objectReference: {fileID: 0}
+    - target: {fileID: 132536, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 11452418, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
       propertyPath: singleton
@@ -836,6 +898,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
+--- !u!1 &2778327678536276831 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 132536, guid: 67117722a812a2e46ab8cb8eafbf5f5e,
+    type: 3}
+  m_PrefabInstance: {fileID: 2778327678536146663}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &2778327678550209959 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 22457152, guid: 67117722a812a2e46ab8cb8eafbf5f5e,
@@ -904,6 +972,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5167302096200253326, guid: 805eb6f1c761442cea411c8e59ad098d,
+        type: 3}
+      propertyPath: debug
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5167302096200253326, guid: 805eb6f1c761442cea411c8e59ad098d,
+        type: 3}
+      propertyPath: behaviour
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

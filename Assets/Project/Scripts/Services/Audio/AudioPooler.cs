@@ -25,6 +25,10 @@ namespace Game.Services.Audio
         void Awake()
         {
             ServiceLocator.Instance.Register(this);
+        }
+
+        void Start()
+        {
             CreateTracks();
         }
 
@@ -106,7 +110,12 @@ namespace Game.Services.Audio
         /// </summary>
         public async void Stop(PoolableAudio audio)
         {
-            if (this == null) { return; }
+            if (debug) Debug.Log($"Trying to stop '{audio.Name}'.");
+            if (this == null)
+            {
+                if (debug) Debug.Log($"{audio.Name} == null.");
+                return;
+            }
 
             if (audio.DelayOut > 0f) await Task.Delay((int)(audio.DelayOut * 1000));
 

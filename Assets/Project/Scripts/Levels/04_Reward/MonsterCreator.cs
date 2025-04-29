@@ -5,7 +5,6 @@ using Game.Characters;
 using Game.Events;
 using UnityEngine.Events;
 using System.Collections.Generic;
-using Game.Services.FileIO;
 
 namespace Game.Levels.CollectMonster
 {

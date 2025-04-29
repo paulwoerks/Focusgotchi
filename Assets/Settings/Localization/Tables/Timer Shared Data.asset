@@ -27,6 +27,10 @@ MonoBehaviour:
     m_Key: 'Timer: set the timer'
     m_Metadata:
       m_Items: []
+  - m_Id: 5451725723918336
+    m_Key: 'Timer: Duration'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

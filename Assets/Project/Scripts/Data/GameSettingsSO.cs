@@ -4,6 +4,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using System.Collections.Generic;
 using UnityEngine.Events;
+using Game.Events;
 
 namespace Game.Data
 {
@@ -114,6 +115,20 @@ namespace Game.Data
         public UnityEvent<bool> OnSetHaptics;
         #endregion
 
+        #region Debug
+        public bool ShowConsole => OnShowConsole.Value;
+        [SerializeField] BoolEventSO OnShowConsole;
+
+        public void SetShowConsole(bool showConsole)
+        {
+            OnShowConsole.Invoke(showConsole);
+        }
+
+        public void ToggleShowConsole()
+        {
+            OnShowConsole.Invoke(!OnShowConsole.Value);
+        }
+        #endregion
         [Header("References")]
         [SerializeField] AudioMixer channel;
 

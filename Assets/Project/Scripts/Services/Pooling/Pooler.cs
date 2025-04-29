@@ -13,13 +13,17 @@ namespace Game.Services.Pooling
 
         Dictionary<string, Pool> pools = new();
 
-        Transform activeHolder, inactiveHolder;
+        [SerializeField] Transform activeHolder, inactiveHolder;
 
         #region LifeCycle
         void Awake()
         {
             ServiceLocator.Instance.Register(this);
-            Initiate();
+        }
+
+        void Start()
+        {
+            PreloadPoolObjects();
         }
         #endregion
 
@@ -76,27 +80,6 @@ namespace Game.Services.Pooling
         #endregion
 
         #region Private
-        void Initiate()
-        {
-            CreateHierarchyStructure();
-            PreloadPoolObjects();
-        }
-        void CreateHierarchyStructure()
-        {
-            if (inactiveHolder == null)
-            {
-                inactiveHolder = new GameObject("[-]Cache").transform;
-                inactiveHolder.SetParent(transform);
-            }
-            inactiveHolder.gameObject.SetActive(false);
-
-            if (activeHolder == null)
-            {
-                activeHolder = new GameObject("[+]Active").transform;
-                activeHolder.SetParent(transform);
-            }
-            activeHolder.gameObject.SetActive(true);
-        }
 
         void PreloadPoolObjects()
         {
