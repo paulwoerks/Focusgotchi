@@ -22,7 +22,7 @@ namespace Game.Levels.Hatch
             if (alarmRoutine != null) return;
             if (debug) Debug.Log("Start Alarm");
             alarmRoutine = StartCoroutine(AlarmRoutine());
-            ServiceRegistry.Audio.Play(SFX_alarm);
+            SFX_alarm.Play();
         }
 
         public void StopAlarm()
@@ -30,7 +30,7 @@ namespace Game.Levels.Hatch
             if (alarmRoutine == null) return;
             if (debug) Debug.Log("Stop Alarm");
             StopCoroutine(alarmRoutine);
-            ServiceRegistry.Audio.Stop(SFX_alarm);
+            SFX_alarm.Stop();
         }
 
         IEnumerator AlarmRoutine()

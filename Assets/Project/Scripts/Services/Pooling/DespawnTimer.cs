@@ -10,6 +10,8 @@ namespace Game.Services.Pooling
         [SerializeField] bool debug;
         [SerializeField] float timer = 1f;
 
+        [SerializeField] PoolerSO pooler;
+
         private void OnEnable()
         {
             Invoke(nameof(Despawn), timer);
@@ -22,7 +24,7 @@ namespace Game.Services.Pooling
 
         void Despawn()
         {
-            ServiceLocator.Instance.Get<Pooler>().Despawn(gameObject);
+            pooler.Despawn(gameObject);
         }
     }
 }

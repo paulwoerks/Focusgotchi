@@ -8,72 +8,67 @@ namespace Game.GridMap
     public class Grid<TGridObject>
     {
         public event EventHandler<OnGridValueChangedEventArgs> OnGridValueChanged;
+
         public class OnGridValueChangedEventArgs : EventArgs
         {
             public int x;
             public int z;
         }
 
-        private int width;
-        private int height;
+        private Vector2Int gridSize;
         private float cellSize;
         private Vector3 originPosition;
         private TGridObject[,] gridArray;
 
-        public Grid(int width, int height, float cellSize, Vector3 originPosition, bool debug = false)
+        public Grid(Vector2Int gridSize, float cellSize, Vector3 originPosition, Func<Grid<TGridObject>, Vector2Int, TGridObject> createGridObject, bool debug = false)
         {
-            this.width = width;
-            this.height = height;
+            this.gridSize = gridSize;
             this.cellSize = cellSize;
             this.originPosition = originPosition;
 
-            gridArray = new TGridObject[width, height];
+            gridArray = new TGridObject[gridSize.x, gridSize.y];
+
+            for (int x = 0; x < gridSize.x; x++)
+            {
+                for (int z = 0; z < gridSize.y; z++)
+                {
+                    gridArray[x, z] = createGridObject(this, new Vector2Int(x, z));
+                }
+            }
+
+            OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) =>
+            {
+                //
+            };
 
             if (debug)
             {
-                TextMeshPro[,] debugTextArray = new TextMeshPro[width, height];
+                TextMeshPro[,] debugTextArray = new TextMeshPro[gridSize.x, gridSize.y];
 
-                for (int x = 0; x < gridArray.GetLength(0); x++)
+                for (int x = 0; x < gridSize.x; x++)
                 {
-                    for (int z = 0; z < gridArray.GetLength(1); z++)
+                    for (int z = 0; z < gridSize.y; z++)
                     {
-                        debugTextArray[x, z] = WorldText.CreateText(gridArray[x, z].ToString(), null, GetWorldPosition(x, z) + new Vector3(cellSize, cellSize) * 0.5f, 15, Color.white, TextAlignmentOptions.Center);
+                        WorldText.CreateText(gridArray[x, z]?.ToString(), null, GetWorldPosition(x, z) + new Vector3(cellSize, cellSize) * 0.5f, 10, Color.white, TextAlignmentOptions.Center);
                         Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x, z + 1), Color.white, 100f);
                         Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x + 1, z), Color.white, 100f);
                     }
                 }
-                Debug.DrawLine(GetWorldPosition(0, height), GetWorldPosition(width, height), Color.white, 100f);
-                Debug.DrawLine(GetWorldPosition(width, 0), GetWorldPosition(width, height), Color.white, 100f);
+                Debug.DrawLine(GetWorldPosition(0, gridSize.y), GetWorldPosition(gridSize.x, gridSize.y), Color.white, 100f);
+                Debug.DrawLine(GetWorldPosition(gridSize.x, 0), GetWorldPosition(gridSize.x, gridSize.y), Color.white, 100f);
 
-                OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) =>
-                {
-                    debugTextArray[eventArgs.x, eventArgs.z].text = gridArray[eventArgs.x, eventArgs.z].ToString();
-                };
+                OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) => debugTextArray[eventArgs.x, eventArgs.z].text = gridArray[eventArgs.x, eventArgs.z]?.ToString();
             }
         }
 
-        public int GetWidth()
-        {
-            return width;
-        }
+        public Vector2Int GetGridSize() => gridSize;
 
-        public int GetHeight()
-        {
-            return height;
-        }
-
-        public float GetCellSize()
-        {
-            return cellSize;
-        }
+        public float GetCellSize() => cellSize;
 
         public Vector3 GetWorldPosition(int x, int z)
         {
-            float gridWidth = width * cellSize;
-            float gridHeight = height * cellSize;
-
-            // Verschiebe jede Position um die Hälfte des Grids
-            return new Vector3(x * cellSize, 0, z * cellSize) - new Vector3(gridWidth, 0, gridHeight) * 0.5f;
+            Vector3 gridOffset = new Vector3(gridSize.x * cellSize, 0, gridSize.y * cellSize) * 0.5f;
+            return new Vector3(x * cellSize, 0, z * cellSize) - gridOffset;
         }
 
         private void GetXY(Vector3 worldPosition, out int x, out int z)
@@ -82,41 +77,36 @@ namespace Game.GridMap
             z = Mathf.FloorToInt((worldPosition - originPosition).z / cellSize);
         }
 
-        public void SetValue(int x, int z, TGridObject value)
+        public void SetGridObject(Vector2Int gridCoordinates, TGridObject value)
         {
-            if (x >= 0 && z >= 0 && x < width && z < height)
+            if (gridCoordinates.x >= 0 && gridCoordinates.y >= 0 && gridCoordinates.x < gridSize.x && gridCoordinates.y < gridSize.y)
             {
-                gridArray[x, z] = value;
-                if (OnGridValueChanged != null) OnGridValueChanged(this, new OnGridValueChangedEventArgs { x = x, z = z });
+                gridArray[gridCoordinates.x, gridCoordinates.y] = value;
+                TriggerGridObjectChanged(gridCoordinates);
             }
         }
 
-        public void SetValue(Vector3 worldPosition, TGridObject value)
+        public void TriggerGridObjectChanged(Vector2Int gridCoordinates)
         {
-            int x, z;
-            GetXY(worldPosition, out x, out z);
-            SetValue(x, z, value);
+            OnGridValueChanged?.Invoke(this, new OnGridValueChangedEventArgs { x = gridCoordinates.x, z = gridCoordinates.y });
         }
 
-        public TGridObject GetValue(int x, int z)
+        public void SetGridObject(Vector3 worldPosition, TGridObject value)
         {
-            if (x >= 0 && z >= 0 && x < width && z < height)
-            {
-                return gridArray[x, z];
-            }
-            else
-            {
-                return default;
-            }
+            GetXY(worldPosition, out int x, out int z);
+            SetGridObject(new Vector2Int(x, z), value);
         }
 
-        public TGridObject GetValue(Vector3 worldPosition)
+        public TGridObject GetGridObject(int x, int z)
         {
-            int x, z;
-            GetXY(worldPosition, out x, out z);
-            return GetValue(x, z);
+            if (x >= 0 && z >= 0 && x < gridSize.x && z < gridSize.y) return gridArray[x, z];
+            return default;
         }
 
+        public TGridObject GetGridObject(Vector3 worldPosition)
+        {
+            GetXY(worldPosition, out int x, out int z);
+            return GetGridObject(x, z);
+        }
     }
-
 }

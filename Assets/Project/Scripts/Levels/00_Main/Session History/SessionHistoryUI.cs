@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Game.Data;
-using Game.Services;
+using Game.Services.Pooling;
 using UnityEngine;
 
 namespace Game.Levels.Main
@@ -10,6 +10,7 @@ namespace Game.Levels.Main
         [SerializeField] GameObject prefab;
         List<GameObject> sessionObjects = new();
         [SerializeField] Transform parent;
+        [SerializeField] PoolerSO pooler;
 
         [SerializeField] SessionSO session;
         void OnEnable()
@@ -21,7 +22,7 @@ namespace Game.Levels.Main
         {
             foreach (GameObject sessionObject in sessionObjects)
             {
-                ServiceRegistry.Pooler.Despawn(sessionObject);
+                pooler.Despawn(sessionObject);
             }
             sessionObjects.Clear();
         }
@@ -30,7 +31,7 @@ namespace Game.Levels.Main
         {
             foreach (SessionData session in session.SessionHistory)
             {
-                GameObject sessionObject = ServiceRegistry.Pooler.Spawn(prefab, parent.position, Quaternion.identity, parent);
+                GameObject sessionObject = pooler.Spawn(prefab, parent.position, Quaternion.identity, parent);
                 sessionObject.GetComponent<SessionUI>().SetUI(session);
                 sessionObject.transform.localScale = Vector3.one;
                 sessionObjects.Add(sessionObject);

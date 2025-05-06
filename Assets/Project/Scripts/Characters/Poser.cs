@@ -1,5 +1,6 @@
 using UnityEngine;
 using Game.Services;
+using Game.Services.Pooling;
 
 namespace Game.Characters
 {
@@ -9,6 +10,7 @@ namespace Game.Characters
         [SerializeField] GameObject fxPrefab;
         GameObject fx;
         Animator animator;
+        [SerializeField] PoolerSO pooler;
         void Awake()
         {
             animator = GetComponent<Animator>();
@@ -25,13 +27,13 @@ namespace Game.Characters
             {
                 animator.Play(enterAnimation.name);
 
-                if (fxPrefab != null) fx = ServiceRegistry.Pooler.Spawn(fxPrefab, transform.position, Quaternion.identity);
+                if (fxPrefab != null) fx = pooler.Spawn(fxPrefab, transform.position, Quaternion.identity);
             }
             else
             {
                 if (fx != null)
                 {
-                    ServiceRegistry.Pooler.Despawn(fx);
+                    pooler.Despawn(fx);
                 }
             }
         }

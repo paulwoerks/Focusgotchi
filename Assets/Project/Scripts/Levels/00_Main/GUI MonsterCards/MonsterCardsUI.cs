@@ -5,13 +5,14 @@ using Game.Data;
 using TMPro;
 using Game.Levels.Main;
 using Game.Events;
-using UnityEngine.PlayerLoop;
+using Game.Services.Pooling;
 
 namespace Game.UI
 {
     public class MonsterCardsUI : MonoBehaviour
     {
         [Header("References")]
+        [SerializeField] PoolerSO pooler;
         [SerializeField] PresetsDB presetsDB;
         [SerializeField] TextMeshProUGUI monstersUnlockedText;
         [SerializeField] GameObject cardPrefab;
@@ -21,6 +22,7 @@ namespace Game.UI
 
         [Header("Listening to ...")]
         [SerializeField] VoidEventSO OnMonstersUpdated;
+
 
         void OnEnable()
         {
@@ -64,7 +66,7 @@ namespace Game.UI
             foreach (Monster monster in monstersToSpawn)
             {
                 GameObject card = null;
-                card = ServiceRegistry.Pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
+                card = pooler.Spawn(cardPrefab, transform.position, Quaternion.identity, parent);
                 card.GetComponent<IMonsterSettable>().SetMonster(monster);
                 card.GetComponent<MonsterCardUI>().SetUnlocked(monster.IsUnlocked);
 
@@ -82,7 +84,10 @@ namespace Game.UI
 
         void DespawnCards()
         {
-            ServiceRegistry.Pooler.Despawn(cards);
+            foreach (GameObject card in cards)
+            {
+                pooler.Despawn(card);
+            }
             cards.Clear();
         }
     }

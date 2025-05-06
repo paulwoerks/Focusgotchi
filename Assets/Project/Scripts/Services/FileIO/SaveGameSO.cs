@@ -21,6 +21,7 @@ namespace Game.Services.FileIO
         [SerializeField] const string TIMESTAMP_KEY = "PAUSE_STAMP";
         [Header("Broadcasting on ...")]
         [SerializeField] TimeSpanEventSO OnIdleTimeChanged;
+        [SerializeField] VoidEventSO OnMonstersUpdated;
 
 
         [Button("Load")]
@@ -117,8 +118,9 @@ namespace Game.Services.FileIO
                 Monster monster = monstersDB.GetMonster(data.Name);
                 monster.SetUnlocked(data.IsUnlocked);
                 monstersDB.SetMonsterCount(monster.Name, data.Count);
-                monster.SetCount(data.Count);
             }
+            OnMonstersUpdated?.Invoke();
+
         }
 
         public void SaveMonsters()

@@ -120,7 +120,6 @@ namespace Game.Data
             {
                 monster.SetUnlocked(true);
             }
-            OnMonstersUpdated?.Invoke();
             UpdateEvolvableMonsters(monster);
         }
         public void AddMonsterCount(string monsterName, int count)

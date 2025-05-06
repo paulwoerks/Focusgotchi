@@ -17,3 +17,4 @@ MonoBehaviour:
   session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   settings: {fileID: 11400000, guid: 5a1095035c12b401a8ea2ee2ab595681, type: 2}
   OnIdleTimeChanged: {fileID: 11400000, guid: a2d2c30a6aba24eb8b7b9246db5ab6c6, type: 2}
+  OnMonstersUpdated: {fileID: 11400000, guid: bfa2fe58066cf45d19ba0d3cbc1e50c0, type: 2}

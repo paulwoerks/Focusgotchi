@@ -1,7 +1,7 @@
 using System;
 using Game.Characters;
 using Game.Data;
-using Game.Services;
+using Game.Services.Pooling;
 using Game.UI;
 using TMPro;
 using UnityEngine;
@@ -19,6 +19,8 @@ namespace Game.Levels.Main
         [SerializeField] Transform monsterHolder;
         [SerializeField] Transform socketParent;
         [SerializeField] GameObject[] switchMonsterButtons;
+        [Header("References")]
+        [SerializeField] PoolerSO pooler;
         [SerializeField] PresetsDB presetsDB;
         private GameObject monsterModel;
 #if UNITY_EDITOR
@@ -59,8 +61,8 @@ namespace Game.Levels.Main
 #if UNITY_EDITOR
             mockupMonsters.SetActive(false);
 #endif
-            if (monsterModel != null) ServiceRegistry.Pooler.Despawn(monsterModel);
-            monsterModel = ServiceRegistry.Pooler.Spawn(activeMonster.Prefab, monsterHolder.position, monsterHolder.rotation, monsterHolder);
+            if (monsterModel != null) pooler.Despawn(monsterModel);
+            monsterModel = pooler.Spawn(activeMonster.Prefab, monsterHolder.position, monsterHolder.rotation, monsterHolder);
         }
 
         void UpdateEvolutionSockets()

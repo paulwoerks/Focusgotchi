@@ -2,12 +2,13 @@ using UnityEngine;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Game.Data;
-using Game.Services;
+using Game.Services.Pooling;
 
 namespace Game.Levels.Icons
 {
     public class MonsterAnimationPlayer : MonoBehaviour
     {
+        [SerializeField] PoolerSO pooler;
         [SerializeField] MonstersDB monstersDB;
         private AnimationClip[] animations; // Fetched animations (read-only in Inspector)
 
@@ -41,9 +42,9 @@ namespace Game.Levels.Icons
         {
             if (activeMonster != null)
             {
-                ServiceRegistry.Pooler.Despawn(activeMonster);
+                pooler.Despawn(activeMonster);
             }
-            activeMonster = ServiceRegistry.Pooler.Spawn(monstersDB.GetAllMonsters()[index].Prefab, transform.position, transform.rotation, transform);
+            activeMonster = pooler.Spawn(monstersDB.GetAllMonsters()[index].Prefab, transform.position, transform.rotation, transform);
             GetMonsterAnimations();
         }
 

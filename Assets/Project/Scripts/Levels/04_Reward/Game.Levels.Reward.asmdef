@@ -1,0 +1,19 @@
+{
+    "name": "Game.Levels.Reward",
+    "rootNamespace": "Game.Levels.Reward",
+    "references": [
+        "GUID:c0e906a5ea2024c5d9e2833f7557c360",
+        "GUID:418e58800b2644b209cefc81c680632e",
+        "GUID:fd5709d71d787404eb81c15f7ebfc0ec",
+        "GUID:08859094fcf8e4b7a96966fe904ef1aa"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

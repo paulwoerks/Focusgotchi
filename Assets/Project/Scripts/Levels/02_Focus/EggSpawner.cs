@@ -2,7 +2,7 @@ using UnityEngine;
 using Game.Events;
 using UnityEngine.Events;
 using Game.Data;
-using Game.Services;
+using Game.Services.Pooling;
 
 namespace Game.Levels
 {
@@ -14,6 +14,7 @@ namespace Game.Levels
         GameObject spawnedPrefab = null;
 
         [Header("References")]
+        [SerializeField] PoolerSO pooler;
         [SerializeField] SessionSO session;
         [SerializeField] Transform prefabParent;
 
@@ -43,12 +44,12 @@ namespace Game.Levels
             GameObject oldPrefab = spawnedPrefab;
             GameObject newPrefab = session?.Egg?.Prefab;
 
-            spawnedPrefab = ServiceRegistry.Pooler.Spawn(newPrefab, prefabParent.position, transform.rotation, prefabParent);
+            spawnedPrefab = pooler.Spawn(newPrefab, prefabParent.position, transform.rotation, prefabParent);
 
             if (oldPrefab == null)
                 OnPrefabSpawned.Invoke(spawnedPrefab);
             else
-                ServiceRegistry.Pooler.Despawn(oldPrefab);
+                pooler.Despawn(oldPrefab);
         }
     }
 }

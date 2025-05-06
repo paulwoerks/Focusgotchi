@@ -6,20 +6,26 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Project/Levels/SC_00_MainMenu.unity
+    path: Assets/Project/Levels/SC_00_Initialization.unity
+    guid: da7ec5afedd9f4e9eb1d8cc1a99acd8b
+  - enabled: 1
+    path: Assets/Project/Levels/SC_01_MainMenu.unity
     guid: a78a7ce29e18147f4af237697d45ba5c
   - enabled: 1
-    path: Assets/Project/Levels/SC_01_SetTimer.unity
+    path: Assets/Project/Levels/SC_02_SetTimer.unity
     guid: f5e22021d2bc640a88fa56d74a37d9e2
   - enabled: 1
-    path: Assets/Project/Levels/SC_02_Focus.unity
+    path: Assets/Project/Levels/SC_03_Focus.unity
     guid: d5323c41df6684b2e840fab78ffded1e
   - enabled: 1
-    path: Assets/Project/Levels/SC_03_Hatch.unity
+    path: Assets/Project/Levels/SC_04_Hatch.unity
     guid: d4eee1fef87dd44ae9343602edfb6d8c
   - enabled: 1
-    path: Assets/Project/Levels/SC_04_Reward.unity
+    path: Assets/Project/Levels/SC_05_Reward.unity
     guid: 7ded8979edca5452bb24165c0e12f92b
+  - enabled: 1
+    path: Assets/Project/Levels/PersistentManagers.unity
+    guid: bc6bcd38a1dc3499ca08136bf56e2fda
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000,
       guid: 5a013ea49be234313b0072f4af594d12, type: 2}

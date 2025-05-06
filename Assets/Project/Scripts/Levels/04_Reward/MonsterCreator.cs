@@ -1,12 +1,12 @@
 using UnityEngine;
-using Game.Services;
 using Game.Data;
 using Game.Characters;
 using Game.Events;
 using UnityEngine.Events;
 using System.Collections.Generic;
+using Game.Services.Pooling;
 
-namespace Game.Levels.CollectMonster
+namespace Game.Levels.Reward
 {
     public class MonsterCreator : MonoBehaviour
     {
@@ -14,6 +14,7 @@ namespace Game.Levels.CollectMonster
         [SerializeField] SessionSO session;
         [SerializeField] PresetsDB presetsDB;
         [SerializeField] Transform monsterParent;
+        [SerializeField] PoolerSO pooler;
 
         [Header("Broadcasting on ...")]
         [SerializeField] UnityEvent OnMonsterCreated;
@@ -30,7 +31,7 @@ namespace Game.Levels.CollectMonster
         {
             Egg egg = session.Egg;
             Monster monster = PickMonster(egg.Rarity, egg.Size);
-            GameObject spawnedPrefab = ServiceRegistry.Pooler.Spawn(monster.Prefab, monsterParent.position, monsterParent.rotation, monsterParent);
+            GameObject spawnedPrefab = pooler.Spawn(monster.Prefab, monsterParent.position, monsterParent.rotation, monsterParent);
             spawnedPrefab.GetComponent<Poser>().SetPosing(true);
 
             OnMonsterNameSet?.Invoke(monster.Name);

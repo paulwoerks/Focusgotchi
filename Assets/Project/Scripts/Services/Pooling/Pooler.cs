@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Game.Events;
 using UnityEngine;
 
 namespace Game.Services.Pooling
@@ -12,20 +14,28 @@ namespace Game.Services.Pooling
         [SerializeField] Pool[] preloadedPools = new Pool[] { };
 
         Dictionary<string, Pool> pools = new();
+        List<GameObject> activeInstances = new();
 
         [SerializeField] Transform activeHolder, inactiveHolder;
+        [SerializeField] PoolerSO poolChannel;
+        [Header("Listening to ...")]
+        [SerializeField] VoidEventSO OnUnloadScene;
 
-        #region LifeCycle
         void Awake()
         {
-            ServiceLocator.Instance.Register(this);
-        }
-
-        void Start()
-        {
+            poolChannel.SetPooler(this);
             PreloadPoolObjects();
         }
-        #endregion
+
+        void OnEnable()
+        {
+            OnUnloadScene.Subscribe(DespawnAll, this);
+        }
+
+        void OnDisable()
+        {
+            OnUnloadScene.Unsubscribe(DespawnAll, this);
+        }
 
         #region Public
         ///<summary>
@@ -44,43 +54,35 @@ namespace Game.Services.Pooling
             {
                 ISpawn.OnSpawn();
             }
-            return pooledObject.gameObject;
-        }
-
-        ///<summary>
-        ///Despawn existing List of Instance of Prefab.
-        ///</summary>
-        public void Despawn(List<GameObject> instances, bool destroy = true)
-        {
-            foreach (GameObject instance in instances)
-            {
-                Despawn(instance, destroy);
-            }
+            GameObject instance = pooledObject.gameObject;
+            activeInstances.Add(instance);
+            return instance;
         }
 
         ///<summary>
         ///Despawn existing Instance of Prefab.
         ///</summary>
-        public void Despawn(GameObject instance, bool destroy = true)
+        public void Despawn(GameObject instance)
         {
             if (pools.TryGetValue(instance?.name, out Pool pool))
             {
                 if (instance.TryGetComponent<IDespawnable>(out IDespawnable IDespawn))
                     IDespawn.OnDespawn();
-
                 pool.AddToPool(instance);
+                activeInstances.Remove(instance);
                 instance.transform.SetParent(inactiveHolder);
-                return;
-            }
-            else if (destroy)
-            {
-                Destroy(instance);
             }
         }
         #endregion
 
         #region Private
-
+        void DespawnAll()
+        {
+            foreach (GameObject instance in activeInstances.ToList())
+            {
+                Despawn(instance);
+            }
+        }
         void PreloadPoolObjects()
         {
             if (preloadedPools.Length == 0) return;
@@ -95,8 +97,7 @@ namespace Game.Services.Pooling
         Pool GetPool(GameObject prefabOfPool)
         {
             string key = $"{prefabOfPool.name}(Clone)";
-
-            return pools.TryGetValue(key, out Pool existingPool) ? existingPool : pools[key] = new Pool(prefabOfPool);
+            return pools.TryGetValue($"{prefabOfPool.name}(Clone)", out Pool existingPool) ? existingPool : pools[key] = new Pool(prefabOfPool);
         }
         #endregion
     }

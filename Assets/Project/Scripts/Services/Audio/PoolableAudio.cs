@@ -29,8 +29,7 @@ namespace Game.Services.Audio
         public AudioClip Clip => clip;
         [Required]
         [Tooltip("The group the sound is played in.")]
-        [SerializeField] AudioMixerGroup mixerGroup;
-        public AudioMixerGroup MixerGroup => mixerGroup;
+        [SerializeField] AudioChannelSO audioChannel;
 
         [Tooltip("How important the sound is. Less important sounds will be stopped when there is too much going on.")]
         [SerializeField] AudioFilePriority priority = AudioFilePriority.Medium;
@@ -137,6 +136,8 @@ namespace Game.Services.Audio
         #endregion
 
         #region Public
+        public void Play() => audioChannel.Play(this);
+        public void Stop() => audioChannel.Stop(this);
 
         public void SetPitch(float pitch) => this.pitch = pitch;
 
@@ -153,7 +154,7 @@ namespace Game.Services.Audio
             }
 
             audioSource.clip = Clip;
-            audioSource.outputAudioMixerGroup = MixerGroup;
+            audioSource.outputAudioMixerGroup = audioChannel.MixerGroup;
             audioSource.volume = playRandomVolume ? Random.Range(volumeRange.x, volumeRange.y) : volume;
             audioSource.pitch = playRandomPitch ? Random.Range(pitchRange.x * pitch, pitchRange.y * pitch) : pitch;
             audioSource.loop = loop;

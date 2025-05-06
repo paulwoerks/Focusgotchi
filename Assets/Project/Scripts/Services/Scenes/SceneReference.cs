@@ -74,6 +74,8 @@ namespace Game.Services
             }
         }
 
+        public string SceneName => string.IsNullOrEmpty(ScenePath) ? string.Empty : System.IO.Path.GetFileNameWithoutExtension(ScenePath);
+
         public static implicit operator string(SceneReference sceneReference)
         {
             return sceneReference.ScenePath;

@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Game.Services;
 using Game.Services.Audio;
 using Game.Events;
 
@@ -106,7 +105,7 @@ namespace Game.UI
                 float pitchMod = nextMinute > currentMinute ? 0.05f : -0.05f;
                 currentPitch += pitchMod;
                 sound.SetPitch(currentPitch);
-                ServiceRegistry.Audio.Play(sound);
+                sound.Play();
                 currentMinute = nextMinute;
 
                 if (debug) Debug.Log("Minute: " + nextMinute);
