@@ -1,10 +1,8 @@
 {
-    "name": "Game.GridMap",
-    "rootNamespace": "Game.GridMap",
+    "name": "Game.Pathfinding",
+    "rootNamespace": "Game.Pathfinding",
     "references": [
-        "GUID:64940477a79f449d993eafe8e4b4fc8a",
-        "GUID:6055be8ebefd69e48b49212b09b47b2f",
-        "GUID:1627dddce87fb4225abf4f5587dd6cd8"
+        "GUID:3cc046708eb0748e9a5a02d8104b9256"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

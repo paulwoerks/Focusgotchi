@@ -36,29 +36,34 @@ namespace Game.GridMap
                 }
             }
 
+            ShowGrid(debug);
+
             OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) =>
             {
                 //
             };
+        }
 
-            if (debug)
+        public void ShowGrid(bool debug)
+        {
+            if (!debug) return;
+            TextMeshPro[,] debugTextArray = new TextMeshPro[gridSize.x, gridSize.y];
+
+            float duration = 60f;
+
+            for (int x = 0; x < gridSize.x; x++)
             {
-                TextMeshPro[,] debugTextArray = new TextMeshPro[gridSize.x, gridSize.y];
-
-                for (int x = 0; x < gridSize.x; x++)
+                for (int z = 0; z < gridSize.y; z++)
                 {
-                    for (int z = 0; z < gridSize.y; z++)
-                    {
-                        WorldText.CreateText(gridArray[x, z]?.ToString(), null, GetWorldPosition(x, z) + new Vector3(cellSize, cellSize) * 0.5f, 10, Color.white, TextAlignmentOptions.Center);
-                        Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x, z + 1), Color.white, 100f);
-                        Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x + 1, z), Color.white, 100f);
-                    }
+                    debugTextArray[x, z] = WorldText.CreateText(gridArray[x, z]?.ToString(), null, GetWorldPosition(x, z) + (new Vector3(cellSize, 0, cellSize) * 0.5f), 10, Color.white, TextAlignmentOptions.Center);
+                    Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x, z + 1), Color.white, duration);
+                    Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x + 1, z), Color.white, duration);
                 }
-                Debug.DrawLine(GetWorldPosition(0, gridSize.y), GetWorldPosition(gridSize.x, gridSize.y), Color.white, 100f);
-                Debug.DrawLine(GetWorldPosition(gridSize.x, 0), GetWorldPosition(gridSize.x, gridSize.y), Color.white, 100f);
-
-                OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) => debugTextArray[eventArgs.x, eventArgs.z].text = gridArray[eventArgs.x, eventArgs.z]?.ToString();
             }
+            Debug.DrawLine(GetWorldPosition(0, gridSize.y), GetWorldPosition(gridSize.x, gridSize.y), Color.white, duration);
+            Debug.DrawLine(GetWorldPosition(gridSize.x, 0), GetWorldPosition(gridSize.x, gridSize.y), Color.white, duration);
+
+            OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) => debugTextArray[eventArgs.x, eventArgs.z].text = gridArray[eventArgs.x, eventArgs.z]?.ToString();
         }
 
         public Vector2Int GetGridSize() => gridSize;
