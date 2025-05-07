@@ -1263,8 +1263,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad0f1cc41c84a4689b20e8d2a1af6ff2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inputData: {fileID: 11400000, guid: 4b7fff5b409d94ff0a8daed6dc256058, type: 2}
   debug: 0
+  inputReader: {fileID: 11400000, guid: b3bc76ce75731440689959c44fdbba5b, type: 2}
   zoomStrength: 0.15
   zoomSpeed: 0.15
   minZoom: 15

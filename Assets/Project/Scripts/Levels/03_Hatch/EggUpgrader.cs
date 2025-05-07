@@ -21,7 +21,7 @@ namespace Game.Levels.Hatch
 
         [Title("References")]
         [SerializeField] TextMeshProUGUI upgradeText;
-        [SerializeField] InputDataSO inputData;
+        [SerializeField] InputReader inputReader;
         [SerializeField] PresetsDB presetsDB;
         [SerializeField] SessionSO session;
         [SerializeField] EggSizeUpgrader eggSizeUpgrader;
@@ -46,12 +46,12 @@ namespace Game.Levels.Hatch
 
         void OnEnable()
         {
-            inputData.OnPrimaryUp += OnTap;
+            inputReader.PrimaryUpEvent += OnTap;
         }
 
         void OnDisable()
         {
-            inputData.OnPrimaryUp -= OnTap;
+            inputReader.PrimaryUpEvent -= OnTap;
         }
         [Title("Debug Actions")]
         [Button("Reset Luck")]

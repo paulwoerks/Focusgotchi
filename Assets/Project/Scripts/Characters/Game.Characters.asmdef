@@ -3,7 +3,8 @@
     "rootNamespace": "Game.Characters",
     "references": [
         "GUID:08859094fcf8e4b7a96966fe904ef1aa",
-        "GUID:ffa9965fae74c42128b410f2e157117a"
+        "GUID:ffa9965fae74c42128b410f2e157117a",
+        "GUID:1627dddce87fb4225abf4f5587dd6cd8"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

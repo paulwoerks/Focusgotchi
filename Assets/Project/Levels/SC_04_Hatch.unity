@@ -40501,7 +40501,7 @@ MonoBehaviour:
   countUpgrade:
     successRate: 50
   upgradeText: {fileID: 1061169948}
-  inputData: {fileID: 11400000, guid: 4b7fff5b409d94ff0a8daed6dc256058, type: 2}
+  inputReader: {fileID: 11400000, guid: b3bc76ce75731440689959c44fdbba5b, type: 2}
   presetsDB: {fileID: 11400000, guid: 8e004bfa311744ce58fd4fd4e4ac45c2, type: 2}
   session: {fileID: 11400000, guid: 265258bd501eb4d4e9295e17e6186c44, type: 2}
   eggSizeUpgrader: {fileID: 646635205}

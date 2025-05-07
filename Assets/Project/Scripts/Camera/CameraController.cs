@@ -6,8 +6,8 @@ namespace Game.Camera
 {
     public class CameraController : MonoBehaviour
     {
-        [SerializeField] InputDataSO inputData;
         [SerializeField] private bool debug = false;
+        [SerializeField] InputReader inputReader;
         [SerializeField] private float zoomStrength = 0.15f;
         [SerializeField] private float zoomSpeed = 0.15f;
         [SerializeField] private float minZoom = 15f;
@@ -44,14 +44,14 @@ namespace Game.Camera
 
         private void OnEnable()
         {
-            inputData.OnDrag += HandleDrag;
-            inputData.OnZoom += HandleZoom;
+            inputReader.PrimaryEvent += HandleDrag;
+            inputReader.ZoomEvent += HandleZoom;
         }
 
         private void OnDisable()
         {
-            inputData.OnDrag -= HandleDrag;
-            inputData.OnZoom -= HandleZoom;
+            inputReader.PrimaryEvent -= HandleDrag;
+            inputReader.ZoomEvent -= HandleZoom;
         }
 
         private void Update()
@@ -101,9 +101,9 @@ namespace Game.Camera
         #endregion
 
         #region Drag
-        private void HandleDrag(Vector2 primaryPosition)
+        private void HandleDrag()
         {
-            Vector3 delta = GetDragDelta(primaryPosition);
+            Vector3 delta = GetDragDelta(inputReader.PrimaryPosition);
             if (debug) Debug.Log(delta);
 
             transform.Translate(delta, Space.World);
@@ -114,7 +114,7 @@ namespace Game.Camera
 
         private Vector3 GetDragDelta(Vector2 primaryPosition)
         {
-            rayBefore = mainCamera.ScreenPointToRay(inputData.PrimaryDelta);
+            rayBefore = mainCamera.ScreenPointToRay(inputReader.PrimaryDelta);
             rayNow = mainCamera.ScreenPointToRay(primaryPosition);
 
             if (dragPlane.Raycast(rayBefore, out float enterBefore) && dragPlane.Raycast(rayNow, out float enterNow))

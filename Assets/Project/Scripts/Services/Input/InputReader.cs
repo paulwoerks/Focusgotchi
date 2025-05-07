@@ -1,122 +1,135 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 namespace Game.Services.Input
 {
-    public class InputReader : MonoBehaviour
+    [CreateAssetMenu(menuName = "Services/Input Reader")]
+    public class InputReader : ScriptableObject, GameInput.IGameplayActions
     {
         [SerializeField] bool debug;
-        private float previousPinchDistance;
-        // References
-        [SerializeField] InputDataSO inputData;
-        private GameInput gameInput;
+        public event UnityAction PrimaryDownEvent = delegate { };
+        public event UnityAction PrimaryEvent = delegate { };
+        public event UnityAction PrimaryUpEvent = delegate { };
+        public event UnityAction SecondaryDownEvent = delegate { };
+        public event UnityAction SecondaryEvent = delegate { };
+        public event UnityAction SecondaryUpEvent = delegate { };
+
+        public event UnityAction<float> ZoomEvent = delegate { };
+
+        public Vector2 PrimaryPosition = default;
+        public Vector2 PrimaryDelta = default;
+        public Vector2 SecondaryPosition = default;
+        public Vector2 SecondaryDelta = default;
+
+        bool primaryActive = false;
+        bool secondaryActive = false;
+        private float previousPinchDistance = 0f;
+
+        GameInput gameInput;
+
 
         private void OnEnable()
         {
-            gameInput ??= new();
-            gameInput.Gameplay.Enable();
-
-            gameInput.Gameplay.PrimaryPress.started += ctx => StartPrimary(ctx);
-            gameInput.Gameplay.PrimaryPress.canceled += ctx => EndPrimary(ctx);
-
-            gameInput.Gameplay.SecondaryPress.started += ctx => StartSecondary(ctx);
-            gameInput.Gameplay.SecondaryPress.canceled += ctx => EndSecondary(ctx);
-
-            gameInput.Gameplay.Scroll.performed += ctx => HandleScroll(ctx);
+            if (gameInput == null)
+            {
+                gameInput = new();
+                gameInput.Gameplay.SetCallbacks(this);
+                gameInput.Gameplay.Enable();
+            }
         }
 
         private void OnDisable()
         {
-            gameInput.Gameplay.Disable();
-
-            gameInput.Gameplay.PrimaryPress.started -= ctx => StartPrimary(ctx);
-            gameInput.Gameplay.PrimaryPress.canceled -= ctx => EndPrimary(ctx);
-
-            gameInput.Gameplay.SecondaryPress.started -= ctx => StartSecondary(ctx);
-            gameInput.Gameplay.SecondaryPress.canceled -= ctx => EndSecondary(ctx);
-
-            gameInput.Gameplay.Scroll.performed -= ctx => HandleScroll(ctx);
+            if (gameInput != null) gameInput.Gameplay.Disable();
         }
 
-        private void StartPrimary(InputAction.CallbackContext context)
+        public void OnPrimary(InputAction.CallbackContext context)
         {
-            inputData.IncreaseTouchCount();
-            inputData.SetPrimaryPosition(gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
-            if (debug) Debug.Log("[+] Primary " + inputData.PrimaryPosition);
-        }
-
-        private void EndPrimary(InputAction.CallbackContext context)
-        {
-            inputData.ReduceTouchCount();
-            inputData.SetPrimaryPosition(gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
-            if (debug) Debug.Log("[-] Primary " + inputData.PrimaryPosition);
-            inputData.OnPrimaryUp?.Invoke();
-        }
-
-        private void StartSecondary(InputAction.CallbackContext context)
-        {
-            inputData.IncreaseTouchCount();
-            inputData.SetSecondaryPosition(gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>());
-            if (debug) Debug.Log("[+] Secondary " + inputData.SecondaryPosition);
-        }
-
-        private void EndSecondary(InputAction.CallbackContext context)
-        {
-            inputData.ReduceTouchCount();
-            inputData.SetSecondaryPosition(gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>());
-            if (debug) Debug.Log("[-] Secondary " + inputData.SecondaryPosition);
-        }
-
-        private void HandleScroll(InputAction.CallbackContext context)
-        {
-            float scrollDelta = context.ReadValue<Vector2>().y;
-            inputData.OnZoom?.Invoke(scrollDelta);
-            if (debug) Debug.Log($"Scroll Delta: {scrollDelta}");
-            inputData.SetHasZoom(!context.canceled);
-        }
-
-        private void Update()
-        {
-            if (inputData.TouchCount < 1) return;
-            inputData.SetPrimaryDelta(inputData.PrimaryPosition);
-            inputData.SetPrimaryPosition(gameInput.Gameplay.PrimaryPosition.ReadValue<Vector2>());
-            inputData.OnDrag?.Invoke(inputData.PrimaryPosition);
-
-            if (inputData.TouchCount < 2) return;
-            HandlePinchZoom();
-            inputData.SetSecondaryDelta(inputData.SecondaryPosition);
-            inputData.SetSecondaryPosition(gameInput.Gameplay.SecondaryPosition.ReadValue<Vector2>());
-        }
-
-        private void HandlePinchZoom()
-        {
-            // Get current touch positions
-            var touch1 = Touchscreen.current.touches[0];
-            var touch2 = Touchscreen.current.touches[1];
-
-            if (!touch1.isInProgress || !touch2.isInProgress) return;
-
-            // Calculate the current pinch distance
-            Vector2 touch1Pos = touch1.position.ReadValue();
-            Vector2 touch2Pos = touch2.position.ReadValue();
-            float currentPinchDistance = Vector2.Distance(touch1Pos, touch2Pos);
-
-            // Compare with the previous pinch distance to calculate delta
-            if (previousPinchDistance > 0)
+            switch (context.phase)
             {
-                float pinchDelta = currentPinchDistance - previousPinchDistance;
-                inputData.OnZoom?.Invoke(pinchDelta * 0.01f); // Scale the delta if needed
-                if (debug) Debug.Log($"Pinch Delta: {pinchDelta}");
+                case InputActionPhase.Started:
+                    primaryActive = true;
+                    PrimaryPosition = gameInput.Gameplay.PrimaryDrag.ReadValue<Vector2>();
+                    PrimaryDownEvent.Invoke();
+                    break;
+                case InputActionPhase.Performed:
+                    PrimaryEvent.Invoke();
+                    break;
+                case InputActionPhase.Canceled:
+                    primaryActive = false;
+                    PrimaryUpEvent.Invoke();
+                    break;
+            }
+            if (debug) Debug.Log($"Primary: {context.phase} at {PrimaryPosition}");
+            CheckPinchZoom();
+
+        }
+        public void OnPrimaryDrag(InputAction.CallbackContext context)
+        {
+            if (!context.phase.Equals(InputActionPhase.Performed)) return;
+
+            Vector2 newPosition = context.ReadValue<Vector2>();
+            PrimaryDelta = newPosition - PrimaryPosition;
+            PrimaryPosition = newPosition;
+        }
+
+        public void OnSecondary(InputAction.CallbackContext context)
+        {
+            switch (context.phase)
+            {
+                case InputActionPhase.Started:
+                    secondaryActive = true;
+                    SecondaryPosition = gameInput.Gameplay.SecondaryDrag.ReadValue<Vector2>();
+                    SecondaryDownEvent.Invoke();
+                    break;
+                case InputActionPhase.Performed:
+                    SecondaryEvent.Invoke();
+                    break;
+                case InputActionPhase.Canceled:
+                    secondaryActive = false;
+                    SecondaryUpEvent.Invoke();
+                    break;
+            }
+            if (debug) Debug.Log($"Secondary: {context.phase} at {SecondaryPosition}");
+        }
+
+        public void OnSecondaryDrag(InputAction.CallbackContext context)
+        {
+            if (!context.phase.Equals(InputActionPhase.Performed)) return;
+
+            Vector2 newPosition = context.ReadValue<Vector2>();
+            SecondaryDelta = newPosition - SecondaryPosition;
+            SecondaryPosition = newPosition;
+            CheckPinchZoom();
+        }
+
+        public void OnScroll(InputAction.CallbackContext context)
+        {
+            float zoomValue = 0f;
+            if (!context.phase.Equals(InputActionPhase.Canceled))
+            {
+                zoomValue = context.ReadValue<Vector2>().y;
+                ZoomEvent.Invoke(zoomValue);
             }
 
-            // Update the previous pinch distance
-            previousPinchDistance = currentPinchDistance;
+            if (debug) Debug.Log($"On Scroll: {zoomValue}");
         }
 
-        private void LateUpdate()
+        private void CheckPinchZoom()
         {
-            // Reset pinch distance when no touches are active
-            if (inputData.TouchCount < 2) previousPinchDistance = 0;
+            if (!primaryActive || !secondaryActive) return;
+
+            float currentDistance = Vector2.Distance(PrimaryPosition, SecondaryPosition);
+            float delta = currentDistance - previousPinchDistance;
+
+            if (Mathf.Abs(delta) > 0.01f) // optional: Threshold gegen Rauschen
+            {
+                ZoomEvent.Invoke(delta);
+                if (debug) Debug.Log($"Pinch delta: {delta}");
+            }
+
+            previousPinchDistance = currentDistance;
         }
     }
 }

@@ -1071,52 +1071,6 @@ MonoBehaviour:
   OnFade: {fileID: 11400000, guid: d6c3196451e7d43fdb8c548e7e7ff625, type: 2}
   fadeImage: {fileID: 88012865}
   canvasGroup: {fileID: 88012867}
---- !u!1 &1593326430
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1593326432}
-  - component: {fileID: 1593326431}
-  m_Layer: 0
-  m_Name: InputReader
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1593326431
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1593326430}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7577e60ddfa04447894c6ad77b365587, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  debug: 0
-  inputData: {fileID: 11400000, guid: 4b7fff5b409d94ff0a8daed6dc256058, type: 2}
---- !u!4 &1593326432
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1593326430}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1694446945
 GameObject:
   m_ObjectHideFlags: 0
@@ -1201,7 +1155,6 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1593326432}
   - {fileID: 33625460}
   - {fileID: 963226131}
   - {fileID: 1376425003}

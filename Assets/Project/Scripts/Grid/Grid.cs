@@ -76,7 +76,7 @@ namespace Game.GridMap
             return new Vector3(x * cellSize, 0, z * cellSize) - gridOffset;
         }
 
-        private void GetXY(Vector3 worldPosition, out int x, out int z)
+        public void GetXY(Vector3 worldPosition, out int x, out int z)
         {
             x = Mathf.FloorToInt((worldPosition - originPosition).x / cellSize);
             z = Mathf.FloorToInt((worldPosition - originPosition).z / cellSize);

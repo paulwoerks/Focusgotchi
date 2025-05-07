@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Game.GridMap;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 namespace Game.Pathfinding
 {
@@ -8,7 +9,7 @@ namespace Game.Pathfinding
     {
         private const int MOVE_STRAIGHT_COST = 10;
         private const int MOVE_DIAGONAL_COST = 14;
-        public Grid<PathNode> grid;
+        private Grid<PathNode> grid;
         public List<PathNode> closedList;
         private PriorityQueue<PathNode> openList; // Priority Queue für die offenen Knoten
         public Pathfinder(Vector2Int size, float cellSize, Vector3 origin, bool debug = false)
@@ -16,11 +17,13 @@ namespace Game.Pathfinding
             grid = new Grid<PathNode>(size, cellSize, origin, (Grid<PathNode> g, Vector2Int gridPosition) => new PathNode(g, gridPosition), debug);
             openList = new PriorityQueue<PathNode>(); // Initialisieren der Priority Queue
         }
-
-        public List<PathNode> FindPath(Vector3 startPosition, Vector3 endPosition)
+        public PathNode GetNode(Vector2Int gridPosition) => grid.GetGridObject(gridPosition.x, gridPosition.y);
+        public PathNode GetNode(Vector3 worldPosition) => grid.GetGridObject(worldPosition);
+        public Vector3 GetWorldPosition(Vector2Int gridPosition) => grid.GetWorldPosition(gridPosition.x, gridPosition.y);
+        public List<PathNode> FindPath(Vector2Int startPosition, Vector2Int endPosition)
         {
-            PathNode startNode = grid.GetGridObject(startPosition);
-            PathNode endNode = grid.GetGridObject(endPosition);
+            PathNode startNode = grid.GetGridObject(startPosition.x, startPosition.y);
+            PathNode endNode = grid.GetGridObject(endPosition.x, endPosition.y);
 
             closedList = new();
             openList = new();

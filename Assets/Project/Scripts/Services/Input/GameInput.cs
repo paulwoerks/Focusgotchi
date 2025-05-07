@@ -28,7 +28,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             ""id"": ""f14c3244-bb99-42b8-ad98-7eda8b2681e2"",
             ""actions"": [
                 {
-                    ""name"": ""PrimaryPress"",
+                    ""name"": ""Primary"",
                     ""type"": ""Button"",
                     ""id"": ""be3904a6-40d7-4f57-bf85-662b4cf075f5"",
                     ""expectedControlType"": """",
@@ -37,7 +37,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""PrimaryPosition"",
+                    ""name"": ""PrimaryDrag"",
                     ""type"": ""Value"",
                     ""id"": ""88665c3c-ea68-4dc1-90f3-7e02fa3a52d5"",
                     ""expectedControlType"": ""Vector2"",
@@ -46,16 +46,16 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""SecondaryPress"",
+                    ""name"": ""Secondary"",
                     ""type"": ""Button"",
                     ""id"": ""88413519-d2fc-4513-9d29-f4264881f4a9"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""SecondaryPosition"",
+                    ""name"": ""SecondaryDrag"",
                     ""type"": ""Value"",
                     ""id"": ""79406a67-bda0-48ca-8131-3da8254f48b1"",
                     ""expectedControlType"": ""Vector2"",
@@ -81,7 +81,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Mouse"",
-                    ""action"": ""PrimaryPress"",
+                    ""action"": ""Primary"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -92,7 +92,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Touch"",
-                    ""action"": ""PrimaryPress"",
+                    ""action"": ""Primary"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -103,7 +103,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Touch"",
-                    ""action"": ""PrimaryPosition"",
+                    ""action"": ""PrimaryDrag"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -114,7 +114,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Mouse"",
-                    ""action"": ""PrimaryPosition"",
+                    ""action"": ""PrimaryDrag"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -125,7 +125,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Touch"",
-                    ""action"": ""SecondaryPress"",
+                    ""action"": ""Secondary"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -147,7 +147,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Touch"",
-                    ""action"": ""SecondaryPosition"",
+                    ""action"": ""SecondaryDrag"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -158,7 +158,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Mouse"",
-                    ""action"": ""SecondaryPosition"",
+                    ""action"": ""SecondaryDrag"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -192,10 +192,10 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
 }");
         // Gameplay
         m_Gameplay = asset.FindActionMap("Gameplay", throwIfNotFound: true);
-        m_Gameplay_PrimaryPress = m_Gameplay.FindAction("PrimaryPress", throwIfNotFound: true);
-        m_Gameplay_PrimaryPosition = m_Gameplay.FindAction("PrimaryPosition", throwIfNotFound: true);
-        m_Gameplay_SecondaryPress = m_Gameplay.FindAction("SecondaryPress", throwIfNotFound: true);
-        m_Gameplay_SecondaryPosition = m_Gameplay.FindAction("SecondaryPosition", throwIfNotFound: true);
+        m_Gameplay_Primary = m_Gameplay.FindAction("Primary", throwIfNotFound: true);
+        m_Gameplay_PrimaryDrag = m_Gameplay.FindAction("PrimaryDrag", throwIfNotFound: true);
+        m_Gameplay_Secondary = m_Gameplay.FindAction("Secondary", throwIfNotFound: true);
+        m_Gameplay_SecondaryDrag = m_Gameplay.FindAction("SecondaryDrag", throwIfNotFound: true);
         m_Gameplay_Scroll = m_Gameplay.FindAction("Scroll", throwIfNotFound: true);
     }
 
@@ -263,19 +263,19 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
     // Gameplay
     private readonly InputActionMap m_Gameplay;
     private List<IGameplayActions> m_GameplayActionsCallbackInterfaces = new List<IGameplayActions>();
-    private readonly InputAction m_Gameplay_PrimaryPress;
-    private readonly InputAction m_Gameplay_PrimaryPosition;
-    private readonly InputAction m_Gameplay_SecondaryPress;
-    private readonly InputAction m_Gameplay_SecondaryPosition;
+    private readonly InputAction m_Gameplay_Primary;
+    private readonly InputAction m_Gameplay_PrimaryDrag;
+    private readonly InputAction m_Gameplay_Secondary;
+    private readonly InputAction m_Gameplay_SecondaryDrag;
     private readonly InputAction m_Gameplay_Scroll;
     public struct GameplayActions
     {
         private @GameInput m_Wrapper;
         public GameplayActions(@GameInput wrapper) { m_Wrapper = wrapper; }
-        public InputAction @PrimaryPress => m_Wrapper.m_Gameplay_PrimaryPress;
-        public InputAction @PrimaryPosition => m_Wrapper.m_Gameplay_PrimaryPosition;
-        public InputAction @SecondaryPress => m_Wrapper.m_Gameplay_SecondaryPress;
-        public InputAction @SecondaryPosition => m_Wrapper.m_Gameplay_SecondaryPosition;
+        public InputAction @Primary => m_Wrapper.m_Gameplay_Primary;
+        public InputAction @PrimaryDrag => m_Wrapper.m_Gameplay_PrimaryDrag;
+        public InputAction @Secondary => m_Wrapper.m_Gameplay_Secondary;
+        public InputAction @SecondaryDrag => m_Wrapper.m_Gameplay_SecondaryDrag;
         public InputAction @Scroll => m_Wrapper.m_Gameplay_Scroll;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
@@ -286,18 +286,18 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_GameplayActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_GameplayActionsCallbackInterfaces.Add(instance);
-            @PrimaryPress.started += instance.OnPrimaryPress;
-            @PrimaryPress.performed += instance.OnPrimaryPress;
-            @PrimaryPress.canceled += instance.OnPrimaryPress;
-            @PrimaryPosition.started += instance.OnPrimaryPosition;
-            @PrimaryPosition.performed += instance.OnPrimaryPosition;
-            @PrimaryPosition.canceled += instance.OnPrimaryPosition;
-            @SecondaryPress.started += instance.OnSecondaryPress;
-            @SecondaryPress.performed += instance.OnSecondaryPress;
-            @SecondaryPress.canceled += instance.OnSecondaryPress;
-            @SecondaryPosition.started += instance.OnSecondaryPosition;
-            @SecondaryPosition.performed += instance.OnSecondaryPosition;
-            @SecondaryPosition.canceled += instance.OnSecondaryPosition;
+            @Primary.started += instance.OnPrimary;
+            @Primary.performed += instance.OnPrimary;
+            @Primary.canceled += instance.OnPrimary;
+            @PrimaryDrag.started += instance.OnPrimaryDrag;
+            @PrimaryDrag.performed += instance.OnPrimaryDrag;
+            @PrimaryDrag.canceled += instance.OnPrimaryDrag;
+            @Secondary.started += instance.OnSecondary;
+            @Secondary.performed += instance.OnSecondary;
+            @Secondary.canceled += instance.OnSecondary;
+            @SecondaryDrag.started += instance.OnSecondaryDrag;
+            @SecondaryDrag.performed += instance.OnSecondaryDrag;
+            @SecondaryDrag.canceled += instance.OnSecondaryDrag;
             @Scroll.started += instance.OnScroll;
             @Scroll.performed += instance.OnScroll;
             @Scroll.canceled += instance.OnScroll;
@@ -305,18 +305,18 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
 
         private void UnregisterCallbacks(IGameplayActions instance)
         {
-            @PrimaryPress.started -= instance.OnPrimaryPress;
-            @PrimaryPress.performed -= instance.OnPrimaryPress;
-            @PrimaryPress.canceled -= instance.OnPrimaryPress;
-            @PrimaryPosition.started -= instance.OnPrimaryPosition;
-            @PrimaryPosition.performed -= instance.OnPrimaryPosition;
-            @PrimaryPosition.canceled -= instance.OnPrimaryPosition;
-            @SecondaryPress.started -= instance.OnSecondaryPress;
-            @SecondaryPress.performed -= instance.OnSecondaryPress;
-            @SecondaryPress.canceled -= instance.OnSecondaryPress;
-            @SecondaryPosition.started -= instance.OnSecondaryPosition;
-            @SecondaryPosition.performed -= instance.OnSecondaryPosition;
-            @SecondaryPosition.canceled -= instance.OnSecondaryPosition;
+            @Primary.started -= instance.OnPrimary;
+            @Primary.performed -= instance.OnPrimary;
+            @Primary.canceled -= instance.OnPrimary;
+            @PrimaryDrag.started -= instance.OnPrimaryDrag;
+            @PrimaryDrag.performed -= instance.OnPrimaryDrag;
+            @PrimaryDrag.canceled -= instance.OnPrimaryDrag;
+            @Secondary.started -= instance.OnSecondary;
+            @Secondary.performed -= instance.OnSecondary;
+            @Secondary.canceled -= instance.OnSecondary;
+            @SecondaryDrag.started -= instance.OnSecondaryDrag;
+            @SecondaryDrag.performed -= instance.OnSecondaryDrag;
+            @SecondaryDrag.canceled -= instance.OnSecondaryDrag;
             @Scroll.started -= instance.OnScroll;
             @Scroll.performed -= instance.OnScroll;
             @Scroll.canceled -= instance.OnScroll;
@@ -357,10 +357,10 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
     }
     public interface IGameplayActions
     {
-        void OnPrimaryPress(InputAction.CallbackContext context);
-        void OnPrimaryPosition(InputAction.CallbackContext context);
-        void OnSecondaryPress(InputAction.CallbackContext context);
-        void OnSecondaryPosition(InputAction.CallbackContext context);
+        void OnPrimary(InputAction.CallbackContext context);
+        void OnPrimaryDrag(InputAction.CallbackContext context);
+        void OnSecondary(InputAction.CallbackContext context);
+        void OnSecondaryDrag(InputAction.CallbackContext context);
         void OnScroll(InputAction.CallbackContext context);
     }
 }
