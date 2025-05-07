@@ -1,0 +1,14 @@
+{
+    "name": "Game.Characters.Pathfinding",
+    "rootNamespace": "Game.Characters.Pathfinding",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
