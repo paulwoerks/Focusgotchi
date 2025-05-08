@@ -87,11 +87,22 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""c037103e-1d6f-4bea-87a3-9e3cf4ba0a86"",
-                    ""path"": ""<Touchscreen>/Press"",
+                    ""id"": ""3a6fe1b2-d344-4dff-a8df-9f7830aed21d"",
+                    ""path"": ""<Touchscreen>/touch0/press"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Touch"",
+                    ""groups"": "";Touch"",
+                    ""action"": ""Primary"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c037103e-1d6f-4bea-87a3-9e3cf4ba0a86"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
                     ""action"": ""Primary"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -121,7 +132,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""b893f2e5-f1f9-40e1-9da5-ce400b29abb5"",
-                    ""path"": ""<Touchscreen>/touch2/press"",
+                    ""path"": ""<Touchscreen>/touch1/press"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Touch"",

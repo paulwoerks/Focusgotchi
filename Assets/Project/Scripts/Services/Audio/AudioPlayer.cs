@@ -157,7 +157,7 @@ namespace Game.Services.Audio
                         StopCoroutine(job.Track.RunningJob);
 
                         AudioJob fadeOutJob = new AudioJob(AudioJobAction.Stop, audio, job.Track, transform);
-                        fadeOutJob.Track.SetRunningJob(ExecuteJob(job));
+                        fadeOutJob.Track.SetRunningJob(ExecuteJob(fadeOutJob));
                         StartCoroutine(fadeOutJob.Track.RunningJob);
                         return;
                     }
@@ -282,7 +282,9 @@ namespace Game.Services.Audio
             AudioTrack track = job.Track;
             AudioSource source = track.Source;
 
+            // Stelle sicher, dass der Loop-Modus auf 'false' gesetzt ist
             source.loop = false;
+
             track.TrackGameObject.SetActive(true);
 
             float fadeInTime = 0f;
@@ -305,6 +307,10 @@ namespace Game.Services.Audio
                         fadeInTime = job.FadeInTime;
                     }
                     source.Play();
+                    break;
+                case AudioJobAction.Stop:
+                    source.loop = false;  // Stelle sicher, dass Loop ausgeschaltet wird
+                    source.Stop();
                     break;
             }
 

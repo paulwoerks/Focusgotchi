@@ -7,10 +7,7 @@ namespace Game.Characters
     public class Poser : MonoBehaviour
     {
         [SerializeField] AnimationClip enterAnimation;
-        [SerializeField] GameObject fxPrefab;
-        GameObject fx;
         Animator animator;
-        [SerializeField] PoolerSO pooler;
         void Awake()
         {
             animator = GetComponent<Animator>();
@@ -26,15 +23,6 @@ namespace Game.Characters
             if (isPosing)
             {
                 animator.Play(enterAnimation.name);
-
-                if (fxPrefab != null) fx = pooler.Spawn(fxPrefab, transform.position, Quaternion.identity);
-            }
-            else
-            {
-                if (fx != null)
-                {
-                    pooler.Despawn(fx);
-                }
             }
         }
     }

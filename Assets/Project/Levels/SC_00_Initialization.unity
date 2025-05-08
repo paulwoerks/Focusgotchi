@@ -166,12 +166,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bde19fd0a275143fea3f41dcbd99d0a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  debug: 0
   persistentManagers:
     sceneAsset: {fileID: 102900000, guid: bc6bcd38a1dc3499ca08136bf56e2fda, type: 3}
-    scenePath: Assets/Project/Levels/PersistantManagers.unity
-  mainMenu:
+    scenePath: Assets/Project/Levels/PersistentManagers.unity
+  startScene:
     sceneAsset: {fileID: 102900000, guid: a78a7ce29e18147f4af237697d45ba5c, type: 3}
     scenePath: Assets/Project/Levels/SC_01_MainMenu.unity
+  SceneRequestChannel: {fileID: 11400000, guid: 862687882f3b446d9b953fb81c77147b,
+    type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -8,7 +8,7 @@ namespace Game.Services
     public class SceneLoader : MonoBehaviour
     {
         SceneReference sceneToLoad;
-        SceneReference currentlyLoadedScene;
+        [SerializeField] SceneReference currentlyLoadedScene; // default InitializationLoader
 
         Coroutine coroutine;
 

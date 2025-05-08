@@ -241,6 +241,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d374a13d9fabe4e908c3a03e41b81cac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentlyLoadedScene:
+    sceneAsset: {fileID: 102900000, guid: da7ec5afedd9f4e9eb1d8cc1a99acd8b, type: 3}
+    scenePath: Assets/Project/Levels/SC_00_Initialization.unity
   OnLoadingRequested: {fileID: 11400000, guid: 862687882f3b446d9b953fb81c77147b, type: 2}
   OnFade: {fileID: 11400000, guid: d6c3196451e7d43fdb8c548e7e7ff625, type: 2}
   OnUnloadScene: {fileID: 11400000, guid: 6944e421e16e849c3b897b888822cf6a, type: 2}
@@ -1067,7 +1070,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fcf6bbbe4e2848fa8cade643a72df73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  debug: 1
+  debug: 0
   OnFade: {fileID: 11400000, guid: d6c3196451e7d43fdb8c548e7e7ff625, type: 2}
   fadeImage: {fileID: 88012865}
   canvasGroup: {fileID: 88012867}
@@ -1155,10 +1158,10 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1938136284}
   - {fileID: 33625460}
   - {fileID: 963226131}
   - {fileID: 1376425003}
-  - {fileID: 1938136284}
   - {fileID: 1002011760}
   - {fileID: 1421421675}
   - {fileID: 1017955708}

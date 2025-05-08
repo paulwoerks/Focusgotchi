@@ -6,10 +6,13 @@ namespace Game.Services
 {
     public class InitializationLoader : MonoBehaviour
     {
+        [SerializeField] bool debug;
         [SerializeField] SceneReference persistentManagers;
-        [SerializeField] SceneReference mainMenu;
+        [SerializeField] SceneReference startScene;
+        [Header("Broadcasting on ...")]
+        [SerializeField] SceneRequestSO SceneRequestChannel;
 
-        private void Start()
+        void Awake()
         {
             StartCoroutine(LoadManagersThenMenu());
         }
@@ -17,14 +20,9 @@ namespace Game.Services
         private IEnumerator LoadManagersThenMenu()
         {
             AsyncOperation loadManagers = SceneManager.LoadSceneAsync(persistentManagers, LoadSceneMode.Additive);
-
-            // Warten bis die Szene vollständig geladen ist
             yield return new WaitUntil(() => loadManagers.isDone);
-
-            Debug.Log("Managers loaded!");
-
-            // Jetzt das Main Menu laden (als neue Hauptszene)
-            SceneManager.LoadSceneAsync(mainMenu, LoadSceneMode.Single);
+            if (debug) Debug.Log("Managers loaded! Requesting StartScene");
+            SceneRequestChannel.Invoke(startScene, 0, Color.black);
         }
     }
 }

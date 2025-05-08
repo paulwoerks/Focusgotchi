@@ -18036,7 +18036,7 @@ MonoBehaviour:
     variants: []
     audioChannel: {fileID: 11400000, guid: 048ee4d0087e74677a9619cb8ac21638, type: 2}
     priority: 255
-    loop: 1
+    loop: 0
     parent: {fileID: 0}
     doFade: 0
     fadeIn: 0

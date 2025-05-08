@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
-using Game.Services;
 using Game.Services.Audio;
 
 namespace Game.Levels.Hatch
@@ -12,33 +11,54 @@ namespace Game.Levels.Hatch
         [SerializeField] PoolableAudio SFX_alarm;
         [Header("Broadcasting on ...")]
         [SerializeField] UnityEvent OnTriggerVibration;
-        Coroutine alarmRoutine;
+        Coroutine vibrationRoutine;
+        Coroutine soundRoutine;
         void Start()
         {
             StartAlarm();
         }
+
+        void OnDisable()
+        {
+            StopAlarm();
+        }
         void StartAlarm()
         {
-            if (alarmRoutine != null) return;
+            vibrationRoutine ??= StartCoroutine(Vibrate());
+            soundRoutine ??= StartCoroutine(PlaySound());
             if (debug) Debug.Log("Start Alarm");
-            alarmRoutine = StartCoroutine(AlarmRoutine());
-            SFX_alarm.Play();
         }
 
         public void StopAlarm()
         {
-            if (alarmRoutine == null) return;
+            if (vibrationRoutine != null)
+            {
+                StopCoroutine(vibrationRoutine);
+                vibrationRoutine = null;
+            }
+            if (soundRoutine != null)
+            {
+                SFX_alarm.Stop();
+                StopCoroutine(soundRoutine);
+                soundRoutine = null;
+            }
             if (debug) Debug.Log("Stop Alarm");
-            StopCoroutine(alarmRoutine);
-            SFX_alarm.Stop();
         }
 
-        IEnumerator AlarmRoutine()
+        IEnumerator Vibrate()
         {
             while (true)
             {
                 OnTriggerVibration?.Invoke();
                 yield return new WaitForSeconds(1);
+            }
+        }
+        IEnumerator PlaySound()
+        {
+            while (true)
+            {
+                SFX_alarm.Play();
+                yield return new WaitForSeconds(6);
             }
         }
     }

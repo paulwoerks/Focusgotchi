@@ -22,8 +22,8 @@ namespace Game.Services.Input
         public Vector2 SecondaryPosition = default;
         public Vector2 SecondaryDelta = default;
 
-        bool primaryActive = false;
-        bool secondaryActive = false;
+        public bool IsPrimaryPressed { get; private set; }
+        public bool IsSecondaryPressed { get; private set; }
         private float previousPinchDistance = 0f;
 
         GameInput gameInput;
@@ -49,29 +49,28 @@ namespace Game.Services.Input
             switch (context.phase)
             {
                 case InputActionPhase.Started:
-                    primaryActive = true;
+                    IsPrimaryPressed = true;
                     PrimaryPosition = gameInput.Gameplay.PrimaryDrag.ReadValue<Vector2>();
                     PrimaryDownEvent.Invoke();
                     break;
-                case InputActionPhase.Performed:
-                    PrimaryEvent.Invoke();
-                    break;
                 case InputActionPhase.Canceled:
-                    primaryActive = false;
+                    IsPrimaryPressed = false;
+                    previousPinchDistance = float.MaxValue;
                     PrimaryUpEvent.Invoke();
                     break;
             }
             if (debug) Debug.Log($"Primary: {context.phase} at {PrimaryPosition}");
-            CheckPinchZoom();
 
         }
         public void OnPrimaryDrag(InputAction.CallbackContext context)
         {
-            if (!context.phase.Equals(InputActionPhase.Performed)) return;
+            if (!IsPrimaryPressed || !context.phase.Equals(InputActionPhase.Performed)) return;
 
             Vector2 newPosition = context.ReadValue<Vector2>();
             PrimaryDelta = newPosition - PrimaryPosition;
             PrimaryPosition = newPosition;
+            PrimaryEvent.Invoke();
+            CheckPinchZoom();
         }
 
         public void OnSecondary(InputAction.CallbackContext context)
@@ -79,15 +78,13 @@ namespace Game.Services.Input
             switch (context.phase)
             {
                 case InputActionPhase.Started:
-                    secondaryActive = true;
+                    IsSecondaryPressed = true;
                     SecondaryPosition = gameInput.Gameplay.SecondaryDrag.ReadValue<Vector2>();
                     SecondaryDownEvent.Invoke();
                     break;
-                case InputActionPhase.Performed:
-                    SecondaryEvent.Invoke();
-                    break;
                 case InputActionPhase.Canceled:
-                    secondaryActive = false;
+                    IsSecondaryPressed = false;
+                    previousPinchDistance = float.MaxValue;
                     SecondaryUpEvent.Invoke();
                     break;
             }
@@ -96,11 +93,12 @@ namespace Game.Services.Input
 
         public void OnSecondaryDrag(InputAction.CallbackContext context)
         {
-            if (!context.phase.Equals(InputActionPhase.Performed)) return;
+            if (!IsSecondaryPressed || !context.phase.Equals(InputActionPhase.Performed)) return;
 
             Vector2 newPosition = context.ReadValue<Vector2>();
             SecondaryDelta = newPosition - SecondaryPosition;
             SecondaryPosition = newPosition;
+            SecondaryEvent.Invoke();
             CheckPinchZoom();
         }
 
@@ -118,13 +116,18 @@ namespace Game.Services.Input
 
         private void CheckPinchZoom()
         {
-            if (!primaryActive || !secondaryActive) return;
-
+            if (!IsPrimaryPressed || !IsSecondaryPressed) return;
             float currentDistance = Vector2.Distance(PrimaryPosition, SecondaryPosition);
+
+            if (previousPinchDistance != float.MaxValue) previousPinchDistance = currentDistance;
+
             float delta = currentDistance - previousPinchDistance;
+
+            float zoomModifier = 0.5f;
 
             if (Mathf.Abs(delta) > 0.01f) // optional: Threshold gegen Rauschen
             {
+                delta *= zoomModifier;
                 ZoomEvent.Invoke(delta);
                 if (debug) Debug.Log($"Pinch delta: {delta}");
             }
