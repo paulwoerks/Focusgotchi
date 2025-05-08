@@ -51,6 +51,7 @@ namespace Game.Services.Input
                 case InputActionPhase.Started:
                     IsPrimaryPressed = true;
                     PrimaryPosition = gameInput.Gameplay.PrimaryDrag.ReadValue<Vector2>();
+                    PrimaryDelta = PrimaryPosition;
                     PrimaryDownEvent.Invoke();
                     break;
                 case InputActionPhase.Canceled:
@@ -64,7 +65,7 @@ namespace Game.Services.Input
         }
         public void OnPrimaryDrag(InputAction.CallbackContext context)
         {
-            if (!IsPrimaryPressed || !context.phase.Equals(InputActionPhase.Performed)) return;
+            if (!IsPrimaryPressed || context.phase.Equals(InputActionPhase.Started) || context.phase.Equals(InputActionPhase.Canceled)) return;
 
             Vector2 newPosition = context.ReadValue<Vector2>();
             PrimaryDelta = newPosition - PrimaryPosition;
@@ -80,6 +81,7 @@ namespace Game.Services.Input
                 case InputActionPhase.Started:
                     IsSecondaryPressed = true;
                     SecondaryPosition = gameInput.Gameplay.SecondaryDrag.ReadValue<Vector2>();
+                    SecondaryDelta = SecondaryPosition;
                     SecondaryDownEvent.Invoke();
                     break;
                 case InputActionPhase.Canceled:
@@ -119,7 +121,7 @@ namespace Game.Services.Input
             if (!IsPrimaryPressed || !IsSecondaryPressed) return;
             float currentDistance = Vector2.Distance(PrimaryPosition, SecondaryPosition);
 
-            if (previousPinchDistance != float.MaxValue) previousPinchDistance = currentDistance;
+            if (previousPinchDistance == float.MaxValue) previousPinchDistance = currentDistance;
 
             float delta = currentDistance - previousPinchDistance;
 

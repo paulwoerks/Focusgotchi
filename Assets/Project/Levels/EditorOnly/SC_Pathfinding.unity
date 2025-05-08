@@ -453,7 +453,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 23897485}
-  - component: {fileID: 23897489}
+  - component: {fileID: 23897486}
   m_Layer: 0
   m_Name: FocalPoint
   m_TagString: Untagged
@@ -476,7 +476,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1733311844}
   m_LocalEulerAnglesHint: {x: 0, y: 135, z: 0}
---- !u!114 &23897489
+--- !u!114 &23897486
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -485,19 +485,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 23897484}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad0f1cc41c84a4689b20e8d2a1af6ff2, type: 3}
+  m_Script: {fileID: 11500000, guid: d4f456cb8f85748c29ab0265b2655c80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
   inputReader: {fileID: 11400000, guid: b3bc76ce75731440689959c44fdbba5b, type: 2}
-  zoomStrength: 0.15
-  zoomSpeed: 0.15
-  minZoom: 15
-  maxZoom: 35
-  maxBounds: {x: 8, y: 20}
-  minBounds: {x: 0, y: 0}
-  boundsTolerance: 2
-  virtualCamera: {fileID: 1785763730}
+  virtualCamera: {fileID: 0}
+  zoomSpeed: 2
+  zoomLerpSpeed: 20
+  zoomSnapBackSpeed: 2
+  zoomCooldown: 0.3
+  minFOV: 13.5
+  maxFOV: 35
+  targetFOV: 27
+  useDragBounds: 1
+  boundsMin: {x: -20, y: -20}
+  boundsMax: {x: 20, y: 20}
 --- !u!1 &52594804 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1748341056679289722, guid: 19835c77fbf584c78a0f8b57a553b074,
