@@ -5,22 +5,33 @@ using Game.Characters;
 using System.Collections;
 using Game.Events;
 using Game.Services.Pooling;
+using Game.Pathfinding;
+using Sirenix.OdinInspector;
 
 namespace Game.Levels.Main
 {
     public class MonsterSpawner : MonoBehaviour
     {
         [SerializeField] bool debug;
+        [Header("Settings")]
+        [SerializeField] Vector2Int gridSize = new Vector2Int(20, 20);
+        [SerializeField] float cellSize = 1f;
+        [SerializeField] float spawnHeight = 4.5f;
+        [SerializeField] Vector2 idleTime = new Vector2(3, 8);
+        [Header("References")]
         [SerializeField] PoolerSO pooler;
         [SerializeField] PresetsDB presetsDB;
-        [SerializeField] Vector2 mapSize = new Vector2(20, 10);
-        [SerializeField] float spawnHeight = 4.5f;
-        [SerializeField] List<GameObject> monstersSpawned;
-
         [SerializeField] Transform monsterHolder;
         [SerializeField] GameObject spawnFX;
         [Header("Listening to ...")]
         [SerializeField] VoidEventSO OnMonstersUpdated;
+        List<GameObject> monstersSpawned = new();
+        Pathfinder pathfinder;
+
+        void Awake()
+        {
+            pathfinder = new(gridSize, cellSize, Vector3.zero, debug);
+        }
 
         void OnEnable()
         {
@@ -32,20 +43,22 @@ namespace Game.Levels.Main
             OnMonstersUpdated.Unsubscribe(SpawnMonsters, this);
         }
 
+        [Button("Spawn Monsters")]
         void SpawnMonsters()
         {
             if (debug) Debug.Log("Spawning monsters ...");
-            if (monstersSpawned.Count > 0) Reset();
+            if (monstersSpawned.Count > 0) ResetMonsters();
 
             foreach (MonsterFamilySO family in presetsDB.Monsters.Families)
             {
                 Monster highestMonsterOfFamily = presetsDB.Monsters.GetHighestMonsterUnlocked(family);
                 if (highestMonsterOfFamily == null) continue;
-                StartCoroutine(Spawn(highestMonsterOfFamily.Prefab));
+                StartCoroutine(SpawnMonster(highestMonsterOfFamily.Prefab, GetRandomSpawnPosition(), GetRandomRotation(), monsterHolder));
             }
+            if (debug) Debug.Log($"{monstersSpawned.Count} monsters spawned");
         }
 
-        void Reset()
+        void ResetMonsters()
         {
             StopAllCoroutines();
             foreach (GameObject monster in monstersSpawned)
@@ -55,34 +68,37 @@ namespace Game.Levels.Main
             monstersSpawned.Clear();
         }
 
-        Vector3 GetRandomPosition()
-        {
-            Vector3 position = new Vector3(Random.Range(-mapSize.x, mapSize.x), 0, Random.Range(-mapSize.y, mapSize.y));
-            position.y = spawnHeight;
-            return position;
-        }
-
-        Quaternion GetRandomRotation()
-        {
-            return Quaternion.Euler(0, Random.Range(0, 360), 0);
-        }
-
-        IEnumerator Spawn(GameObject prefab)
+        IEnumerator SpawnMonster(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent)
         {
             while (!pooler.HasPooler)
             {
                 yield return 0;
             }
             float spawnDelay = 0.7f;
-            Vector3 position = GetRandomPosition();
-            Quaternion rotation = GetRandomRotation();
             pooler.Spawn(spawnFX, position, rotation, monsterHolder);
 
             yield return new WaitForSeconds(spawnDelay);
 
-            GameObject monster = pooler.Spawn(prefab, position, rotation, monsterHolder);
+            GameObject monster = pooler.Spawn(prefab, position, rotation, parent);
             monstersSpawned.Add(monster);
-            monster.GetComponent<Patroller>().SetPatrolling(true);
+            Patroller patroller = monster.GetComponent<Patroller>();
+            patroller.SetPathfinder(pathfinder);
+            patroller.SetIdleTime(idleTime);
+            patroller.SetPatrolling();
         }
+
+        Vector3 GetRandomSpawnPosition()
+        {
+            bool isWalkable = false;
+            Vector3 spawnPosition = Vector3.zero;
+            Vector3 spawnBoundaries = new Vector3(gridSize.x / 2f * cellSize, spawnHeight, gridSize.y / 2f * cellSize);
+            while (!isWalkable)
+            {
+                spawnPosition = new Vector3(Random.Range(-spawnBoundaries.x, spawnBoundaries.x), spawnHeight, Random.Range(-spawnBoundaries.z, spawnBoundaries.z));
+                isWalkable = pathfinder.GetNode(spawnPosition).isWalkable;
+            }
+            return spawnPosition;
+        }
+        Quaternion GetRandomRotation() => Quaternion.Euler(0, Random.Range(0, 360), 0);
     }
 }

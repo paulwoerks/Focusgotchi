@@ -131,6 +131,17 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""dab97517-4847-413b-9bcb-e44827dbfc06"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Mouse"",
+                    ""action"": ""Secondary"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""b893f2e5-f1f9-40e1-9da5-ce400b29abb5"",
                     ""path"": ""<Touchscreen>/touch1/press"",
                     ""interactions"": """",

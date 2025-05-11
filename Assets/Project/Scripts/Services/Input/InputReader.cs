@@ -136,5 +136,18 @@ namespace Game.Services.Input
 
             previousPinchDistance = currentDistance;
         }
+
+        Plane plane = new(Vector3.up, Vector3.zero);
+
+        public Vector3 GetWorldPosition(Vector2 screenPosition, Vector3 planePosition)
+        {
+            Ray ray = Camera.main.ScreenPointToRay(screenPosition);
+            plane.SetNormalAndPosition(Vector3.up, planePosition);
+            if (plane.Raycast(ray, out float enter))
+            {
+                return ray.GetPoint(enter);
+            }
+            return Vector3.zero;
+        }
     }
 }

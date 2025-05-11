@@ -11,7 +11,8 @@ namespace Game.Pathfinding
 
         public int costToNext;
         public int costToEnd;
-        public int costTotal;
+        public int costTotal { get; private set; }
+        public bool isWalkable { get; private set; }
         public PathNode cameFromNode;
 
         private List<PathNode> neighbourList = null;
@@ -20,10 +21,15 @@ namespace Game.Pathfinding
         {
             this.grid = grid;
             this.gridPosition = gridPosition;
+            isWalkable = true;
         }
 
         public void CalculateTotalCost() => costTotal = costToNext + costToEnd;
-
+        public void SetIsWalkable(bool isWalkable)
+        {
+            this.isWalkable = isWalkable;
+            grid.TriggerGridObjectChanged(gridPosition);
+        }
         private static readonly Vector2Int[] neighbourDirections = new Vector2Int[] {
             new( 0,  1), // Up
             new( 1,  0), // Right

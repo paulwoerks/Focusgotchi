@@ -198,16 +198,11 @@ namespace Game.Camera
 
         private Vector3 GetDragDelta(Vector2 screenBefore, Vector2 screenNow)
         {
-            UnityEngine.Camera mainCamera = UnityEngine.Camera.main;
-
-            Ray rayBefore = mainCamera.ScreenPointToRay(screenBefore);
-            Ray rayNow = mainCamera.ScreenPointToRay(screenNow);
-
-            Plane dragPlane = new Plane(Vector3.up, transform.position);
-
-            if (dragPlane.Raycast(rayBefore, out float enterBefore) && dragPlane.Raycast(rayNow, out float enterNow))
+            Vector3 positionBefore = inputReader.GetWorldPosition(screenBefore, transform.position);
+            Vector3 positionNow = inputReader.GetWorldPosition(screenNow, transform.position);
+            if (positionBefore != Vector3.zero && positionNow != Vector3.zero)
             {
-                return rayBefore.GetPoint(enterBefore) - rayNow.GetPoint(enterNow);
+                return positionBefore - positionNow;
             }
 
             return Vector3.zero;

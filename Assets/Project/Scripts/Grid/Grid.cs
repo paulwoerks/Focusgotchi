@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using Game.UI;
 using TMPro;
 
 namespace Game.GridMap
@@ -19,6 +18,7 @@ namespace Game.GridMap
         private float cellSize;
         private Vector3 originPosition;
         private TGridObject[,] gridArray;
+        private TextMeshPro[,] debugTextArray;
 
         public Grid(Vector2Int gridSize, float cellSize, Vector3 originPosition, Func<Grid<TGridObject>, Vector2Int, TGridObject> createGridObject, bool debug = false)
         {
@@ -35,56 +35,38 @@ namespace Game.GridMap
                     gridArray[x, z] = createGridObject(this, new Vector2Int(x, z));
                 }
             }
-
-            ShowGrid(debug);
-
-            OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) =>
-            {
-                //
-            };
         }
 
-        public void ShowGrid(bool debug)
-        {
-            if (!debug) return;
-            TextMeshPro[,] debugTextArray = new TextMeshPro[gridSize.x, gridSize.y];
 
-            float duration = 60f;
-
-            for (int x = 0; x < gridSize.x; x++)
-            {
-                for (int z = 0; z < gridSize.y; z++)
-                {
-                    debugTextArray[x, z] = WorldText.CreateText(gridArray[x, z]?.ToString(), null, GetWorldPosition(x, z) + (new Vector3(cellSize, 0, cellSize) * 0.5f), 10, Color.white, TextAlignmentOptions.Center);
-                    Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x, z + 1), Color.white, duration);
-                    Debug.DrawLine(GetWorldPosition(x, z), GetWorldPosition(x + 1, z), Color.white, duration);
-                }
-            }
-            Debug.DrawLine(GetWorldPosition(0, gridSize.y), GetWorldPosition(gridSize.x, gridSize.y), Color.white, duration);
-            Debug.DrawLine(GetWorldPosition(gridSize.x, 0), GetWorldPosition(gridSize.x, gridSize.y), Color.white, duration);
-
-            OnGridValueChanged += (object sender, OnGridValueChangedEventArgs eventArgs) => debugTextArray[eventArgs.x, eventArgs.z].text = gridArray[eventArgs.x, eventArgs.z]?.ToString();
-        }
 
         public Vector2Int GetGridSize() => gridSize;
 
         public float GetCellSize() => cellSize;
 
-        public Vector3 GetWorldPosition(int x, int z)
+        public Vector3 GetWorldPosition(Vector2Int gridPosition)
         {
             Vector3 gridOffset = new Vector3(gridSize.x * cellSize, 0, gridSize.y * cellSize) * 0.5f;
-            return new Vector3(x * cellSize, 0, z * cellSize) - gridOffset;
+            return originPosition + new Vector3(gridPosition.x * cellSize, 0, gridPosition.y * cellSize) - gridOffset;
+        }
+
+        public Vector3 GetCellCenterWorldPosition(Vector2Int gridPosition)
+        {
+            Vector3 bottomLeft = GetWorldPosition(gridPosition);
+            return bottomLeft + new Vector3(cellSize, 0, cellSize) * 0.5f;
         }
 
         public void GetXY(Vector3 worldPosition, out int x, out int z)
         {
-            x = Mathf.FloorToInt((worldPosition - originPosition).x / cellSize);
-            z = Mathf.FloorToInt((worldPosition - originPosition).z / cellSize);
+            Vector3 gridOffset = new Vector3(gridSize.x * cellSize, 0, gridSize.y * cellSize) * 0.5f;
+            Vector3 adjustedPosition = worldPosition - originPosition + gridOffset;
+
+            x = Mathf.FloorToInt(adjustedPosition.x / cellSize);
+            z = Mathf.FloorToInt(adjustedPosition.z / cellSize);
         }
 
         public void SetGridObject(Vector2Int gridCoordinates, TGridObject value)
         {
-            if (gridCoordinates.x >= 0 && gridCoordinates.y >= 0 && gridCoordinates.x < gridSize.x && gridCoordinates.y < gridSize.y)
+            if (IsInBounds(gridCoordinates))
             {
                 gridArray[gridCoordinates.x, gridCoordinates.y] = value;
                 TriggerGridObjectChanged(gridCoordinates);
@@ -104,7 +86,8 @@ namespace Game.GridMap
 
         public TGridObject GetGridObject(int x, int z)
         {
-            if (x >= 0 && z >= 0 && x < gridSize.x && z < gridSize.y) return gridArray[x, z];
+            if (IsInBounds(x, z))
+                return gridArray[x, z];
             return default;
         }
 
@@ -113,5 +96,9 @@ namespace Game.GridMap
             GetXY(worldPosition, out int x, out int z);
             return GetGridObject(x, z);
         }
+
+        private bool IsInBounds(int x, int z) => x >= 0 && z >= 0 && x < gridSize.x && z < gridSize.y;
+
+        private bool IsInBounds(Vector2Int coords) => IsInBounds(coords.x, coords.y);
     }
 }

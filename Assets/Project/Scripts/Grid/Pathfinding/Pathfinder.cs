@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Game.GridMap;
-using System.Runtime.InteropServices.WindowsRuntime;
+using PlasticPipe.PlasticProtocol.Messages;
 
 namespace Game.Pathfinding
 {
@@ -10,22 +10,58 @@ namespace Game.Pathfinding
         private const int MOVE_STRAIGHT_COST = 10;
         private const int MOVE_DIAGONAL_COST = 14;
         private Grid<PathNode> grid;
-        public List<PathNode> closedList;
-        private PriorityQueue<PathNode> openList; // Priority Queue für die offenen Knoten
+        private HashSet<PathNode> closedSet = new();
+        private PriorityQueue<PathNode> openList = new(); // Priority Queue für die offenen Knoten
         public Pathfinder(Vector2Int size, float cellSize, Vector3 origin, bool debug = false)
         {
             grid = new Grid<PathNode>(size, cellSize, origin, (Grid<PathNode> g, Vector2Int gridPosition) => new PathNode(g, gridPosition), debug);
-            openList = new PriorityQueue<PathNode>(); // Initialisieren der Priority Queue
+            if (debug)
+            {
+                GridDebugger<PathNode> gridDebugger = new(grid);
+            }
         }
+        public Vector2Int GetGridSize() => grid.GetGridSize();
+        public float GetCellSize() => grid.GetCellSize();
         public PathNode GetNode(Vector2Int gridPosition) => grid.GetGridObject(gridPosition.x, gridPosition.y);
         public PathNode GetNode(Vector3 worldPosition) => grid.GetGridObject(worldPosition);
-        public Vector3 GetWorldPosition(Vector2Int gridPosition) => grid.GetWorldPosition(gridPosition.x, gridPosition.y);
+        public Vector3 GetWorldPosition(Vector2Int gridPosition) => grid.GetWorldPosition(gridPosition);
+        public Vector3 GetCellCenterWorldPosition(Vector2Int gridPosition) => grid.GetCellCenterWorldPosition(gridPosition);
+
+        public List<Vector3> FindPath(Vector3 startWorldPosition, Vector3 endWorldPosition)
+        {
+            grid.GetXY(startWorldPosition, out int startX, out int startY);
+            grid.GetXY(endWorldPosition, out int endX, out int endY);
+            List<PathNode> path = FindPath(new Vector2Int(startX, startY), new Vector2Int(endX, endY));
+
+            if (path == null)
+            {
+                Debug.LogError("Path == null");
+                return null;
+            }
+
+            List<Vector3> vectorPath = new();
+            foreach (PathNode pathNode in path)
+            {
+                vectorPath.Add(GetCellCenterWorldPosition(pathNode.gridPosition));
+            }
+            return vectorPath;
+        }
         public List<PathNode> FindPath(Vector2Int startPosition, Vector2Int endPosition)
         {
             PathNode startNode = grid.GetGridObject(startPosition.x, startPosition.y);
             PathNode endNode = grid.GetGridObject(endPosition.x, endPosition.y);
 
-            closedList = new();
+            if (startNode == null)
+            {
+                Debug.LogError($"StartNode not found at {startPosition}");
+                return null;
+            }
+            if (endNode == null)
+            {
+                Debug.LogError($"EndNode not found at {endPosition}");
+                return null;
+            }
+            closedSet = new();
             openList = new();
             openList.Enqueue(startNode, startNode.costTotal);
 
@@ -55,11 +91,16 @@ namespace Game.Pathfinding
                     return CalculatePath(endNode);
                 }
 
-                closedList.Add(currentNode);
+                closedSet.Add(currentNode);
 
                 foreach (PathNode neighbourNode in currentNode.GetNeighbourList())
                 {
-                    if (closedList.Contains(neighbourNode)) continue;
+                    if (closedSet.Contains(neighbourNode)) continue;
+                    if (!neighbourNode.isWalkable)
+                    {
+                        closedSet.Add(neighbourNode);
+                        continue;
+                    }
 
                     int temporaryCostToNext = currentNode.costToNext + CalculateDistanceCost(currentNode.gridPosition, neighbourNode.gridPosition);
                     if (temporaryCostToNext < neighbourNode.costToNext)
@@ -69,7 +110,6 @@ namespace Game.Pathfinding
                         neighbourNode.costToEnd = CalculateDistanceCost(neighbourNode.gridPosition, endNode.gridPosition);
                         neighbourNode.CalculateTotalCost();
 
-                        // Falls der Nachbarknoten noch nicht in der Queue ist, füge ihn hinzu, andernfalls aktualisiere die Priorität
                         if (!openList.Contains(neighbourNode))
                         {
                             openList.Enqueue(neighbourNode, neighbourNode.costTotal);
@@ -81,7 +121,6 @@ namespace Game.Pathfinding
                     }
                 }
             }
-
             Debug.LogError("No path found, out of nodes on openList");
             return null;
         }
